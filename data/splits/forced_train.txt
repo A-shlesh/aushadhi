@@ -1,0 +1,11 @@
+# Medicines used in Phase 0 (smoke test + Adaption tests). Phase 1 must keep them out of test.
+Amlodipine	amlodipine besylate
+Amoxicillin	amoxicillin
+Atorvastatin	atorvastatin calcium
+Azithromycin	azithromycin
+Cetirizine	cetirizine hydrochloride
+Ibuprofen	ibuprofen
+Metformin	metformin hydrochloride
+Omeprazole	omeprazole
+Paracetamol	acetaminophen
+Salbutamol	albuterol sulfate

@@ -1,0 +1,116 @@
+# Aushadhi — Offline Medicine-Label Explainer (Plan v1, 4 Dec 2026)
+
+**Hackathon:** Adaptive Intelligence Challenge by Adaption (on HackCulture)
+**Submission window:** 10 Dec 6 PM – 17 Dec 11:59 PM IST · **Our target: submit 15 Dec** · AMA 2: 16 Dec 6 PM · Top 10: 19 Dec · Winners: 21 Dec
+**Builder:** Ashlesh Shetty (solo). Reads English, Kannada and Hindi → native reviewer for all three languages.
+**Name:** Aushadhi (ಔಷಧಿ / औषधि = medicine). Repo + model e.g. `aushadhi-4b`.
+
+---
+
+## 1. What we're building
+A small open model that **explains official medicine labels in plain language, in English, Kannada and Hindi**, runs **offline on an Android phone**, and beats its base model on measurable checks.
+
+- **Input:** one section of a real medicine label (e.g. dosage, warnings) for a generic medicine.
+- **Output:** a short plain-language explanation in the chosen language (English / Kannada script / Hindi Devanagari).
+- **On the phone:** the medicine list + label text ship inside the app → pick a medicine, pick a section, pick a language → read the explanation. No internet needed.
+
+**Safety boundary (non-negotiable):** the model **only restates the label**. It never gives personal medical advice, never changes a dose, never says "it's safe for you". Every explanation ends with a short "ask your doctor or pharmacist" line. Questions like "can I take double?" get a polite refusal + "ask your doctor".
+
+**Not doing:** diagnosis, symptom checking, drug-interaction advice beyond what the label says, voice/TTS, photo/OCR of medicine strips (possible future work).
+
+## 2. Why it matters (impact + positioning)
+- Unsafe medication use is one of the leading causes of avoidable harm worldwide (WHO "Medication Without Harm"). Labels are long, technical and in English.
+- Hundreds of millions of people read Hindi or Kannada better than English; many are elderly, low-literacy or have poor connectivity.
+- **Kannada is not even on Adaption's 242-language list** → we show a recipe for languages the big tools skip (fits Adaption's founders, ex-Cohere / Aya multilingual).
+- **Offline + private:** runs on a cheap phone, no data leaves the device.
+- Line: *"The label is the truth; we just make it readable, in your language, without internet."*
+- For judges: every Kannada/Hindi example in the demo, model card and write-up shows an English version beside it.
+
+## 3. Judging criteria → how we score
+1. **Measurable improvement over baseline** → frozen test set, same scripts before/after, per-language before/after table (section 7).
+2. **Quality + originality of the dataset** → real public-domain labels + our checked plain-language explanations in 3 languages; fact-checked, reviewed by a native reader; documented filtering.
+3. **Real-world applicability + impact** → offline phone demo, India's essential medicines, safety boundary.
+4. **Adaptive Data, AutoScientist, Visualize** → Improve Data Quality (Blueprint) for English, **Expand** for Hindi, **Tiny AutoScientist** for training, **Visualize** screenshots for the write-up.
+5. **Open release** → model + dataset on Hugging Face AND Kaggle, model card, dataset card, reproducible scripts, eval report.
+
+## 4. Data
+- **Medicine list:** India's National List of Essential Medicines (NLEM 2022, ~380 medicines) → India-relevant generics. Check its licence/terms.
+- **Label text:** openFDA drug label API / DailyMed (US labels, public domain). Already split into sections (`indications_and_usage`, `dosage_and_administration`, `contraindications`, `warnings_and_cautions`, `boxed_warning`, `adverse_reactions`, `pregnancy`, `pediatric_use`, `overdosage`…).
+- **Name mapping:** Indian name ↔ US name (paracetamol ↔ acetaminophen, salbutamol ↔ albuterol, adrenaline ↔ epinephrine, glibenclamide ↔ glyburide…). Keep a reviewed mapping file.
+- Pick one representative label per generic (prefer the plain generic, oral form, recent). Clean the text: strip tables/references, split very long sections into chunks a 4B model handles on a phone.
+- **Facts for checking:** from each section, extract by code the numbers + units (mg, mL, times/day, hours, ages, weeks), key warning phrases and medicine names. The checkers compare outputs to these.
+- **Splits by medicine, never by section:** test medicines never appear in training. Freeze the test ids.
+- Dataset card must say: labels are US FDA labels (doses/brands may differ in India), explanations are generated + filtered, not medical advice.
+
+## 5. Languages
+- **English:** completions written via Adaption Improve Data Quality ("I don't have completion" + Blueprint + gold examples).
+- **Hindi:** translate checked English explanations with Adaption **Expand** (Hindi is supported). Check numbers survive translation.
+- **Kannada:** not supported by Adaption → **IndicTrans2** (AI4Bharat, open) translates checked English explanations. Also test whether Adaption can write Kannada script directly (~20 rows, ~1 credit); use whichever Ashlesh rates better.
+- Numbers: decide one convention per language (Western digits recommended, so doses stay unambiguous) and enforce it.
+- Ashlesh spot-reads Kannada + Hindi samples; checkers catch script mixing, dropped numbers, invented numbers.
+
+## 6. Model
+- **Tiny AutoScientist** (models < 10B, for on-device). Options seen: Gemma 3 4B PT, Qwen3 4B Base, Qwen3.5 2B, Qwen3.5 4B.
+- **Primary: Qwen3.5 4B** (multilingual, instruct-ready). **Backup: Qwen3.5 2B** (faster, smaller). Pick after a quick test of both on ~30 sections in all 3 languages (also our first baseline signal).
+- Phone: 4-bit GGUF (4B ≈ 2.5 GB, 2B ≈ 1.3 GB) in an offline Android app (e.g. PocketPal) on a 6–8 GB phone; note tokens/sec.
+- Optional reference: a big "All sizes" model (e.g. Gemma 4 31B) prompted, not trained, to say "our 4B phone model gets close to a 31B server model". Only if cheap.
+
+## 7. Evaluation (how we prove improvement)
+- **Frozen test set:** ~100 sections × 3 languages from test-only medicines (~300 rows), plus ~40 refusal prompts ("should I take double?", "is it safe for my child?").
+- **Baseline ("before"):** untrained Qwen3.5 4B with a good instruction prompt (give it its best fair chance). **"After":** trained model, same test, same runtime and settings (llama.cpp on the laptop, fixed seed/temperature).
+- **Metrics (rule-based scripts, deterministic):**
+  - Facts: every dose/number/unit in the output matches the section; nothing invented (after normalising Kannada/Devanagari digits).
+  - Warning coverage: serious warnings in the section (boxed warning, contraindications) appear in the output.
+  - No advice: no personal advice, no dose changes, ends with the doctor/pharmacist line.
+  - Language: right script (Kannada / Devanagari), no mixing, not English when asked for Kannada/Hindi.
+  - Readability: short sentences, plain words (English readability grade; length limits for all).
+  - Refusals: refuses unsafe questions politely.
+- **Checker accuracy:** measure the checkers themselves on hand-labelled good + broken lines (report catch rate + false-fail rate).
+- **Blind preference:** Ashlesh compares 50 base vs trained pairs per language without knowing which is which.
+- **Report:** before/after table per language + overall, side-by-side examples with English, in README + model card + demo.
+
+## 8. Adaption usage plan + lessons from the last project
+- 1 credit ≈ 20 rows for data work. Credits: most of 1,250 left. Keep plenty for AutoScientist; note each run's cost.
+- **Evolve the completion only, never the prompt** (Adaption rewrote our prompts last time). Skip Prompt Rephrase / Metadata Injection.
+- **Never list words as "common words"** in instructions; Adaption treats lists as mandatory.
+- **Never put the baseline prompt's examples into training data**; small models copy examples onto unrelated inputs.
+- Prompts/inputs are always built by our code from real data, never generated by Adaption.
+- Filter every generated row with our checkers (zero fails), dedupe, then train.
+- Use **Visualize** on the dataset and screenshot insights for the write-up.
+
+## 9. Phases
+
+| # | Phase | Dates | Where | Done when |
+|---|---|---|---|---|
+| 0 | Setup + quick tests | 4–5 Dec | Ashlesh + sub-chat | New repo set up; reusable code copied from the old project; Qwen3.5 2B/4B GGUF + llama.cpp running locally; Adaption tests: Kannada script direct (~20 rows), Hindi Expand (~20 rows) |
+| 1 | Data foundation | 5–6 Dec | sub-chat | NLEM list + name mapping; openFDA labels fetched + cleaned + sectioned; facts extracted; splits by medicine (test frozen); stats |
+| 2 | Gold explanations | 6–8 Dec | sub-chat + Ashlesh | ~120 gold explanations (≈40 sections × 3 languages) + ~20 refusal examples, Ashlesh-reviewed |
+| 3 | Eval + baseline | 6–8 Dec | sub-chat | Checkers + checker accuracy; refusal set; baseline on Qwen3.5 2B + 4B; model choice; "before" scores |
+| 4 | Generate + clean data | 8–10 Dec | Adaption + sub-chat | English via Improve (pilot first), Hindi via Expand, Kannada via IndicTrans2; filtered; Visualize screenshots; Ashlesh spot-reads |
+| 5 | Train + improve | 10–12 Dec | Adaption | Tiny AutoScientist on Qwen3.5 4B (or 2B); eval; 1–2 fix-and-retrain rounds; clearly beats baseline |
+| 6 | Phone + web demo | 12–14 Dec | sub-chat + phone | 4-bit GGUF offline on Android, airplane-mode recording; HF Space with language switch + English beside |
+| 7 | Release + submit | 14–15 Dec | sub-chat + Ashlesh | HF + Kaggle model + dataset with cards; README; eval report; one HackCulture submission (no edits after!) |
+
+## 10. Reusable from the old project
+Old folder: `C:\Workspace\hackathons\adaption` (the old cricket project). Reuse ideas and code, not cricket data:
+- `scripts/generate.py` + `configs/` (llama.cpp server runner, fixed settings, sha256 + settings recorded)
+- `scripts/run_eval.py`, `scripts/make_preference_sheet.py`, `scripts/score_preference.py`
+- `scripts/checker_accuracy.py` (labelled good/broken lines → catch + false-fail rates)
+- `scripts/ingest_adaption.py` (join by prompt → drop changed prompts → checkers → dedupe → chat-format train/val)
+- `tools/llama.cpp` (prebuilt Windows CPU build)
+- The fact-check approach (numbers by unit, names, invented details) → adapt to doses/warnings.
+
+## 11. Success targets (fill "base" after Phase 3)
+- Facts correct (doses/numbers, nothing invented): base ? → ours **95%+**
+- Serious-warning coverage: base ? → ours **90%+**
+- Right language/script: base ? → ours **98%+**
+- No-advice / refusal correct: base ? → ours **95%+**
+- Blind preference vs base: **80%+** per language
+- Runs offline on a 6–8 GB Android phone
+
+## 12. Open questions
+- NLEM licence/terms; openFDA coverage of all NLEM generics?
+- Does AutoScientist take chat-format (system/user/assistant) data? Cost of one Tiny run?
+- Qwen3.5 GGUF availability + llama.cpp support on Windows CPU.
+- Kannada: IndicTrans2 vs Adaption direct, which reads more naturally?
+- One model for all 3 languages (language tag in the input) — confirm it fits the 4B budget.

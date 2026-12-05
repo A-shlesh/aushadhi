@@ -1,0 +1,19 @@
+# private working notes (not part of the public repo)
+notes/
+
+# raw downloads (re-downloadable, see data/raw/SOURCE.md)
+data/raw/*
+!data/raw/SOURCE.md
+
+# local models and llama.cpp binaries
+models/
+tools/
+*.gguf
+
+# python / env
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+.env

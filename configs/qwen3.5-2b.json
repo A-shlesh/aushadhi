@@ -1,0 +1,22 @@
+{
+ "_comment": "Qwen3.5 2B instruct, 4-bit GGUF (what the phone runs) on llama.cpp CPU. Paths are relative to the repo root or a parent folder (models/ and tools/ are git-ignored). Thinking is off via chat_template_kwargs. The trained model reuses this file with only model_name/model_path changed.",
+ "model_name": "bartowski/Qwen_Qwen3.5-2B-GGUF (from Qwen/Qwen3.5-2B)",
+ "model_path": "models/Qwen_Qwen3.5-2B-Q4_K_M.gguf",
+ "quant": "Q4_K_M",
+ "server_bin": "tools/llama.cpp/llama-server.exe",
+ "llama_cpp_build": "b12843 (llama-b12843-bin-win-cpu-x64.zip)",
+ "port": 8089,
+ "threads": 8,
+ "ctx": 4096,
+ "server_args": ["--jinja"],
+ "chat_template_kwargs": {"enable_thinking": false},
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.9,
+  "top_k": 40,
+  "min_p": 0.05,
+  "repeat_penalty": 1.05,
+  "max_tokens": 400,
+  "seed": 42
+ }
+}
