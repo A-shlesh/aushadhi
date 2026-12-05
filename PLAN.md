@@ -1,4 +1,4 @@
-# Aushadhi — Offline Medicine-Label Explainer (Plan v2, 5 Dec 2026)
+# Aushadhi — Offline Medicine-Label Explainer (Plan v3, 5 Dec 2026)
 
 **Hackathon:** Adaptive Intelligence Challenge by Adaption (on HackCulture)
 **Submission window:** 10 Dec 6 PM – 17 Dec 11:59 PM IST · **Our target: submit 15 Dec** · AMA 2: 16 Dec 6 PM · Top 10: 19 Dec · Winners: 21 Dec
@@ -34,13 +34,16 @@ A small open model that **explains official medicine labels in plain language, i
 5. **Open release** → model + dataset on Hugging Face AND Kaggle, model card, dataset card, reproducible scripts, eval report.
 
 ## 4. Data
-- **Medicine list:** India's National List of Essential Medicines (NLEM 2022, ~380 medicines) → India-relevant generics. Check its licence/terms.
+- **Medicine list:** India's National List of Essential Medicines (NLEM 2022, 384 medicines; 338 are drugs, rest vaccines/blood/fluids/devices) → India-relevant generics. Licence: CDSCO asks permission to reproduce; we use names only, credit the source, don't ship the PDF (check before HF/Kaggle).
+- **Coverage (Phase 1):** 205 of 338 drugs usable (skipped: 88 injection-only, 28 no openFDA label e.g. domperidone/cloxacillin/artesunate, 11 route mismatch, 6 combos missing). 4,746 chunks (Rx 4,580 / OTC 166; 178 Rx + 27 OTC labels).
 - **Label text:** openFDA drug label API / DailyMed (US labels, public domain). Already split into sections (`indications_and_usage`, `dosage_and_administration`, `contraindications`, `warnings_and_cautions`, `boxed_warning`, `adverse_reactions`, `pregnancy`, `pediatric_use`, `overdosage`…).
 - **Name mapping:** Indian name ↔ US name (paracetamol ↔ acetaminophen, salbutamol ↔ albuterol, adrenaline ↔ epinephrine, glibenclamide ↔ glyburide…). Keep a reviewed mapping file.
 - Pick one representative label per generic (single ingredient, generic-named not brand-named, NLEM route, has the wanted sections, newest). Clean the text: strip tables, "[see …]" refs, section numbers, US adverse-event reporting boilerplate; **dedupe sentences** (openFDA often repeats Highlights + full section); keep OTC bullets as separate lines; split into chunks ≤1,200 chars on sentence/bullet boundaries.
 - Names carry the salt form openFDA uses (metformin hydrochloride, amlodipine besylate, albuterol sulfate).
 - **Facts for checking:** from each section, extract by code the numbers + units (mg, mL, times/day, hours, ages, weeks), key warning phrases and medicine names. Exclude phone numbers, section refs and receptor names ("beta 2"). The checkers compare outputs to these.
-- **Splits by medicine, never by section:** test medicines never appear in training. Freeze the test ids.
+- **Splits by medicine, never by section:** test medicines never appear in training. **Frozen 5 Dec:** test 13 medicines / 101 chunks (one clean chunk per section; boxed 8, contra 10, dosage 10, OTC 20), seed 20 / 148, train 172 / 4,051. Other chunks of test medicines are excluded everywhere.
+- **Row quality flags** (`table`, `trial_data`, `animal_data`, `refers_elsewhere`): Phase 2/4 skip flagged chunks (770 table, 1,080 trial_data, all in train pool).
+- **Name map review (Ashlesh):** 33 used medicines have `needs_review=yes` in `data/name_map.csv` (mesalazine, framycetin, ferrous salts, valproate, lignocaine, norethisterone, combos…).
 - Dataset card must say: labels are US FDA labels (doses/brands may differ in India), explanations are generated + filtered, not medical advice.
 
 ## 5. Languages
@@ -86,9 +89,9 @@ A small open model that **explains official medicine labels in plain language, i
 | # | Phase | Dates | Where | Done when |
 |---|---|---|---|---|
 | 0 | Setup + quick tests | 4–5 Dec | Ashlesh + sub-chat | ✅ sub-chat part done 5 Dec (repo, runner, 4B chosen, Adaption test CSVs in `notes/adaption_tests/`). **Open (Ashlesh):** Adaption Kannada-direct + Hindi Expand tests, AutoScientist weight-download check, 4B in PocketPal |
-| 1 | Data foundation | 5–6 Dec | sub-chat | NLEM list + name mapping; openFDA labels fetched + cleaned + sectioned; facts extracted; splits by medicine (test frozen); stats |
+| 1 | Data foundation | 5–6 Dec | sub-chat | ✅ done 5 Dec, pushed to GitHub (59 tests pass, 0 split overlap). **Open (Ashlesh):** 33 name_map reviews |
 | 2 | Gold explanations | 6–8 Dec | sub-chat + Ashlesh | ~120 gold explanations (≈40 sections × 3 languages) + ~20 refusal examples, Ashlesh-reviewed |
-| 3 | Eval + baseline | 6–8 Dec | sub-chat | Checkers + checker accuracy; refusal set; baseline on Qwen3.5 2B + 4B; model choice; "before" scores |
+| 3 | Eval + baseline | 6–8 Dec | sub-chat | Checkers + checker accuracy; refusal set; baseline on Qwen3.5 4B (model already chosen); "before" scores |
 | 4 | Generate + clean data | 8–10 Dec | Adaption + sub-chat | English via Improve (pilot first), Hindi via Expand, Kannada via IndicTrans2; filtered; Visualize screenshots; Ashlesh spot-reads |
 | 5 | Train + improve | 10–12 Dec | Adaption | Tiny AutoScientist on Qwen3.5 4B (or 2B); eval; 1–2 fix-and-retrain rounds; clearly beats baseline |
 | 6 | Phone + web demo | 12–14 Dec | sub-chat + phone | 4-bit GGUF offline on Android, airplane-mode recording; HF Space with language switch + English beside |
@@ -112,7 +115,8 @@ Old folder: `C:\Workspace\hackathons\adaption` (the old cricket project). Reuse 
 - Runs offline on a 6–8 GB Android phone
 
 ## 12. Open questions
-- NLEM licence/terms; openFDA coverage of all NLEM generics?
+- ~~openFDA coverage of NLEM~~ Answered: 205/338 drugs. NLEM licence: names only + credit; confirm before HF/Kaggle.
+- Code licence for the repo (none yet; pick before release).
 - Does AutoScientist take chat-format (system/user/assistant) data? Cost of one Tiny run?
 - ~~Qwen3.5 GGUF availability + llama.cpp support on Windows CPU.~~ Answered: works (bartowski Q4_K_M, llama.cpp b12843).
 - **Can we download AutoScientist's trained weights (full or adapter) to make a GGUF?** Needed for the phone demo.
