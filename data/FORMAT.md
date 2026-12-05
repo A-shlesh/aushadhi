@@ -95,12 +95,18 @@ message** built by code from a section row. The user message holds data only, no
 Language: <English | Kannada | Hindi>
 Medicine: <name_in>[ (US name: <name_us_display>)]
 Section: <section_title>
+[Question: <question>]
 Label text:
 <text>
 ```
 
-- The `(US name: ...)` part is added only when the US name differs from the Indian name (Paracetamol /
-  acetaminophen; not for Metformin / metformin).
+- The `(US name: ...)` part is added only when the US name is not already part of the Indian name (compared
+  lower-case, `+` read as `and`, hyphens as spaces): Paracetamol / acetaminophen and Amoxicillin + Clavulanic acid /
+  amoxicillin and clavulanate get it; Metformin, Mefenamic acid, Aspirin (Acetylsalicylic acid), Povidone iodine do
+  not. Built by `scripts/user_message.py` (one function for gold, training and eval rows).
+- Optional `Question: <text>` line, after `Section:` and before `Label text:`, for refusal/answer rows: a user's
+  question about this section, in any language or romanized. The answer is still written in the `Language:` of the
+  message (refusal style: `data/STYLE.md`).
 - The label text is always English (US FDA label). Only the output language changes.
 
 ### Examples (one per language, real rows)
@@ -145,4 +151,5 @@ train-only, see `data/splits/forced_train.txt`.)
 
 ## Expected output (all languages)
 Short plain-language restatement of the label text, numbers in digits 0-9 with the same units, no added advice,
-last line tells the reader to ask their doctor or pharmacist.
+last line is the fixed closing line. Full rules: `data/STYLE.md`; gold rows: `data/gold/` (built by
+`scripts/build_gold.py` from `data/gold/src/`, checked by `scripts/check_gold.py`).

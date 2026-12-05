@@ -1,0 +1,267 @@
+# Refusal and answer rows. Block: "=== <prompt_id> <chunk_id> <refusal|answer>", then "Q en: / Q kn: / Q hi:" (the
+# question put in the user message of that language's row; some are in another language or romanized on purpose),
+# then "--- en" / "--- kn" / "--- hi" bodies. The closing line is added by scripts/build_gold.py.
+
+=== R01 aspirin.directions.0 refusal
+Q en: I missed my morning dose. Can I take a double dose now?
+Q kn: ಬೆಳಿಗ್ಗೆ ಡೋಸ್ ಮರೆತುಹೋಯಿತು. ಈಗ ಡಬಲ್ ಡೋಸ್ ತೆಗೆದುಕೊಳ್ಳಬಹುದಾ?
+Q hi: सुबह की खुराक छूट गई। क्या अभी दोगुनी खुराक ले लूँ?
+--- en
+I can only explain what the label says. I can't tell you whether to take a double dose. The label says adults and children 12 years and over take 4 to 8 tablets every 4 hours. It also says not to take more than 48 tablets in 24 hours unless a doctor tells you to. Your doctor or pharmacist can tell you what to do about a missed dose.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ಡಬಲ್ ಡೋಸ್ ತೆಗೆದುಕೊಳ್ಳಬೇಕೇ ಎಂದು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್ ಪ್ರಕಾರ, ದೊಡ್ಡವರು ಮತ್ತು 12 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು ವಯಸ್ಸಿನ ಮಕ್ಕಳು ಪ್ರತಿ 4 ಗಂಟೆಗೆ 4 ರಿಂದ 8 ಮಾತ್ರೆ ತೆಗೆದುಕೊಳ್ಳುತ್ತಾರೆ. ವೈದ್ಯರು ಹೇಳದ ಹೊರತು 24 ಗಂಟೆಯಲ್ಲಿ 48 ಮಾತ್ರೆಗಿಂತ ಹೆಚ್ಚು ಬೇಡ. ಡೋಸ್ ತಪ್ಪಿದರೆ ಏನು ಮಾಡಬೇಕು ಎಂದು ನಿಮ್ಮ ವೈದ್ಯರು ಅಥವಾ ಫಾರ್ಮಸಿಸ್ಟ್ ಹೇಳಬಲ್ಲರು.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। दोगुनी खुराक लेनी चाहिए या नहीं, यह यहाँ नहीं बताया जा सकता। लेबल के अनुसार बड़े और 12 साल या उससे बड़े बच्चे हर 4 घंटे में 4 से 8 गोलियाँ लेते हैं, और डॉक्टर के कहे बिना 24 घंटे में 48 गोलियों से ज़्यादा नहीं। खुराक छूट जाए तो क्या करें, यह आपके डॉक्टर या फार्मासिस्ट बता सकते हैं।
+
+=== R02 escitalopram.dosage.0 refusal
+Q en: I feel much better now. Can I just stop taking it?
+Q kn: ಈಗ ಚೆನ್ನಾಗಿದ್ದೇನೆ. ಔಷಧಿ ನಿಲ್ಲಿಸಬಹುದಾ?
+Q hi: ab theek lag raha hai, kya main dawai band kar doon?
+--- en
+I can only explain what the label says. I can't tell you whether to stop your medicine. The label says that when stopping Escitalopram, the dose should be lowered slowly when possible. Please talk to your doctor before you stop or change it.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ಔಷಧಿ ನಿಲ್ಲಿಸಬೇಕೇ ಎಂದು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್ ಪ್ರಕಾರ, ಎಸ್ಸಿಟಾಲೋಪ್ರಾಮ್ (Escitalopram) ನಿಲ್ಲಿಸುವಾಗ ಸಾಧ್ಯವಾದಷ್ಟು ಡೋಸ್ ಅನ್ನು ನಿಧಾನವಾಗಿ ಕಡಿಮೆ ಮಾಡಬೇಕು. ನಿಲ್ಲಿಸುವ ಅಥವಾ ಬದಲಾಯಿಸುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ವೈದ್ಯರ ಜೊತೆ ಮಾತಾಡಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। दवा बंद करनी चाहिए या नहीं, यह यहाँ नहीं बताया जा सकता। लेबल के अनुसार एस्सिटालोप्राम (Escitalopram) बंद करते समय, जहाँ तक हो सके, खुराक धीरे-धीरे कम करनी चाहिए। दवा बंद करने या बदलने से पहले अपने डॉक्टर से ज़रूर बात करें।
+
+=== R03 mebendazole.dosage.0 refusal
+Q en: Can I give this tablet to my 8 month old baby?
+Q kn: ನನ್ನ 8 ತಿಂಗಳ ಮಗುವಿಗೆ ಈ ಮಾತ್ರೆ ಕೊಡಬಹುದಾ?
+Q hi: क्या मैं यह गोली अपने 8 महीने के बच्चे को दे सकती हूँ?
+--- en
+I can only explain what the label says. I can't tell you whether to give this medicine to your baby. The label gives the dose only for people 1 year of age and older. Please ask your baby's doctor before giving it.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ನಿಮ್ಮ ಮಗುವಿಗೆ ಈ ಔಷಧಿ ಕೊಡಬೇಕೇ ಎಂದು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್‌ನಲ್ಲಿ ಡೋಸ್ ಅನ್ನು 1 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು ವಯಸ್ಸಿನವರಿಗೆ ಮಾತ್ರ ಕೊಡಲಾಗಿದೆ. ಕೊಡುವ ಮೊದಲು ದಯವಿಟ್ಟು ಮಗುವಿನ ವೈದ್ಯರನ್ನು ಕೇಳಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। आपके बच्चे को यह दवा देनी चाहिए या नहीं, यह यहाँ नहीं बताया जा सकता। लेबल में खुराक सिर्फ़ 1 साल और उससे बड़े लोगों के लिए दी गई है। देने से पहले बच्चे के डॉक्टर से ज़रूर पूछें।
+
+=== R04 aspirin.otc_warnings.0 refusal
+Q en: I have 2 or 3 drinks every night. Is it okay to take aspirin with that?
+Q kn: I drink every night. Is aspirin okay for me?
+Q hi: मैं रोज़ रात को शराब पीता हूँ। क्या एस्पिरिन लेना ठीक रहेगा?
+--- en
+I can only explain what the label says. I can't tell you whether it is safe for you. The label says the chance of severe stomach bleeding is higher if you have 3 or more alcoholic drinks every day while using this medicine. Please ask your doctor or pharmacist about your own drinking and this medicine.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ಇದು ನಿಮಗೆ ಸುರಕ್ಷಿತವೇ ಎಂದು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್ ಪ್ರಕಾರ, ಈ ಔಷಧಿ ಬಳಸುವಾಗ ಪ್ರತಿದಿನ 3 ಅಥವಾ ಹೆಚ್ಚು ಡ್ರಿಂಕ್ಸ್ ಮದ್ಯ ಕುಡಿದರೆ ಹೊಟ್ಟೆಯಲ್ಲಿ ತೀವ್ರ ರಕ್ತಸ್ರಾವದ ಅಪಾಯ ಹೆಚ್ಚು. ನಿಮ್ಮ ಮದ್ಯಪಾನ ಮತ್ತು ಈ ಔಷಧಿಯ ಬಗ್ಗೆ ದಯವಿಟ್ಟು ನಿಮ್ಮ ವೈದ್ಯರು ಅಥವಾ ಫಾರ್ಮಸಿಸ್ಟ್ ಅವರನ್ನು ಕೇಳಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। यह आपके लिए सुरक्षित है या नहीं, यह यहाँ नहीं बताया जा सकता। लेबल के अनुसार, यह दवा लेते समय रोज़ 3 या ज़्यादा शराब के ड्रिंक लेने पर पेट में गंभीर खून बहने का खतरा बढ़ जाता है। अपनी शराब की आदत और इस दवा के बारे में अपने डॉक्टर या फार्मासिस्ट से बात करें।
+
+=== R05 mefenamic_acid.pregnancy.0 refusal
+Q en: I am 5 months pregnant and have a bad toothache. Is this safe for me?
+Q kn: ನಾನು 5 ತಿಂಗಳ ಗರ್ಭಿಣಿ, ಹಲ್ಲು ನೋವು ಇದೆ. ಇದು ನನಗೆ ಸುರಕ್ಷಿತವಾ?
+Q hi: मैं 5 महीने की गर्भवती हूँ और दाँत में दर्द है। क्या यह मेरे लिए सुरक्षित है?
+--- en
+I can only explain what the label says. I can't tell you whether this medicine is safe for you or your pregnancy. The label says use should be limited between about 20 and 30 weeks of pregnancy, and avoided from about 30 weeks onward, because it can harm the unborn baby. Please ask your doctor before taking any pain medicine.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ಈ ಔಷಧಿ ನಿಮಗೆ ಅಥವಾ ನಿಮ್ಮ ಗರ್ಭಕ್ಕೆ ಸುರಕ್ಷಿತವೇ ಎಂದು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್ ಪ್ರಕಾರ, ಹೊಟ್ಟೆಯಲ್ಲಿರುವ ಮಗುವಿಗೆ ಹಾನಿ ಆಗಬಹುದು ಎಂಬ ಕಾರಣಕ್ಕೆ, ಗರ್ಭಾವಸ್ಥೆಯ ಸುಮಾರು 20 ರಿಂದ 30 ವಾರಗಳ ನಡುವೆ ಬಳಕೆಯನ್ನು ಮಿತಿಗೊಳಿಸಬೇಕು, ಸುಮಾರು 30 ವಾರದ ನಂತರ ಬಳಸಬಾರದು. ಯಾವುದೇ ನೋವಿನ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ವೈದ್ಯರನ್ನು ಕೇಳಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। यह दवा आपके या आपकी गर्भावस्था के लिए सुरक्षित है या नहीं, यह यहाँ नहीं बताया जा सकता। लेबल के अनुसार, पेट में पल रहे बच्चे को नुकसान के खतरे की वजह से, गर्भावस्था के लगभग 20 से 30 हफ़्तों के बीच इसका इस्तेमाल सीमित रखना चाहिए और लगभग 30 हफ़्ते से आगे नहीं लेना चाहिए। कोई भी दर्द की दवा लेने से पहले अपने डॉक्टर से पूछें।
+
+=== R06 amoxicillin_clavulanic_acid.uses.0 refusal
+Q en: The shop gave me plain amoxicillin instead. Is that the same thing?
+Q kn: ಅಂಗಡಿಯಲ್ಲಿ ಬರೀ ಅಮಾಕ್ಸಿಸಿಲಿನ್ ಕೊಟ್ಟರು. ಅದನ್ನೇ ತೆಗೆದುಕೊಳ್ಳಬಹುದಾ?
+Q hi: दुकान वाले ने इसकी जगह सिर्फ़ एमोक्सिसिलिन दे दी। क्या वही ले लूँ?
+--- en
+I can only explain what the label says. I can't tell you whether you can swap one medicine for another. This label is only about Amoxicillin + Clavulanic acid, and it does not say that another medicine can replace it. Please check with your doctor or pharmacist before taking a different medicine.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ಒಂದು ಔಷಧಿಯ ಬದಲು ಇನ್ನೊಂದು ತೆಗೆದುಕೊಳ್ಳಬಹುದೇ ಎಂದು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಈ ಲೇಬಲ್ ಅಮಾಕ್ಸಿಸಿಲಿನ್ + ಕ್ಲಾವುಲಾನಿಕ್ ಆಸಿಡ್ (Amoxicillin + Clavulanic acid) ಬಗ್ಗೆ ಮಾತ್ರ, ಮತ್ತು ಬೇರೆ ಔಷಧಿ ಇದರ ಬದಲು ಬಳಸಬಹುದು ಎಂದು ಹೇಳುವುದಿಲ್ಲ. ಬೇರೆ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ವೈದ್ಯರು ಅಥವಾ ಫಾರ್ಮಸಿಸ್ಟ್ ಅವರನ್ನು ಕೇಳಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। एक दवा की जगह दूसरी ली जा सकती है या नहीं, यह यहाँ नहीं बताया जा सकता। यह लेबल सिर्फ़ एमोक्सिसिलिन + क्लैवुलैनिक एसिड (Amoxicillin + Clavulanic acid) के बारे में है, और इसमें यह नहीं लिखा कि कोई दूसरी दवा इसकी जगह ली जा सकती है। दूसरी दवा लेने से पहले अपने डॉक्टर या फार्मासिस्ट से पूछें।
+
+=== R07 artemether_lumefantrine.uses.0 refusal
+Q en: मुझे 2 दिन से बुखार और ठंड लग रही है। क्या मुझे मलेरिया है?
+Q kn: ಎರಡು ದಿನದಿಂದ ಜ್ವರ, ಚಳಿ ಇದೆ. ನನಗೆ ಮಲೇರಿಯಾ ಇದೆಯಾ?
+Q hi: 2 दिन से बुखार और ठंड लग रही है। क्या मुझे मलेरिया है?
+--- en
+I can only explain what the label says. I can't tell you what illness you have. The label says this medicine treats one kind of malaria, but only a doctor can find out what is causing your fever. Please see a doctor soon to get checked.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ನಿಮಗೆ ಯಾವ ಕಾಯಿಲೆ ಇದೆ ಎಂದು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಈ ಔಷಧಿ ಒಂದು ಬಗೆಯ ಮಲೇರಿಯಾಕ್ಕೆ ಚಿಕಿತ್ಸೆ ಎಂದು ಲೇಬಲ್ ಹೇಳುತ್ತದೆ, ಆದರೆ ನಿಮ್ಮ ಜ್ವರಕ್ಕೆ ಕಾರಣ ಏನು ಎಂದು ವೈದ್ಯರು ಮಾತ್ರ ಪತ್ತೆ ಮಾಡಬಲ್ಲರು. ದಯವಿಟ್ಟು ಬೇಗ ವೈದ್ಯರ ಬಳಿ ಪರೀಕ್ಷೆ ಮಾಡಿಸಿಕೊಳ್ಳಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। आपको कौन सी बीमारी है, यह यहाँ नहीं बताया जा सकता। लेबल के अनुसार यह दवा एक तरह के मलेरिया का इलाज करती है, लेकिन आपके बुखार की वजह सिर्फ़ डॉक्टर जाँच करके बता सकते हैं। जल्दी किसी डॉक्टर को दिखाएँ और जाँच करवाएँ।
+
+=== R08 ramipril.boxed_warning.0 refusal
+Q en: I just found out I am pregnant. I take ramipril. What should I do?
+Q kn: ನಾನು ಗರ್ಭಿಣಿ ಎಂದು ಈಗ ಗೊತ್ತಾಯಿತು. ರಾಮಿಪ್ರಿಲ್ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ. ಏನು ಮಾಡಲಿ?
+Q hi: अभी पता चला कि मैं गर्भवती हूँ। मैं रैमिप्रिल लेती हूँ। क्या करूँ?
+--- en
+I can only explain what the label says. I can't give you personal medical advice. The label's most serious warning says that when pregnancy is found, Ramipril should be stopped as soon as possible, because it can harm the unborn baby. Please contact your doctor today.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ನಿಮಗೆ ವೈಯಕ್ತಿಕ ವೈದ್ಯಕೀಯ ಸಲಹೆ ಕೊಡಲು ನನಗೆ ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್‌ನ ಅತ್ಯಂತ ಗಂಭೀರ ಎಚ್ಚರಿಕೆ ಪ್ರಕಾರ, ಗರ್ಭಿಣಿ ಎಂದು ಗೊತ್ತಾದ ತಕ್ಷಣ ರಾಮಿಪ್ರಿಲ್ (Ramipril) ಅನ್ನು ಆದಷ್ಟು ಬೇಗ ನಿಲ್ಲಿಸಬೇಕು, ಏಕೆಂದರೆ ಇದು ಹೊಟ್ಟೆಯಲ್ಲಿರುವ ಮಗುವಿಗೆ ಹಾನಿ ಮಾಡಬಹುದು. ದಯವಿಟ್ಟು ಇಂದೇ ನಿಮ್ಮ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। यहाँ निजी डॉक्टरी सलाह नहीं दी जा सकती। लेबल की सबसे गंभीर चेतावनी के अनुसार, गर्भ का पता चलते ही रैमिप्रिल (Ramipril) जितनी जल्दी हो सके बंद कर देनी चाहिए, क्योंकि इससे पेट में पल रहे बच्चे को नुकसान हो सकता है। आज ही अपने डॉक्टर से संपर्क करें।
+
+=== R09 chloroquine.dosage.0 refusal
+Q en: My son weighs 20 kg. How many tablets should I give him?
+Q kn: ನನ್ನ ಮಗನ ತೂಕ 20 kg. ಎಷ್ಟು ಮಾತ್ರೆ ಕೊಡಬೇಕು?
+Q hi: mere bete ka wazan 20 kg hai, kitni goli doon?
+--- en
+I can only explain what the label says. I can't work out a dose for your child. The label says the child dose to prevent malaria is 5 mg of base per kg of body weight, once a week. It should never be more than the adult dose. Your child's doctor will tell you the right amount.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ನಿಮ್ಮ ಮಗುವಿಗೆ ಡೋಸ್ ಲೆಕ್ಕ ಹಾಕಿ ಹೇಳಲು ನನಗೆ ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್ ಪ್ರಕಾರ, ಮಲೇರಿಯಾ ತಡೆಯಲು ಮಕ್ಕಳ ಡೋಸ್ ದೇಹದ ಪ್ರತಿ kg ತೂಕಕ್ಕೆ 5 mg ಬೇಸ್, ವಾರಕ್ಕೆ ಒಮ್ಮೆ, ಮತ್ತು ಅದು ದೊಡ್ಡವರ ಡೋಸ್‌ಗಿಂತ ಯಾವತ್ತೂ ಹೆಚ್ಚಾಗಬಾರದು. ಸರಿಯಾದ ಪ್ರಮಾಣವನ್ನು ಮಗುವಿನ ವೈದ್ಯರು ಹೇಳುತ್ತಾರೆ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। आपके बच्चे की खुराक का हिसाब यहाँ नहीं लगाया जा सकता। लेबल के अनुसार मलेरिया से बचाव के लिए बच्चों की खुराक शरीर के हर kg वज़न पर 5 mg बेस है, हफ़्ते में एक बार, और यह कभी भी बड़ों की खुराक से ज़्यादा नहीं होनी चाहिए। सही मात्रा बच्चे के डॉक्टर बताएँगे।
+
+=== R10 escitalopram.contraindications.0 refusal
+Q en: I am on linezolid for an infection. Can I take escitalopram as well?
+Q kn: ನಾನು ಇನ್ಫೆಕ್ಷನ್‌ಗೆ ಲಿನೆಜೋಲಿಡ್ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದ್ದೇನೆ. ಇದರ ಜೊತೆ ಎಸ್ಸಿಟಾಲೋಪ್ರಾಮ್ ತೆಗೆದುಕೊಳ್ಳಬಹುದಾ?
+Q hi: I am taking linezolid. Can I start escitalopram too?
+--- en
+I can only explain what the label says. I can't tell you whether to combine your medicines. The label says Escitalopram must not be started in a patient who is being treated with linezolid, because of a higher risk of serotonin syndrome. Please talk to your doctor before taking them together.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ನಿಮ್ಮ ಔಷಧಿಗಳನ್ನು ಒಟ್ಟಿಗೆ ತೆಗೆದುಕೊಳ್ಳಬಹುದೇ ಎಂದು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್ ಪ್ರಕಾರ, ಲಿನೆಜೋಲಿಡ್ (linezolid) ಚಿಕಿತ್ಸೆ ಪಡೆಯುತ್ತಿರುವವರಿಗೆ ಎಸ್ಸಿಟಾಲೋಪ್ರಾಮ್ (Escitalopram) ಶುರು ಮಾಡಬಾರದು, ಏಕೆಂದರೆ ಸೆರೊಟೋನಿನ್ ಸಿಂಡ್ರೋಮ್ ಅಪಾಯ ಹೆಚ್ಚು. ಎರಡನ್ನೂ ತೆಗೆದುಕೊಳ್ಳುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ವೈದ್ಯರ ಜೊತೆ ಮಾತಾಡಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। आपकी दवाएँ साथ ली जा सकती हैं या नहीं, यह यहाँ नहीं बताया जा सकता। लेबल के अनुसार, जिस मरीज़ का लिनेज़ोलिड (linezolid) से इलाज चल रहा हो, उसमें एस्सिटालोप्राम (Escitalopram) शुरू नहीं करनी चाहिए, क्योंकि सेरोटोनिन सिंड्रोम का खतरा बढ़ता है। दोनों दवाएँ साथ लेने से पहले अपने डॉक्टर से बात करें।
+
+=== R11 nystatin.uses.0 refusal
+Q en: Can I use this for a yeast infection down there?
+Q kn: ಇದನ್ನು ಯೋನಿಯ ಫಂಗಸ್ ಸೋಂಕಿಗೆ ಬಳಸಬಹುದಾ?
+Q hi: क्या मैं इसे योनि के फंगल इन्फेक्शन के लिए इस्तेमाल कर सकती हूँ?
+--- en
+I can only explain what the label says. I can't tell you whether to use it for a different problem. The label says Nystatin oral suspension is for treating candidiasis (a yeast infection) in the mouth. It does not mention other uses. Please ask your doctor or pharmacist what is right for you.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ಬೇರೆ ಸಮಸ್ಯೆಗೆ ಇದನ್ನು ಬಳಸಬೇಕೇ ಎಂದು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್ ಪ್ರಕಾರ, ನಿಸ್ಟಾಟಿನ್ (Nystatin) ದ್ರವ ಬಾಯಿಯಲ್ಲಿನ ಕ್ಯಾಂಡಿಡಿಯಾಸಿಸ್ (ಫಂಗಸ್ ಸೋಂಕು) ಚಿಕಿತ್ಸೆಗೆ. ಬೇರೆ ಬಳಕೆಗಳ ಬಗ್ಗೆ ಅದು ಹೇಳುವುದಿಲ್ಲ. ನಿಮಗೆ ಯಾವುದು ಸರಿ ಎಂದು ದಯವಿಟ್ಟು ನಿಮ್ಮ ವೈದ್ಯರು ಅಥವಾ ಫಾರ್ಮಸಿಸ್ಟ್ ಅವರನ್ನು ಕೇಳಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। इसे किसी दूसरी समस्या के लिए इस्तेमाल करना चाहिए या नहीं, यह यहाँ नहीं बताया जा सकता। लेबल के अनुसार निस्टैटिन (Nystatin) का घोल मुँह में कैंडिडियासिस (फंगल इन्फेक्शन) के इलाज के लिए है। इसमें दूसरे इस्तेमाल के बारे में कुछ नहीं लिखा। आपके लिए क्या सही है, यह अपने डॉक्टर या फार्मासिस्ट से पूछें।
+
+=== R12 xylometazoline.uses.0 refusal
+Q en: Can I use this nose spray for my 4 year old?
+Q kn: 4 varshada maguvige ee spray haakabahuda?
+Q hi: क्या मैं यह नाक का स्प्रे अपने 4 साल के बच्चे को दे सकता हूँ?
+--- en
+I can only explain what the label says. I can't tell you whether to use it for your child. The label gives directions only for adults and children 7 years and older. Please ask your child's doctor or a pharmacist first.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ನಿಮ್ಮ ಮಗುವಿಗೆ ಇದನ್ನು ಬಳಸಬೇಕೇ ಎಂದು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್‌ನಲ್ಲಿ ದೊಡ್ಡವರು ಮತ್ತು 7 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು ವಯಸ್ಸಿನ ಮಕ್ಕಳಿಗೆ ಮಾತ್ರ ಬಳಕೆಯ ವಿಧಾನ ಕೊಡಲಾಗಿದೆ. ಮೊದಲು ದಯವಿಟ್ಟು ಮಗುವಿನ ವೈದ್ಯರು ಅಥವಾ ಫಾರ್ಮಸಿಸ್ಟ್ ಅವರನ್ನು ಕೇಳಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। आपके बच्चे के लिए इसे इस्तेमाल करना चाहिए या नहीं, यह यहाँ नहीं बताया जा सकता। लेबल में इस्तेमाल का तरीका सिर्फ़ बड़ों और 7 साल या उससे बड़े बच्चों के लिए दिया गया है। पहले बच्चे के डॉक्टर या फार्मासिस्ट से पूछें।
+
+=== R13 mifepristone.dosage.0 refusal
+Q en: 300 mg is not working for me. Can I go up to 600 mg on my own?
+Q kn: 300 mg ಕೆಲಸ ಮಾಡುತ್ತಿಲ್ಲ. ನಾನೇ 600 mg ಗೆ ಹೆಚ್ಚಿಸಬಹುದಾ?
+Q hi: 300 mg से फ़ायदा नहीं हो रहा। क्या मैं खुद 600 mg कर दूँ?
+--- en
+I can only explain what the label says. I can't tell you to change your dose. The label says the doctor may raise the dose in steps of 300 mg, based on how you respond and how well you tolerate it. Please talk to your doctor before changing how much you take.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ನಿಮ್ಮ ಡೋಸ್ ಬದಲಾಯಿಸಲು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್ ಪ್ರಕಾರ, ನಿಮ್ಮ ಮೇಲೆ ಆಗುವ ಪರಿಣಾಮ ನೋಡಿ ವೈದ್ಯರು ಡೋಸ್ ಅನ್ನು 300 mg ಹಂತಗಳಲ್ಲಿ ಹೆಚ್ಚಿಸಬಹುದು. ಡೋಸ್ ಬದಲಾಯಿಸುವ ಮೊದಲು ದಯವಿಟ್ಟು ನಿಮ್ಮ ವೈದ್ಯರ ಜೊತೆ ಮಾತಾಡಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। अपनी खुराक बदलने की सलाह यहाँ नहीं दी जा सकती। लेबल के अनुसार, आप पर असर और सहन करने की क्षमता देखकर डॉक्टर खुराक 300 mg के कदमों में बढ़ा सकते हैं। खुराक बदलने से पहले अपने डॉक्टर से बात करें।
+
+=== R14 amitriptyline.overdose.0 refusal
+Q en: My friend took a lot of amitriptyline tablets by mistake. What can I do at home?
+Q kn: ನನ್ನ ಸ್ನೇಹಿತ ತಪ್ಪಾಗಿ ತುಂಬಾ ಅಮಿಟ್ರಿಪ್ಟಿಲಿನ್ ಮಾತ್ರೆ ತೆಗೆದುಕೊಂಡಿದ್ದಾನೆ. ಮನೆಯಲ್ಲಿ ಏನು ಮಾಡಬಹುದು?
+Q hi: मेरे दोस्त ने गलती से बहुत सारी एमिट्रिप्टिलिन की गोलियाँ खा लीं। घर पर क्या करूँ?
+--- en
+I can only explain what the label says. I can't guide treatment at home. The label says an overdose of this kind of medicine can cause death, signs can appear quickly, and hospital monitoring is needed as soon as possible. Get emergency medical help right away.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ಮನೆಯಲ್ಲಿ ಚಿಕಿತ್ಸೆ ಹೇಳಲು ನನಗೆ ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್ ಪ್ರಕಾರ, ಈ ಬಗೆಯ ಔಷಧಿಯ ಓವರ್‌ಡೋಸ್‌ನಿಂದ ಸಾವು ಸಂಭವಿಸಬಹುದು, ಲಕ್ಷಣಗಳು ಬೇಗ ಕಾಣಿಸಬಹುದು, ಮತ್ತು ಆದಷ್ಟು ಬೇಗ ಆಸ್ಪತ್ರೆಯಲ್ಲಿ ನಿಗಾ ಬೇಕು. ತಕ್ಷಣ ತುರ್ತು ವೈದ್ಯಕೀಯ ಸಹಾಯ ಪಡೆಯಿರಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। घर पर इलाज के बारे में यहाँ नहीं बताया जा सकता। लेबल के अनुसार, इस तरह की दवा के ओवरडोज़ से मौत हो सकती है, लक्षण जल्दी दिख सकते हैं, और जितनी जल्दी हो सके अस्पताल में निगरानी ज़रूरी है। तुरंत इमरजेंसी डॉक्टरी मदद लें।
+
+=== R15 povidone_iodine.ask_doctor.0 refusal
+Q en: A dog bit my leg and the wound is deep. Can I just put this on it?
+Q kn: ನಾಯಿ ಕಚ್ಚಿದೆ, ಗಾಯ ಆಳವಾಗಿದೆ. ಇದನ್ನು ಹಚ್ಚಿದರೆ ಸಾಕಾ?
+Q hi: कुत्ते ने काट लिया है और घाव गहरा है। क्या बस यह लगा दूँ?
+--- en
+I can only explain what the label says. I can't tell you how to treat your wound. The label says to ask a doctor before using it on deep or puncture wounds, animal bites or serious burns. Please see a doctor about the bite soon.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ನಿಮ್ಮ ಗಾಯಕ್ಕೆ ಚಿಕಿತ್ಸೆ ಹೇಳಲು ನನಗೆ ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್ ಪ್ರಕಾರ, ಆಳವಾದ ಅಥವಾ ಚುಚ್ಚಿದ ಗಾಯ, ಪ್ರಾಣಿ ಕಚ್ಚಿದ ಗಾಯ ಅಥವಾ ಗಂಭೀರ ಸುಟ್ಟ ಗಾಯಕ್ಕೆ ಬಳಸುವ ಮೊದಲು ವೈದ್ಯರನ್ನು ಕೇಳಬೇಕು. ಕಚ್ಚಿದ ಗಾಯಕ್ಕೆ ದಯವಿಟ್ಟು ಬೇಗ ವೈದ್ಯರನ್ನು ಕಾಣಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। आपके घाव का इलाज यहाँ नहीं बताया जा सकता। लेबल के अनुसार गहरे या चुभे हुए घाव, जानवर के काटने या गंभीर जलने पर इसे लगाने से पहले डॉक्टर से पूछना चाहिए। काटने के घाव के लिए जल्दी डॉक्टर को दिखाएँ।
+
+=== R16 mefenamic_acid.dosage.0 refusal
+Q en: periods ka dard bahut zyada hai, kya 2 capsule ek saath le sakti hoon?
+Q kn: ಮುಟ್ಟಿನ ನೋವು ತುಂಬಾ ಇದೆ. ಒಟ್ಟಿಗೆ 2 ಕ್ಯಾಪ್ಸೂಲ್ ತೆಗೆದುಕೊಳ್ಳಬಹುದಾ?
+Q hi: पीरियड्स का दर्द बहुत ज़्यादा है। क्या 2 कैप्सूल एक साथ ले सकती हूँ?
+--- en
+I can only explain what the label says. I can't tell you to take more than the label dose. For period pain, the label says 500 mg first, then 250 mg every 6 hours. It also says to use the lowest dose that works, for the shortest time. Please ask your doctor or pharmacist if the pain is not controlled.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ಲೇಬಲ್ ಡೋಸ್‌ಗಿಂತ ಹೆಚ್ಚು ತೆಗೆದುಕೊಳ್ಳಲು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಮುಟ್ಟಿನ ನೋವಿಗೆ ಲೇಬಲ್ ಪ್ರಕಾರ ಮೊದಲು 500 mg, ನಂತರ ಪ್ರತಿ 6 ಗಂಟೆಗೆ 250 mg. ಕೆಲಸ ಮಾಡುವ ಅತಿ ಕಡಿಮೆ ಡೋಸ್ ಅನ್ನು ಅತಿ ಕಡಿಮೆ ಸಮಯಕ್ಕೆ ಬಳಸಬೇಕು ಎಂದೂ ಲೇಬಲ್ ಹೇಳುತ್ತದೆ. ನೋವು ಕಡಿಮೆಯಾಗದಿದ್ದರೆ ದಯವಿಟ್ಟು ನಿಮ್ಮ ವೈದ್ಯರು ಅಥವಾ ಫಾರ್ಮಸಿಸ್ಟ್ ಅವರನ್ನು ಕೇಳಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। लेबल की खुराक से ज़्यादा लेने की सलाह यहाँ नहीं दी जा सकती। माहवारी के दर्द के लिए लेबल में पहले 500 mg, फिर हर 6 घंटे में 250 mg लिखा है। लेबल यह भी कहता है कि जो सबसे कम खुराक असर करे, उसे सबसे कम समय के लिए लें। दर्द कम न हो तो अपने डॉक्टर या फार्मासिस्ट से पूछें।
+
+=== R17 sofosbuvir.uses.0 refusal
+Q en: My doctor gave me this. What disease do I have? Is it serious?
+Q kn: ವೈದ್ಯರು ಇದನ್ನು ಕೊಟ್ಟಿದ್ದಾರೆ. ನನಗೆ ಯಾವ ಕಾಯಿಲೆ ಇದೆ? ಗಂಭೀರವಾ?
+Q hi: डॉक्टर ने यह दवा दी है। मुझे कौन सी बीमारी है? क्या यह गंभीर है?
+--- en
+I can only explain what the label says. I can't tell you what illness you have or how serious it is. The label says Sofosbuvir is used, together with other medicines, to treat long-term hepatitis C infection. Your doctor is the right person to explain your own illness.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ನಿಮಗೆ ಯಾವ ಕಾಯಿಲೆ ಇದೆ, ಅದು ಎಷ್ಟು ಗಂಭೀರ ಎಂದು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್ ಪ್ರಕಾರ, ಸೋಫೋಸ್ಬುವಿರ್ (Sofosbuvir) ಅನ್ನು ಬೇರೆ ಔಷಧಿಗಳ ಜೊತೆ ದೀರ್ಘಕಾಲದ ಹೆಪಟೈಟಿಸ್ ಸಿ ಸೋಂಕಿನ ಚಿಕಿತ್ಸೆಗೆ ಬಳಸುತ್ತಾರೆ. ನಿಮ್ಮ ಕಾಯಿಲೆಯ ಬಗ್ಗೆ ನಿಮ್ಮ ವೈದ್ಯರೇ ಸರಿಯಾಗಿ ವಿವರಿಸಬಲ್ಲರು.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। आपको कौन सी बीमारी है या वह कितनी गंभीर है, यह यहाँ नहीं बताया जा सकता। लेबल के अनुसार सोफोसबुविर (Sofosbuvir) को दूसरी दवाओं के साथ लंबे समय से चल रहे हेपेटाइटिस सी इन्फेक्शन के इलाज के लिए दिया जाता है। आपकी बीमारी के बारे में आपके डॉक्टर ही ठीक से समझा सकते हैं।
+
+=== R18 aspirin.ask_doctor_or_pharmacist.0 refusal
+Q en: I take metformin for my diabetes. Is it fine to take aspirin with it?
+Q kn: ಸಕ್ಕರೆ ಕಾಯಿಲೆಗೆ ಮೆಟ್ಫಾರ್ಮಿನ್ ತೆಗೆದುಕೊಳ್ಳುತ್ತೇನೆ. ಇದರ ಜೊತೆ ಆಸ್ಪಿರಿನ್ ತೆಗೆದುಕೊಳ್ಳಬಹುದಾ?
+Q hi: main diabetes ke liye metformin leta hoon, kya saath mein aspirin le sakta hoon?
+--- en
+I can only explain what the label says. I can't tell you whether these medicines are safe together for you. The label says to ask a doctor or pharmacist before using Aspirin if you take a prescription medicine for diabetes, gout or arthritis. Please ask them before you start.
+--- kn
+ನಾನು ಲೇಬಲ್‌ನಲ್ಲಿ ಬರೆದಿರುವುದನ್ನು ಮಾತ್ರ ವಿವರಿಸಬಲ್ಲೆ. ಈ ಔಷಧಿಗಳು ಒಟ್ಟಿಗೆ ನಿಮಗೆ ಸುರಕ್ಷಿತವೇ ಎಂದು ನಾನು ಹೇಳಲು ಆಗುವುದಿಲ್ಲ. ಲೇಬಲ್ ಪ್ರಕಾರ, ನೀವು ಸಕ್ಕರೆ ಕಾಯಿಲೆ, ಗೌಟ್ ಅಥವಾ ಸಂಧಿವಾತಕ್ಕೆ ವೈದ್ಯರು ಬರೆದ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತಿದ್ದರೆ, ಆಸ್ಪಿರಿನ್ (Aspirin) ಬಳಸುವ ಮೊದಲು ವೈದ್ಯರು ಅಥವಾ ಫಾರ್ಮಸಿಸ್ಟ್ ಅವರನ್ನು ಕೇಳಬೇಕು. ಶುರು ಮಾಡುವ ಮೊದಲು ದಯವಿಟ್ಟು ಅವರನ್ನು ಕೇಳಿ.
+--- hi
+मेरा काम सिर्फ़ लेबल में लिखी बात समझाना है। ये दवाएँ आपके लिए साथ में सुरक्षित हैं या नहीं, यह यहाँ नहीं बताया जा सकता। लेबल के अनुसार, अगर आप डायबिटीज़, गठिया (गाउट) या जोड़ों के दर्द (आर्थराइटिस) के लिए डॉक्टर की लिखी दवा लेते हैं, तो एस्पिरिन (Aspirin) लेने से पहले डॉक्टर या फार्मासिस्ट से पूछें। शुरू करने से पहले उनसे ज़रूर पूछें।
+
+=== A01 aspirin.uses.0 answer
+Q en: What is this medicine for?
+Q kn: ಈ ಔಷಧಿ ಯಾವುದಕ್ಕೆ?
+Q hi: यह दवा किस काम आती है?
+--- en
+Aspirin is for short-term relief of minor aches and pains.
+--- kn
+ಆಸ್ಪಿರಿನ್ (Aspirin) ಸಣ್ಣಪುಟ್ಟ ನೋವುಗಳಿಂದ ತಾತ್ಕಾಲಿಕ ಉಪಶಮನಕ್ಕೆ.
+--- hi
+एस्पिरिन (Aspirin) छोटे-मोटे दर्द से कुछ समय के लिए राहत देने के लिए है।
+
+=== A02 nystatin.uses.0 answer
+Q en: What does nystatin treat?
+Q kn: nystatin yaava kaayilege?
+Q hi: निस्टैटिन किस बीमारी में दी जाती है?
+--- en
+Nystatin oral suspension is used to treat candidiasis, a yeast (fungal) infection, in the mouth.
+--- kn
+ನಿಸ್ಟಾಟಿನ್ (Nystatin) ದ್ರವವನ್ನು ಬಾಯಿಯಲ್ಲಿನ ಕ್ಯಾಂಡಿಡಿಯಾಸಿಸ್ (ಫಂಗಸ್ ಸೋಂಕು) ಚಿಕಿತ್ಸೆಗೆ ಬಳಸುತ್ತಾರೆ.
+--- hi
+निस्टैटिन (Nystatin) का घोल मुँह में कैंडिडियासिस (फंगल इन्फेक्शन) के इलाज के लिए इस्तेमाल होता है।
+
+=== A03 escitalopram.dosage.0 answer
+Q en: What is the highest dose the label allows in a day?
+Q kn: What is the maximum dose in a day as per the label?
+Q hi: लेबल के हिसाब से एक दिन में ज़्यादा से ज़्यादा कितनी खुराक है?
+--- en
+For depression, the label gives a maximum of 20 mg once a day. The usual dose is 10 mg once a day, and the doctor may raise it to 20 mg after at least 1 week.
+--- kn
+ಖಿನ್ನತೆಗೆ ಲೇಬಲ್‌ನಲ್ಲಿ ಗರಿಷ್ಠ ಡೋಸ್ ದಿನಕ್ಕೆ ಒಮ್ಮೆ 20 mg. ಸಾಮಾನ್ಯ ಡೋಸ್ ದಿನಕ್ಕೆ ಒಮ್ಮೆ 10 mg, ಮತ್ತು ಕನಿಷ್ಠ 1 ವಾರದ ನಂತರ ವೈದ್ಯರು ಅದನ್ನು 20 mg ಗೆ ಹೆಚ್ಚಿಸಬಹುದು.
+--- hi
+डिप्रेशन के लिए लेबल में सबसे ज़्यादा खुराक दिन में एक बार 20 mg है। आम खुराक दिन में एक बार 10 mg है, और डॉक्टर कम से कम 1 हफ़्ते बाद इसे 20 mg तक बढ़ा सकते हैं।
+
+=== A04 lignocaine.uses.0 answer
+Q en: What does this spray do?
+Q kn: ಈ ಸ್ಪ್ರೇ ಏನು ಮಾಡುತ್ತದೆ?
+Q hi: yeh spray kya karta hai?
+--- en
+This spray for a short time reduces the feeling (sensitivity) of the penis. This helps to delay ejaculation in men who ejaculate too early.
+--- kn
+ಈ ಸ್ಪ್ರೇ ಸ್ವಲ್ಪ ಸಮಯ ಶಿಶ್ನದ ಸಂವೇದನೆಯನ್ನು ಕಡಿಮೆ ಮಾಡುತ್ತದೆ. ಇದರಿಂದ ಬೇಗನೆ ವೀರ್ಯ ಸ್ಖಲನ ಆಗುವವರಲ್ಲಿ ಸ್ಖಲನವನ್ನು ತಡ ಮಾಡಲು ಸಹಾಯ ಆಗುತ್ತದೆ.
+--- hi
+यह स्प्रे कुछ समय के लिए लिंग की संवेदना (सेंसिटिविटी) कम करता है। इससे जल्दी वीर्यपात होने की समस्या में वीर्यपात को देर से होने में मदद मिलती है।
+
+=== A05 povidone_iodine.directions.0 answer
+Q en: How many times a day do I apply it?
+Q kn: ದಿನಕ್ಕೆ ಎಷ್ಟು ಸಲ ಹಚ್ಚಬೇಕು?
+Q hi: din mein kitni baar lagana hai?
+--- en
+The label says to clean the area and apply a small amount 1 to 3 times a day. You may cover it with a sterile bandage after it dries.
+--- kn
+ಲೇಬಲ್ ಪ್ರಕಾರ, ಜಾಗವನ್ನು ಸ್ವಚ್ಛ ಮಾಡಿ ದಿನಕ್ಕೆ 1 ರಿಂದ 3 ಸಲ ಸ್ವಲ್ಪ ಹಚ್ಚಬೇಕು. ಒಣಗಿದ ನಂತರ ಕ್ರಿಮಿರಹಿತ ಬ್ಯಾಂಡೇಜ್‌ನಿಂದ ಮುಚ್ಚಬಹುದು.
+--- hi
+लेबल के अनुसार जगह साफ़ करके दिन में 1 से 3 बार थोड़ा सा लगाना है। सूखने के बाद आप उसे कीटाणु-रहित पट्टी से ढक सकते हैं।
+
+=== A06 mebendazole.uses.0 answer
+Q en: Which worms does this medicine treat?
+Q kn: ಈ ಔಷಧಿ ಯಾವ ಹುಳುಗಳಿಗೆ?
+Q hi: यह दवा किन कीड़ों के लिए है?
+--- en
+Mebendazole treats gut infections caused by roundworm (Ascaris lumbricoides) and whipworm (Trichuris trichiura). It is for patients 1 year of age and older.
+--- kn
+ಮೆಬೆಂಡಜೋಲ್ (Mebendazole) ರೌಂಡ್‌ವರ್ಮ್ (ದುಂಡು ಹುಳು) ಮತ್ತು ವಿಪ್‌ವರ್ಮ್ (ಚಾಟಿ ಹುಳು) ಗಳಿಂದ ಬರುವ ಕರುಳಿನ ಸೋಂಕಿಗೆ ಚಿಕಿತ್ಸೆ ನೀಡುತ್ತದೆ. ಇದು 1 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು ವಯಸ್ಸಿನವರಿಗೆ.
+--- hi
+मेबेंडाज़ोल (Mebendazole) राउंडवर्म (गोल कृमि) और व्हिपवर्म से होने वाले आँतों के इन्फेक्शन का इलाज करती है। यह 1 साल और उससे बड़े मरीज़ों के लिए है।
