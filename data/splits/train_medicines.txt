@@ -1,0 +1,173 @@
+# Train medicines (all other labelled NLEM medicines). medicine_id<TAB>name_in<TAB>name_us
+abacavir	Abacavir	abacavir
+abacavir_lamivudine	Abacavir + Lamivudine	abacavir and lamivudine
+acetazolamide	Acetazolamide	acetazolamide
+acyclovir	Acyclovir	acyclovir
+albendazole	Albendazole	albendazole
+all_trans_retinoic_acid	All-trans retinoic acid (ATRA)	tretinoin
+allopurinol	Allopurinol	allopurinol
+amiodarone	Amiodarone	amiodarone hydrochloride
+amlodipine	Amlodipine	amlodipine besylate
+amoxicillin	Amoxicillin	amoxicillin
+atorvastatin	Atorvastatin	atorvastatin calcium
+atropine	Atropine	atropine sulfate
+azathioprine	Azathioprine	azathioprine
+azithromycin	Azithromycin	azithromycin
+baclofen	Baclofen	baclofen
+bedaquiline	Bedaquiline	bedaquiline fumarate
+betamethasone_48	Betamethasone (topical)	betamethasone valerate
+bicalutamide	Bicalutamide	bicalutamide
+bisacodyl	Bisacodyl	bisacodyl
+budesonide	Budesonide	budesonide
+budesonide_formoterol	Budesonide + Formoterol	budesonide and formoterol fumarate dihydrate
+caffeine	Caffeine	caffeine
+calcium_carbonate	Calcium carbonate	calcium carbonate
+calcium_folinate	Calcium folinate (Leucovorin)	leucovorin calcium
+carboxymethyl_cellulose	Carboxymethyl cellulose	carboxymethylcellulose sodium
+cefadroxil	Cefadroxil	cefadroxil
+cefixime	Cefixime	cefixime
+cefuroxime	Cefuroxime	cefuroxime axetil
+cetirizine	Cetirizine	cetirizine hydrochloride
+chlorambucil	Chlorambucil	chlorambucil
+chlorhexidine	Chlorhexidine	chlorhexidine gluconate
+ciclosporin	Ciclosporin (Cyclosporine)	cyclosporine
+ciprofloxacin	Ciprofloxacin	ciprofloxacin
+clarithromycin	Clarithromycin	clarithromycin
+clindamycin	Clindamycin	clindamycin phosphate
+clobazam	Clobazam	clobazam
+clofazimine	Clofazimine	clofazimine
+clomifene	Clomifene (Clomiphene)	clomiphene citrate
+clomipramine	Clomipramine	clomipramine hydrochloride
+clonazepam	Clonazepam	clonazepam
+clopidogrel	Clopidogrel	clopidogrel bisulfate
+clozapine	Clozapine	clozapine
+co_trimoxazole	Co-trimoxazole	sulfamethoxazole and trimethoprim
+colchicine	Colchicine	colchicine
+cyclophosphamide	Cyclophosphamide	cyclophosphamide
+cycloserine	Cycloserine	cycloserine
+dabigatran	Dabigatran	dabigatran etexilate
+dapsone	Dapsone	dapsone
+darunavir	Darunavir	darunavir
+dexamethasone	Dexamethasone	dexamethasone
+diazepam	Diazepam	diazepam
+diclofenac	Diclofenac	diclofenac sodium
+dicyclomine	Dicyclomine	dicyclomine hydrochloride
+digoxin	Digoxin	digoxin
+diltiazem	Diltiazem	diltiazem hydrochloride
+dolutegravir	Dolutegravir	dolutegravir sodium
+donepezil	Donepezil	donepezil hydrochloride
+doxycycline	Doxycycline	doxycycline hyclate
+efavirenz	Efavirenz	efavirenz
+entecavir	Entecavir	entecavir
+ethambutol	Ethambutol	ethambutol hydrochloride
+ethinylestradiol_levonorgestrel	Ethinylestradiol + Levonorgestrel	levonorgestrel and ethinyl estradiol
+ferrous_salts	Ferrous salts	ferrous sulfate
+fluconazole	Fluconazole	fluconazole
+fludrocortisone	Fludrocortisone	fludrocortisone acetate
+fluoxetine	Fluoxetine	fluoxetine hydrochloride
+folic_acid	Folic acid	folic acid
+furosemide	Furosemide	furosemide
+gefitinib	Gefitinib	gefitinib
+gentian_violet	Gentian violet (Methylrosanilinium)	gentian violet
+glimepiride	Glimepiride	glimepiride
+glycerin	Glycerin	glycerin
+griseofulvin	Griseofulvin	griseofulvin
+haloperidol	Haloperidol	haloperidol
+hydrochlorothiazide	Hydrochlorothiazide	hydrochlorothiazide
+hydroxychloroquine	Hydroxychloroquine	hydroxychloroquine sulfate
+hydroxyurea	Hydroxyurea	hydroxyurea
+ibuprofen	Ibuprofen	ibuprofen
+imatinib	Imatinib	imatinib mesylate
+ipratropium	Ipratropium	ipratropium bromide
+isoflurane	Isoflurane	isoflurane
+isoniazid	Isoniazid	isoniazid
+isosorbide_dinitrate	Isosorbide dinitrate	isosorbide dinitrate
+itraconazole	Itraconazole	itraconazole
+ivermectin	Ivermectin	ivermectin
+labetalol	Labetalol	labetalol hydrochloride
+lactulose	Lactulose	lactulose
+lamivudine	Lamivudine	lamivudine
+latanoprost	Latanoprost	latanoprost
+lenalidomide	Lenalidomide	lenalidomide
+letrozole	Letrozole	letrozole
+levetiracetam	Levetiracetam	levetiracetam
+levodopa_carbidopa	Levodopa + Carbidopa	carbidopa and levodopa
+levofloxacin	Levofloxacin	levofloxacin
+levothyroxine	Levothyroxine	levothyroxine sodium
+linezolid	Linezolid	linezolid
+lithium	Lithium	lithium carbonate
+loperamide	Loperamide	loperamide hydrochloride
+lopinavir_ritonavir	Lopinavir + Ritonavir	lopinavir and ritonavir
+lorazepam	Lorazepam	lorazepam
+mefloquine	Mefloquine	mefloquine hydrochloride
+mercaptopurine	Mercaptopurine	mercaptopurine
+mesalazine	Mesalazine (5-ASA)	mesalamine
+metformin	Metformin	metformin hydrochloride
+methylergometrine	Methylergometrine	methylergonovine maleate
+metoclopramide	Metoclopramide	metoclopramide
+metoprolol	Metoprolol	metoprolol tartrate
+metronidazole	Metronidazole	metronidazole
+midazolam	Midazolam	midazolam hydrochloride
+miltefosine	Miltefosine	miltefosine
+misoprostol	Misoprostol	misoprostol
+montelukast	Montelukast	montelukast sodium
+moxifloxacin	Moxifloxacin	moxifloxacin
+mupirocin	Mupirocin	mupirocin
+mycophenolate_mofetil	Mycophenolate mofetil	mycophenolate mofetil
+n_acetylcysteine	N-acetylcysteine (Acetylcysteine)	acetylcysteine
+nevirapine	Nevirapine	nevirapine
+nicotine_replacement_therapy	Nicotine replacement therapy	nicotine
+nifedipine	Nifedipine	nifedipine
+nitrofurantoin	Nitrofurantoin	nitrofurantoin
+norethisterone	Norethisterone	norethindrone
+omeprazole	Omeprazole	omeprazole
+ondansetron	Ondansetron	ondansetron
+paracetamol	Paracetamol	acetaminophen
+permethrin	Permethrin	permethrin
+phenobarbitone	Phenobarbitone (Phenobarbital)	phenobarbital
+phenoxymethyl_penicillin	Phenoxymethyl penicillin	penicillin v potassium
+phenylephrine	Phenylephrine	phenylephrine hydrochloride
+phenytoin	Phenytoin	phenytoin sodium
+phytomenadione	Phytomenadione (Vitamin K1)	phytonadione
+pilocarpine	Pilocarpine	pilocarpine hydrochloride
+praziquantel	Praziquantel	praziquantel
+prednisolone	Prednisolone	prednisolone sodium phosphate
+primaquine	Primaquine	primaquine phosphate
+proparacaine	Proparacaine	proparacaine hydrochloride
+propranolol	Propranolol	propranolol hydrochloride
+pyrazinamide	Pyrazinamide	pyrazinamide
+quinine	Quinine	quinine sulfate
+raltegravir	Raltegravir	raltegravir
+ribavirin	Ribavirin	ribavirin
+rifampicin	Rifampicin	rifampin
+risperidone	Risperidone	risperidone
+ritonavir	Ritonavir	ritonavir
+salbutamol	Salbutamol	albuterol sulfate
+salicylic_acid	Salicylic acid	salicylic acid
+sevoflurane	Sevoflurane	sevoflurane
+silver_sulfadiazine	Silver sulfadiazine	silver sulfadiazine
+sodium_valproate	Sodium valproate	valproic acid
+spironolactone	Spironolactone	spironolactone
+sulfasalazine	Sulfasalazine	sulfasalazine
+sumatriptan	Sumatriptan	sumatriptan succinate
+tacrolimus	Tacrolimus	tacrolimus
+tamoxifen	Tamoxifen	tamoxifen citrate
+telmisartan	Telmisartan	telmisartan
+temozolomide	Temozolomide	temozolomide
+tenofovir_alafenamide	Tenofovir alafenamide (TAF)	tenofovir alafenamide
+tenofovir_disoproxil	Tenofovir disoproxil (TDF)	tenofovir disoproxil fumarate
+tenofovir_lamivudine_efavirenz	Tenofovir + Lamivudine + Efavirenz	efavirenz, lamivudine and tenofovir disoproxil fumarate
+terbinafine	Terbinafine	terbinafine hydrochloride
+thalidomide	Thalidomide	thalidomide
+timolol	Timolol	timolol maleate
+tiotropium	Tiotropium	tiotropium bromide
+tramadol	Tramadol	tramadol hydrochloride
+tranexamic_acid	Tranexamic acid	tranexamic acid
+trihexyphenidyl	Trihexyphenidyl	trihexyphenidyl hydrochloride
+tropicamide	Tropicamide	tropicamide
+valganciclovir	Valganciclovir	valganciclovir
+vancomycin	Vancomycin	vancomycin hydrochloride
+verapamil	Verapamil	verapamil hydrochloride
+zidovudine	Zidovudine	zidovudine
+zidovudine_lamivudine	Zidovudine + Lamivudine	lamivudine and zidovudine
+zinc_sulphate	Zinc sulphate	zinc sulfate

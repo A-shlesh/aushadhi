@@ -1,0 +1,21 @@
+# Seed medicines for Phase 2 gold explanations. medicine_id<TAB>name_in<TAB>name_us
+amitriptyline	Amitriptyline	amitriptyline hydrochloride
+amoxicillin_clavulanic_acid	Amoxicillin + Clavulanic acid	amoxicillin and clavulanate potassium
+artemether_lumefantrine	Artemether + Lumefantrine	artemether and lumefantrine
+aspirin	Aspirin (Acetylsalicylic acid)	aspirin
+benzoyl_peroxide	Benzoyl peroxide	benzoyl peroxide
+chloroquine	Chloroquine	chloroquine phosphate
+escitalopram	Escitalopram	escitalopram
+etoposide	Etoposide	etoposide
+framycetin	Framycetin	neomycin sulfate
+lignocaine	Lignocaine (Lidocaine)	lidocaine
+mebendazole	Mebendazole	mebendazole
+medroxyprogesterone	Medroxyprogesterone	medroxyprogesterone acetate
+mefenamic_acid	Mefenamic acid	mefenamic acid
+mifepristone	Mifepristone	mifepristone
+nystatin	Nystatin	nystatin
+povidone_iodine	Povidone iodine	povidone-iodine
+ramipril	Ramipril	ramipril
+sofosbuvir	Sofosbuvir	sofosbuvir
+tenofovir_lamivudine	Tenofovir + Lamivudine	lamivudine and tenofovir disoproxil fumarate
+xylometazoline	Xylometazoline	xylometazoline hydrochloride

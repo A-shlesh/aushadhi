@@ -1,0 +1,14 @@
+# FROZEN test medicines (Phase 1, seed 20261205). Never train on these. medicine_id<TAB>name_in<TAB>name_us
+capecitabine	Capecitabine	capecitabine
+carbamazepine	Carbamazepine	carbamazepine
+clotrimazole	Clotrimazole	clotrimazole
+enalapril	Enalapril	enalapril maleate
+hydrocortisone	Hydrocortisone	hydrocortisone
+ispaghula	Ispaghula (Psyllium)	psyllium husk
+levonorgestrel	Levonorgestrel	levonorgestrel
+methotrexate	Methotrexate	methotrexate
+morphine	Morphine	morphine sulfate
+natamycin	Natamycin	natamycin
+penicillamine	Penicillamine	penicillamine
+warfarin	Warfarin	warfarin sodium
+zolpidem	Zolpidem	zolpidem tartrate

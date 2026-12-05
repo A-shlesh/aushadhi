@@ -1,0 +1,385 @@
+medicine_id,nlem_no,name_in,name_us,nlem_routes,status,reason,set_id,effective_time,rx_otc,route,brand,candidates,sections,chunks
+mesalazine,1,Mesalazine (5-ASA),mesalamine,ORAL | RECTAL,ok,,14ac4435-903b-41f5-a3c4-8c73de3e4cef,20260727,Rx,ORAL,mesalamine,46,uses dosage contraindications warnings side_effects pregnancy children overdose,21
+fluorouracil,2,Fluorouracil (5-FU),fluorouracil,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+mercaptopurine,3,Mercaptopurine,mercaptopurine,ORAL,ok,,25b39be7-fe1e-efe6-e063-6294a90a6e8d,20241122,Rx,ORAL,MERCAPTOPURINE,6,uses dosage warnings side_effects pregnancy children overdose,17
+abacavir,4,Abacavir,abacavir,ORAL,ok,,4b286ec6-68a7-4ec0-af07-5a27ec9cb35d,20260305,Rx,ORAL,Abacavir,9,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,28
+abacavir_lamivudine,5,Abacavir + Lamivudine,abacavir and lamivudine,ORAL,ok,,e8988924-c18c-4e91-ab79-2d84e72bfa0d,20250531,Rx,ORAL,ABACAVIR and LAMIVUDINE,6,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,31
+acetazolamide,6,Acetazolamide,acetazolamide,ORAL,ok,,417b1df2-63bc-473c-9e02-5f93dd45554d,20260217,Rx,ORAL,Acetazolamide,44,uses dosage contraindications warnings side_effects pregnancy children overdose,10
+aspirin,7,Aspirin (Acetylsalicylic acid),aspirin,ORAL,ok,,338aea3b-a38f-424f-9006-3ede3825bf90,20261009,OTC,ORAL,aspirin,50,uses directions do_not_use ask_doctor ask_doctor_or_pharmacist stop_use pregnancy_breastfeeding otc_warnings,8
+dactinomycin,8,Dactinomycin (Actinomycin D),dactinomycin,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+activated_charcoal,9,Activated charcoal,activated charcoal,AS LICENSED,skipped,injection/other route only in NLEM (AS LICENSED),,,,,,0,,0
+acyclovir,10,Acyclovir,acyclovir,INJECTION | OPHTHALMIC | ORAL,ok,,58dc1402-6098-9cb3-e063-6294a90a062b,20260819,Rx,ORAL,Acyclovir,42,uses dosage contraindications warnings side_effects pregnancy children overdose,12
+adenosine,11,Adenosine,adenosine,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+adrenaline,12,Adrenaline,epinephrine,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+albendazole,13,Albendazole,albendazole,ORAL,ok,,06b5eefc-0b95-4862-b9b6-770063f2adf0,20190930,Rx,ORAL,Albendazole,9,uses dosage contraindications warnings side_effects pregnancy children overdose,17
+allopurinol,14,Allopurinol,allopurinol,ORAL,ok,,583df4b8-a1d4-01ed-e063-6394a90af007,20260804,Rx,ORAL,ALLOPURINOL,50,uses dosage contraindications warnings side_effects pregnancy children overdose,26
+all_trans_retinoic_acid,15,All-trans retinoic acid (ATRA),tretinoin,ORAL,ok,,045258e2-5efb-4147-bf74-4c43af04dccc,20260526,Rx,ORAL,Tretinoin,4,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,19
+alprostadil,16,Alprostadil,alprostadil,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+amikacin,17,Amikacin,amikacin sulfate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+amiodarone,18,Amiodarone,amiodarone hydrochloride,INJECTION | ORAL,ok,,95cef33b-c0e6-b17c-7cbb-f5c066872705,20260423,Rx,ORAL,Amiodarone Hydrochloride,28,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,23
+amitriptyline,19,Amitriptyline,amitriptyline hydrochloride,ORAL,ok,,04e1c5f8-de7e-8ce7-e063-6394a90acc57,20260922,Rx,ORAL,Amitriptyline Hydrochloride,50,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,28
+amlodipine,20,Amlodipine,amlodipine besylate,ORAL,ok,,edf9b22c-e37e-4b4e-8a64-20bb036c7d2d,20260727,Rx,ORAL,Amlodipine Besylate,50,uses dosage contraindications warnings side_effects pregnancy children overdose,18
+amoxicillin,21,Amoxicillin,amoxicillin,INJECTION | ORAL,ok,,2c395111-c9c1-483e-a542-58b935ede689,20260901,Rx,ORAL,Amoxicillin,50,uses dosage contraindications warnings side_effects pregnancy children overdose,19
+amoxicillin_clavulanic_acid,22,Amoxicillin + Clavulanic acid,amoxicillin and clavulanate potassium,INJECTION | ORAL,ok,,2c7a4de8-002a-472c-90d8-4c39a1f188c3,20260731,Rx,ORAL,Amoxicillin and Clavulanate Potassium,49,uses dosage contraindications warnings side_effects pregnancy children overdose,26
+amphotericin_b,23,Amphotericin B,amphotericin b,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+ampicillin,24,Ampicillin,ampicillin sodium,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+anti_d_immunoglobulin,25,Anti-D immunoglobulin,,AS LICENSED,skipped,not a medicine label (immunoglobulin_antiserum),,,,,,0,,0
+anti_rabies_immunoglobulin,26,Anti-rabies immunoglobulin,,AS LICENSED,skipped,not a medicine label (immunoglobulin_antiserum),,,,,,0,,0
+anti_tetanus_immunoglobulin,27,Anti-tetanus immunoglobulin,,AS LICENSED,skipped,not a medicine label (immunoglobulin_antiserum),,,,,,0,,0
+arsenic_trioxide,28,Arsenic trioxide,arsenic trioxide,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+artemether_lumefantrine,29,Artemether + Lumefantrine,artemether and lumefantrine,ORAL,ok,,7866ec19-dfac-47d4-a53f-511a12643cbf,20260326,Rx,ORAL,COARTEM,1,uses dosage contraindications warnings side_effects pregnancy children overdose,25
+artesunate,30,Artesunate,,INJECTION,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+artesunate_sulfadoxine_pyrimethamine,31,Artesunate + Sulfadoxine-Pyrimethamine,,ORAL,skipped,combination not in openFDA: no openFDA generic name for this ingredient set,,,,,,0,,0
+vitamin_c,32,Vitamin C (Ascorbic acid),ascorbic acid,ORAL,skipped,route mismatch (no label for ORAL),,,,,,0,,0
+atazanavir_ritonavir,33,Atazanavir + Ritonavir,,ORAL,skipped,combination not in openFDA: no openFDA generic name for this ingredient set,,,,,,0,,0
+atorvastatin,34,Atorvastatin,atorvastatin calcium,ORAL,ok,,5ec50d7c-344d-bb7d-e063-6394a90a0679,20261026,Rx,ORAL,ATORVASTATIN CALCIUM,50,uses dosage contraindications warnings side_effects pregnancy children overdose,28
+atracurium,35,Atracurium,atracurium besylate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+atropine,36,Atropine,atropine sulfate,INJECTION | OPHTHALMIC,ok,,c8093125-ed1a-4eb6-9c81-52c5c7376481,20261116,Rx,OPHTHALMIC,atropine sulfate,15,uses dosage contraindications warnings side_effects pregnancy children overdose,9
+azathioprine,37,Azathioprine,azathioprine,ORAL,ok,,5116b22b-1460-5535-e063-6394a90acbe5,20260505,Rx,ORAL,Azathioprine,21,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,20
+azithromycin,38,Azithromycin,azithromycin,INJECTION | ORAL,ok,,a1c96531-bbd2-4dc5-8eeb-3f0276cd0956,20260311,Rx,ORAL,Azithromycin,48,uses dosage contraindications warnings side_effects pregnancy children overdose,29
+baclofen,39,Baclofen,baclofen,ORAL,ok,,5ff363c7-34dd-6ac1-e063-6294a90a5eb5,20261110,Rx,ORAL,Baclofen,46,uses dosage contraindications warnings side_effects pregnancy children overdose,15
+barium_sulphate,40,Barium sulphate,,ORAL,skipped,not a medicine label (diagnostic),,,,,,0,,0
+bcg_vaccine,41,BCG vaccine,,AS LICENSED,skipped,not a medicine label (vaccine),,,,,,0,,0
+bedaquiline,42,Bedaquiline,bedaquiline fumarate,ORAL,ok,,1534c9ae-4948-4cf4-9f66-222a99db6d0e,20251017,Rx,ORAL,SIRTURO,1,boxed_warning uses dosage warnings side_effects pregnancy children overdose,32
+bendamustine,43,Bendamustine,bendamustine hydrochloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+benzathine_benzylpenicillin,44,Benzathine benzylpenicillin,penicillin g benzathine,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+benzoyl_peroxide,45,Benzoyl peroxide,benzoyl peroxide,TOPICAL,ok,,5efef6b5-727f-a345-e063-6394a90ad73f,20261029,OTC,TOPICAL,Benzoyl Peroxide,47,directions do_not_use when_using,3
+benzylpenicillin,46,Benzylpenicillin,penicillin g potassium,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+betamethasone,47,Betamethasone,betamethasone dipropionate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+betamethasone_48,48,Betamethasone (topical),betamethasone valerate,TOPICAL,ok,,7c96b978-25ff-44c2-bc9c-30ff5e34cffb,20260323,Rx,TOPICAL,Betamethasone Valerate,18,uses dosage contraindications warnings side_effects pregnancy children overdose,10
+bicalutamide,49,Bicalutamide,bicalutamide,ORAL,ok,,5a7cbe80-f119-4b3d-949a-c7824ea91908,20250819,Rx,ORAL,Bicalutamide,10,uses dosage contraindications warnings side_effects pregnancy children overdose,21
+bisacodyl,50,Bisacodyl,bisacodyl,ORAL | RECTAL,ok,,49cb9a34-4c76-48c5-92c0-39e0ffc805c3,20260414,OTC,ORAL,Bisacodyl,50,uses directions do_not_use ask_doctor stop_use when_using pregnancy_breastfeeding,7
+bleomycin,51,Bleomycin,bleomycin,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+bortezomib,52,Bortezomib,bortezomib,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+budesonide,53,Budesonide,budesonide,NASAL | RESPIRATORY (INHALATION),ok,,9d519bf3-8d9b-5208-13c5-308edc24aca7,20261027,OTC,NASAL,Budesonide,27,uses directions do_not_use ask_doctor stop_use when_using pregnancy_breastfeeding,7
+budesonide_formoterol,54,Budesonide + Formoterol,budesonide and formoterol fumarate dihydrate,RESPIRATORY (INHALATION),ok,,b974bab9-c6d2-41ad-b930-28f2904c5f9d,20241022,Rx,RESPIRATORY (INHALATION),Budesonide and Formoterol Fumarate Dihydrate,11,uses dosage contraindications warnings side_effects pregnancy children overdose,57
+bupivacaine,55,Bupivacaine,bupivacaine hydrochloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+buprenorphine,56,Buprenorphine,buprenorphine,ORAL,skipped,route mismatch (no label for ORAL),,,,,,0,,0
+buprenorphine_naloxone,57,Buprenorphine + Naloxone,buprenorphine and naloxone,ORAL,skipped,route mismatch (no label for ORAL),,,,,,0,,0
+caffeine,58,Caffeine,caffeine,INJECTION | ORAL,ok,,6d9b3926-7198-5e00-e053-2a91aa0a9580,20260224,OTC,ORAL,Caffeine,47,uses directions do_not_use stop_use when_using pregnancy_breastfeeding,6
+calamine,59,Calamine,calamine,TOPICAL,skipped,route mismatch (no label for TOPICAL),,,,,,0,,0
+calcium_carbonate,60,Calcium carbonate,calcium carbonate,ORAL,ok,,04b3d397-df99-44e2-a191-6e9199b08398,20261112,OTC,ORAL,Topcare Antacid Calcium,48,uses directions do_not_use ask_doctor_or_pharmacist when_using,5
+calcium_folinate,61,Calcium folinate (Leucovorin),leucovorin calcium,INJECTION | ORAL,ok,,10431e74-3aa0-42b2-9df3-5de81c0011cd,20261124,Rx,ORAL,Leucovorin Calcium,9,uses dosage contraindications warnings side_effects pregnancy children overdose,13
+calcium_gluconate,62,Calcium gluconate,calcium gluconate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+capecitabine,63,Capecitabine,capecitabine,ORAL,ok,,3e7d6317-1439-4976-ae00-6f62619ec3dd,20260512,Rx,ORAL,capecitabine,19,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,46
+carbamazepine,64,Carbamazepine,carbamazepine,ORAL,ok,,10c9795e-358c-4f6a-b7bc-cccc179617c0,20260923,Rx,ORAL,Carbamazepine,50,boxed_warning uses dosage contraindications warnings side_effects children overdose,36
+carbimazole,65,Carbimazole,,ORAL,skipped,no openFDA label: no US equivalent: carbimazole is not sold in the US; methimazole is a different molecule,,,,,,0,,0
+carboplatin,66,Carboplatin,carboplatin,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+carboxymethyl_cellulose,67,Carboxymethyl cellulose,carboxymethylcellulose sodium,OPHTHALMIC,ok,,b478a695-ded0-2e5f-e053-2995a90ac45e,20260108,OTC,OPHTHALMIC,carboxymethylcellulose sodium,50,uses directions stop_use otc_warnings,4
+cefadroxil,68,Cefadroxil,cefadroxil,ORAL,ok,,4674a05c-fdef-4737-a4b8-e3229bdada9d,20241230,Rx,ORAL,Cefadroxil,36,uses dosage contraindications warnings side_effects pregnancy overdose,11
+cefazolin,69,Cefazolin,cefazolin,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+cefixime,70,Cefixime,cefixime,ORAL,ok,,6d68dbd9-7d75-4ff1-91db-79ff8ae879ec,20261201,Rx,ORAL,CEFIXIME,9,uses dosage contraindications warnings side_effects pregnancy children overdose,19
+cefotaxime,71,Cefotaxime,cefotaxime,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+ceftazidime,72,Ceftazidime,ceftazidime,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+ceftriaxone,73,Ceftriaxone,ceftriaxone sodium,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+cefuroxime,74,Cefuroxime,cefuroxime axetil,INJECTION | ORAL,ok,,e9a020ec-e446-469a-b1d1-07e82eefa305,20230701,Rx,ORAL,Cefuroxime axetil,33,uses dosage contraindications warnings side_effects pregnancy children overdose,21
+cetirizine,75,Cetirizine,cetirizine hydrochloride,ORAL,ok,,36b6d0e4-8da5-9df5-e063-6294a90af326,20261001,OTC,ORAL,CETIRIZINE HYDROCHLORIDE,49,uses directions do_not_use ask_doctor ask_doctor_or_pharmacist stop_use when_using pregnancy_breastfeeding otc_warnings,9
+chlorambucil,76,Chlorambucil,chlorambucil,ORAL,ok,,58a3c995-5ad6-465d-8437-5970c9088213,20250108,Rx,ORAL,LEUKERAN,1,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,14
+chlorhexidine,77,Chlorhexidine,chlorhexidine gluconate,TOPICAL,ok,,d53a01eb-7213-4f19-b74f-acbf0fd54418,20261123,OTC,TOPICAL,CHLORHEXIDINE GLUCONATE,30,uses purpose directions do_not_use ask_doctor when_using otc_warnings,7
+chloroquine,78,Chloroquine,chloroquine phosphate,ORAL,ok,,eb02c52d-907c-43fb-aa8f-2f378a9087e7,20260929,Rx,ORAL,Chloroquine Phosphate,5,uses dosage contraindications warnings side_effects children overdose,20
+cholecalciferol,79,Cholecalciferol (Vitamin D3),,ORAL,skipped,no openFDA label: no openFDA generic name for this ingredient set,,,,,,0,,0
+ciprofloxacin,80,Ciprofloxacin,ciprofloxacin,INJECTION | OPHTHALMIC | ORAL | OTIC,ok,,3b3d22dc-df09-4910-8c9b-1204eeedbd68,20261006,Rx,ORAL,Ciprofloxacin,46,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,54
+cisplatin,81,Cisplatin,cisplatin,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+clarithromycin,82,Clarithromycin,clarithromycin,ORAL,ok,,88c7ded8-333c-408d-b693-a72881710f59,20260401,Rx,ORAL,Clarithromycin,42,uses dosage contraindications warnings side_effects pregnancy children overdose,42
+clindamycin,83,Clindamycin,clindamycin phosphate,INJECTION | ORAL,ok,,2367340c-d297-4a3f-8253-6d27a0ed39cb,20260921,Rx,ORAL,Clindamycin Hydrochloride,50,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,14
+clobazam,84,Clobazam,clobazam,ORAL,ok,,c9b51794-3cfa-4a34-b5bb-d523b5798c17,20260629,Rx,ORAL,Clobazam,23,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,31
+clofazimine,85,Clofazimine,clofazimine,ORAL,ok,,2e07448f-f888-4747-80ab-570c1b621250,20260817,Rx,ORAL,Lamprene,1,uses dosage contraindications warnings side_effects pregnancy children overdose,14
+clomifene,86,Clomifene (Clomiphene),clomiphene citrate,ORAL,ok,,b56e04f0-490d-4f10-a0ed-31c288f4f4c5,20260609,Rx,ORAL,Clomiphene citrate,7,uses dosage contraindications warnings side_effects pregnancy overdose,23
+clomipramine,87,Clomipramine,clomipramine hydrochloride,ORAL,ok,,fa2eb38c-b155-0d53-e053-6294a90a1d29,20250602,Rx,ORAL,CLOMIPRAMINE HYDROCHLORIDE,18,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,38
+clonazepam,88,Clonazepam,clonazepam,ORAL,ok,,9a74ea97-1c00-4d96-a06f-81c183943dc6,20261028,Rx,ORAL,Clonazepam,50,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,35
+clopidogrel,89,Clopidogrel,clopidogrel bisulfate,ORAL,ok,,e51d4bcc-01df-409d-9179-45e6536ac25b,20260331,Rx,ORAL,Clopidogrel bisulfate,45,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,17
+clotrimazole,90,Clotrimazole,clotrimazole,OTIC | TOPICAL | VAGINAL,ok,,624827d6-dbf8-4f3d-a8c0-c92474cad7de,20260331,OTC,VAGINAL,Clotrimazole,50,uses purpose directions do_not_use ask_doctor stop_use when_using pregnancy_breastfeeding,8
+cloxacillin,91,Cloxacillin,,INJECTION | ORAL,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+clozapine,92,Clozapine,clozapine,ORAL,ok,,25c0c6d5-f7b0-48e4-e054-00144ff8d46c,20251008,Rx,ORAL,Clozapine,18,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,56
+coagulation_factor_ix,93,Coagulation factor IX,,INJECTION,skipped,not a medicine label (blood_product),,,,,,0,,0
+coagulation_factor_viii,94,Coagulation factor VIII,,INJECTION,skipped,not a medicine label (blood_product),,,,,,0,,0
+coal_tar_salicylic_acid,95,Coal tar + Salicylic acid,,TOPICAL,skipped,combination not in openFDA: no openFDA generic name for this ingredient set,,,,,,0,,0
+colchicine,96,Colchicine,colchicine,ORAL,ok,,2cd5298e-43c6-a8dc-4467-9a3e1ade9307,20250901,Rx,ORAL,colchicine,50,uses dosage contraindications warnings side_effects pregnancy children overdose,27
+condom,97,Condom,,AS LICENSED,skipped,not a medicine label (device),,,,,,0,,0
+co_trimoxazole,98,Co-trimoxazole,sulfamethoxazole and trimethoprim,ORAL,ok,,41529314-b203-47f4-88dd-5aa57c74985f,20261110,Rx,ORAL,Sulfamethoxazole and Trimethoprim,46,uses dosage contraindications warnings side_effects pregnancy children overdose,21
+cryoprecipitate,99,Cryoprecipitate,,AS LICENSED,skipped,not a medicine label (blood_product),,,,,,0,,0
+cyclophosphamide,100,Cyclophosphamide,cyclophosphamide,INJECTION | ORAL,ok,,6bae5c14-9e87-4fb6-ae9c-4d875c1ecffe,20170315,Rx,ORAL,CYCLOPHOSPHAMIDE,23,uses dosage contraindications warnings side_effects pregnancy children overdose,25
+cycloserine,101,Cycloserine,cycloserine,ORAL,ok,,8e7e2665-7a3d-3f54-9f92-5fe845f02ef9,20240730,Rx,ORAL,Cycloserine,1,uses dosage contraindications warnings side_effects overdose,6
+ciclosporin,102,Ciclosporin (Cyclosporine),cyclosporine,INJECTION | ORAL,ok,,64ec430a-e930-145c-e766-13fb49b64644,20240603,Rx,ORAL,Cyclosporine,13,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,59
+cytarabine,103,Cytarabine,cytarabine,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+penicillamine,104,Penicillamine,penicillamine,ORAL,ok,,1320f46b-e243-4e93-b9c9-ad8eb7828de5,20260814,Rx,ORAL,Penicillamine,12,boxed_warning uses dosage contraindications warnings side_effects children,30
+dabigatran,105,Dabigatran,dabigatran etexilate,ORAL,ok,,3a8ec82a-c367-40dc-9302-e1896fcb05ea,20260803,Rx,ORAL,Dabigatran Etexilate,22,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,51
+dacarbazine,106,Dacarbazine,dacarbazine,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+daclatasvir,107,Daclatasvir,,ORAL,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+dapsone,108,Dapsone,dapsone,ORAL,ok,,347c753b-8daa-40f8-9391-0339c9d6679c,20261001,Rx,ORAL,Dapsone,14,uses dosage contraindications warnings side_effects pregnancy children overdose,14
+darunavir,109,Darunavir,darunavir,ORAL,ok,,49606d5e-f45f-45eb-9ab8-15aa6a233875,20250319,Rx,ORAL,Darunavir,15,uses dosage contraindications warnings side_effects pregnancy children overdose,46
+darunavir_ritonavir,110,Darunavir + Ritonavir,,ORAL,skipped,combination not in openFDA: no openFDA generic name for this ingredient set,,,,,,0,,0
+daunorubicin,111,Daunorubicin,daunorubicin hydrochloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+delamanid,112,Delamanid,,ORAL,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+desferrioxamine,113,Desferrioxamine (Deferoxamine),deferoxamine mesylate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+dexamethasone,114,Dexamethasone,dexamethasone,INJECTION | ORAL,ok,,b15200fb-1826-472b-a907-e677a272513b,20261102,Rx,ORAL,Dexamethasone Intensol; Dexamethasone,47,uses dosage contraindications warnings side_effects pregnancy children overdose,22
+dextran_40,115,Dextran-40,dextran 40,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+diazepam,116,Diazepam,diazepam,INJECTION | ORAL | RECTAL,ok,,9e85abed-1a8b-4762-a31f-f2c7f196b8af,20261001,Rx,ORAL,Diazepam,32,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,27
+diclofenac,117,Diclofenac,diclofenac sodium,INJECTION | ORAL,ok,,26e44aa5-cfcd-f10b-e063-6394a90a4dcf,20261105,Rx,ORAL,Diclofenac Sodium,23,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,31
+dicyclomine,118,Dicyclomine,dicyclomine hydrochloride,INJECTION | ORAL,ok,,63b207da-159c-4cb5-8b06-616ed4811c12,20260505,Rx,ORAL,Dicyclomine Hydrochloride,49,uses dosage contraindications warnings side_effects pregnancy children overdose,17
+diethylcarbamazine,119,Diethylcarbamazine,,ORAL,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+digoxin,120,Digoxin,digoxin,INJECTION | ORAL,ok,,1b7e5c6e-e052-41b0-a4ce-05dfe62faaaf,20250410,Rx,ORAL,Digoxin,33,uses dosage contraindications warnings side_effects pregnancy children overdose,34
+diltiazem,121,Diltiazem,diltiazem hydrochloride,INJECTION | ORAL,ok,,f7137458-0db3-7ecd-e053-6394a90a5f95,20260805,Rx,ORAL,Diltiazem Hydrochloride,44,uses dosage contraindications warnings side_effects pregnancy children overdose,19
+dinoprostone,122,Dinoprostone,dinoprostone,ORAL | TOPICAL,skipped,route mismatch (no label for ORAL/TOPICAL),,,,,,0,,0
+diphtheria_antitoxin,123,Diphtheria antitoxin,,AS LICENSED,skipped,not a medicine label (immunoglobulin_antiserum),,,,,,0,,0
+dobutamine,124,Dobutamine,dobutamine,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+docetaxel,125,Docetaxel,docetaxel,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+dolutegravir,126,Dolutegravir,dolutegravir sodium,ORAL,ok,,63df5af3-b8ac-4e76-9830-2dbb340af922,20260825,Rx,ORAL,Tivicay; Tivicay PD,2,uses dosage contraindications warnings side_effects pregnancy overdose,35
+domperidone,127,Domperidone,,ORAL,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+donepezil,128,Donepezil,donepezil hydrochloride,ORAL,ok,,8138f616-83f3-4c47-84ef-1bce2db339f7,20260408,Rx,ORAL,Donepezil Hydrochloride,46,uses dosage contraindications warnings side_effects pregnancy children overdose,23
+dopamine,129,Dopamine,dopamine hydrochloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+doxorubicin,130,Doxorubicin,doxorubicin hydrochloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+doxycycline,131,Doxycycline,doxycycline hyclate,INJECTION | ORAL,ok,,3ae4ca12-be39-46b9-bc4c-f8356776c175,20260428,Rx,ORAL,Doxycycline Hyclate,48,uses dosage contraindications warnings side_effects pregnancy children overdose,26
+dpt_vaccine,132,DPT vaccine,,AS LICENSED,skipped,not a medicine label (vaccine),,,,,,0,,0
+dpt_hib_hep_b_vaccine,133,DPT + Hib + Hep B vaccine (Pentavalent),,AS LICENSED,skipped,not a medicine label (vaccine),,,,,,0,,0
+efavirenz,134,Efavirenz,efavirenz,ORAL,ok,,6d625901-fef2-4c93-9619-f8991d65413d,20230515,Rx,ORAL,Efavirenz,6,uses dosage contraindications warnings side_effects pregnancy children overdose,32
+enalapril,135,Enalapril,enalapril maleate,ORAL,ok,,c7934b45-eb6b-44c1-bd2c-ef0fa10850c1,20251216,Rx,ORAL,Enalapril maleate,50,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,24
+enoxaparin,136,Enoxaparin,enoxaparin sodium,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+entecavir,137,Entecavir,entecavir,ORAL,ok,,d69451df-e204-4a5c-a2bb-9e6d4d519302,20260212,Rx,ORAL,Entecavir,16,boxed_warning uses dosage warnings side_effects pregnancy children overdose,31
+erythropoietin,138,Erythropoietin,epoetin alfa,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+escitalopram,139,Escitalopram,escitalopram,ORAL,ok,,4d5c3142-b850-49b9-9f5c-81fe15ea7bfb,20261102,Rx,ORAL,escitalopram,50,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,47
+esmolol,140,Esmolol,esmolol hydrochloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+ethambutol,141,Ethambutol,ethambutol hydrochloride,ORAL,ok,,1b9fbe16-edfc-44b6-b8d8-5c5a9d7558e1,20250822,Rx,ORAL,ETHAMBUTOL HYDROCHLORIDE,8,uses dosage contraindications warnings side_effects pregnancy children,14
+ethinylestradiol_levonorgestrel,142,Ethinylestradiol + Levonorgestrel,levonorgestrel and ethinyl estradiol,ORAL,ok,,44fbc5ae-5682-471f-a12a-955e8b4d233a,20260130,Rx,ORAL,Levonorgestrel and Ethinyl Estradiol,3,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,41
+ethionamide,143,Ethionamide,,ORAL,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+ethyl_alcohol,144,Ethyl alcohol (denatured),,TOPICAL,skipped,not a medicine label (other_nondrug),,,,,,0,,0
+etoposide,145,Etoposide,etoposide,INJECTION | ORAL,ok,,508a418e-985f-4208-9324-2230655bb5c2,20160419,Rx,ORAL,Etoposide,3,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,15
+fentanyl,146,Fentanyl,fentanyl citrate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+ferrous_salts_folic_acid,147,Ferrous salts + Folic acid,"ferrous fumarate, folic acid",ORAL,skipped,route mismatch (no label for ORAL),,,,,,0,,0
+ferrous_salts,148,Ferrous salts,ferrous sulfate,INJECTION | ORAL,ok,,5514d582-19b5-4f1e-b794-f790afb8211c,20241226,OTC,ORAL,Ferrous Sulfate,4,purpose directions otc_warnings,3
+filgrastim,149,Filgrastim,filgrastim,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+fluconazole,150,Fluconazole,fluconazole,INJECTION | ORAL,ok,,737e0fac-a2d2-4053-a0d7-edbfb6248f69,20260402,Rx,ORAL,Fluconazole,48,uses dosage contraindications warnings side_effects pregnancy children overdose,30
+fludrocortisone,151,Fludrocortisone,fludrocortisone acetate,ORAL,ok,,2cd3965d-cab9-a97c-db61-7d03ced154f3,20260108,Rx,ORAL,FLUDROCORTISONE ACETATE,16,uses dosage contraindications warnings side_effects pregnancy children overdose,12
+flunarizine,152,Flunarizine,,ORAL,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+fluorescein,153,Fluorescein,,OPHTHALMIC,skipped,not a medicine label (diagnostic),,,,,,0,,0
+fluoxetine,154,Fluoxetine,fluoxetine hydrochloride,ORAL,ok,,77b6ae48-8e3a-42e6-9b5a-aeed750861e8,20260714,Rx,ORAL,FLUOXETINE HYDROCHLORIDE,50,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,59
+fluphenazine,155,Fluphenazine,fluphenazine hydrochloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+folic_acid,156,Folic acid,folic acid,ORAL,ok,,96618bf8-6c03-4df3-9896-b7ef27ca392a,20261005,Rx,ORAL,FOLIC ACID,45,uses dosage contraindications warnings side_effects pregnancy overdose,8
+framycetin,157,Framycetin,neomycin sulfate,TOPICAL,ok,,573e1fe7-4d9d-0a5f-e063-6394a90a85a8,20260722,OTC,TOPICAL,Neomycin Sulfate,8,uses purpose directions stop_use when_using otc_warnings,6
+fresh_frozen_plasma,158,Fresh frozen plasma,,AS LICENSED,skipped,not a medicine label (blood_product),,,,,,0,,0
+furosemide,159,Furosemide,furosemide,INJECTION | ORAL,ok,,3ba730ab-90d4-478a-80b3-1ea3edb03e4d,20261116,Rx,ORAL,Furosemide,32,uses dosage contraindications warnings side_effects pregnancy children overdose,13
+fusidic_acid,160,Fusidic acid,,TOPICAL,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+gadobenate_dimeglumine,161,Gadobenate dimeglumine,,INJECTION,skipped,not a medicine label (diagnostic),,,,,,0,,0
+gefitinib,162,Gefitinib,gefitinib,ORAL,ok,,0afc12dd-12f8-4def-9027-f38412a862b9,20230222,Rx,ORAL,Gefitinib,5,uses dosage warnings side_effects pregnancy children overdose,18
+gemcitabine,163,Gemcitabine,gemcitabine,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+gentamicin,164,Gentamicin,gentamicin sulfate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+glimepiride,165,Glimepiride,glimepiride,ORAL,ok,,cc2bc07f-3fab-4df1-85cc-dc0c8e60b4fa,20260508,Rx,ORAL,Glimepiride,50,uses dosage contraindications warnings side_effects pregnancy children overdose,22
+glucose,166,Glucose (Dextrose),,INJECTION,skipped,not a medicine label (dialysis_or_iv_fluid),,,,,,0,,0
+glucose_sodium_chloride,167,Glucose + Sodium chloride,,INJECTION,skipped,not a medicine label (dialysis_or_iv_fluid),,,,,,0,,0
+glutaraldehyde,168,Glutaraldehyde,,AS LICENSED,skipped,not a medicine label (other_nondrug),,,,,,0,,0
+glycerin,169,Glycerin,glycerin,TOPICAL,ok,,c38638af-f367-4780-8295-022d959e79ca,20261109,OTC,TOPICAL,Lights Lemon Glycerin,9,uses directions stop_use,3
+glyceryl_trinitrate,170,Glyceryl trinitrate (Nitroglycerin),nitroglycerin,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+glycopyrrolate,171,Glycopyrrolate,glycopyrrolate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+griseofulvin,172,Griseofulvin,griseofulvin,ORAL,ok,,98829d90-b289-4bec-a625-7af412a5cb2d,20250514,Rx,ORAL,Griseofulvin,8,uses dosage contraindications warnings side_effects pregnancy children overdose,11
+haemodialysis_fluid,173,Haemodialysis fluid,,AS LICENSED,skipped,not a medicine label (dialysis_or_iv_fluid),,,,,,0,,0
+haloperidol,174,Haloperidol,haloperidol,INJECTION | ORAL,ok,,533b0b4c-cbd6-4ec0-a333-8b04b5b43a1d,20260423,Rx,ORAL,Haloperidol,49,boxed_warning uses dosage contraindications warnings side_effects children overdose,26
+halothane,175,Halothane,,RESPIRATORY (INHALATION),skipped,no openFDA label: no openFDA label,,,,,,0,,0
+heparin,176,Heparin,heparin sodium,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+hepatitis_b_immunoglobulin,177,Hepatitis B immunoglobulin,,AS LICENSED,skipped,not a medicine label (immunoglobulin_antiserum),,,,,,0,,0
+hepatitis_b_vaccine,178,Hepatitis B vaccine,,AS LICENSED,skipped,not a medicine label (vaccine),,,,,,0,,0
+homatropine,179,Homatropine,,OPHTHALMIC,skipped,no openFDA label: no openFDA generic name for this ingredient set,,,,,,0,,0
+hormone_releasing_iud,180,Hormone releasing IUD,,AS LICENSED,skipped,not a medicine label (device),,,,,,0,,0
+human_chorionic_gonadotropin,181,Human chorionic gonadotropin,chorionic gonadotropin,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+human_normal_immunoglobulin,182,Human normal immunoglobulin,,AS LICENSED,skipped,not a medicine label (immunoglobulin_antiserum),,,,,,0,,0
+hydrochlorothiazide,183,Hydrochlorothiazide,hydrochlorothiazide,ORAL,ok,,0fc94bc2-fa38-439a-a609-1b4130cdacb1,20260929,Rx,ORAL,Hydrochlorothiazide,50,uses dosage contraindications warnings side_effects pregnancy children overdose,11
+hydrocortisone,184,Hydrocortisone,hydrocortisone,INJECTION | ORAL,ok,,91885fc8-876f-4a4d-8ae5-eb246a335808,20261113,Rx,ORAL,HYDROCORTISONE,9,uses dosage contraindications warnings side_effects,14
+hydrogen_peroxide,185,Hydrogen peroxide,,TOPICAL,skipped,not a medicine label (other_nondrug),,,,,,0,,0
+hydroxocobalamin,186,Hydroxocobalamin,hydroxocobalamin,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+hydroxychloroquine,187,Hydroxychloroquine,hydroxychloroquine sulfate,ORAL,ok,,6971241c-8323-456e-91a4-a404a9e100de,20260518,Rx,ORAL,Hydroxychloroquine sulfate,50,uses dosage contraindications warnings side_effects pregnancy children overdose,24
+hydroxypropyl_methylcellulose,188,Hydroxypropyl methylcellulose,hypromellose,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+hydroxyurea,189,Hydroxyurea,hydroxyurea,ORAL,ok,,f7b8cae7-7f38-4c17-a9e2-fc123c102e0c,20261104,Rx,ORAL,Hydroxyurea,17,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,26
+hyoscine_butylbromide,190,Hyoscine butylbromide,,INJECTION | ORAL,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+ibuprofen,191,Ibuprofen,ibuprofen,ORAL,ok,,3c8df1e5-61bc-4e70-b6b9-8973986ad589,20261126,OTC,ORAL,Ibuprofen,50,uses directions do_not_use ask_doctor ask_doctor_or_pharmacist stop_use when_using pregnancy_breastfeeding otc_warnings,9
+ifosfamide,192,Ifosfamide,ifosfamide,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+imatinib,193,Imatinib,imatinib mesylate,ORAL,ok,,9fc5ec7b-98c4-4b1a-890c-be1343177dbd,20260703,Rx,ORAL,IMATINIB MESYLATE,19,uses dosage warnings side_effects pregnancy children overdose,69
+insulin,194,Insulin (soluble/regular),insulin human,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+insulin_glargine,195,Insulin glargine,insulin glargine,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+insulin_nph,196,Insulin NPH (isophane),,INJECTION,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+insulin_30_70_premix,197,Insulin 30:70 premix,,INJECTION,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+iohexol,198,Iohexol,,INJECTION,skipped,not a medicine label (diagnostic),,,,,,0,,0
+ipratropium,199,Ipratropium,ipratropium bromide,RESPIRATORY (INHALATION),ok,,2b9b619a-5e2a-73ef-e063-6394a90a97fe,20250113,Rx,RESPIRATORY (INHALATION),Ipratropium Bromide,15,uses dosage contraindications warnings side_effects pregnancy children overdose,10
+irinotecan,200,Irinotecan,irinotecan hydrochloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+iron_sucrose,201,Iron sucrose,iron sucrose,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+isoflurane,202,Isoflurane,isoflurane,RESPIRATORY (INHALATION),ok,,13c9c37a-0c3d-450a-a61e-d2796818b18f,20251126,Rx,RESPIRATORY (INHALATION),Isoflurane,8,uses dosage contraindications warnings side_effects pregnancy children overdose,28
+isoniazid,203,Isoniazid,isoniazid,ORAL,ok,,38f4c4af-81da-9b0c-e063-6294a90a8b9d,20250702,Rx,ORAL,Isoniazid,21,boxed_warning uses dosage contraindications warnings side_effects pregnancy overdose,23
+isosorbide_dinitrate,204,Isosorbide dinitrate,isosorbide dinitrate,ORAL,ok,,71fdd147-a987-40b6-9f07-82d56525ceb8,20240201,Rx,ORAL,Isosorbide Dinitrate,21,uses dosage contraindications warnings side_effects pregnancy children overdose,12
+ispaghula,205,Ispaghula (Psyllium),psyllium husk,ORAL,ok,,1a6151c9-e1c4-f0c1-e063-6394a90aad24,20240722,OTC,ORAL,Dr. Fibra,36,uses purpose directions do_not_use ask_doctor ask_doctor_or_pharmacist stop_use when_using pregnancy_breastfeeding otc_warnings,10
+itraconazole,206,Itraconazole,itraconazole,ORAL,ok,,6242b7ad-eaa0-a524-b6e0-ec33e63407db,20250128,Rx,ORAL,itraconazole,14,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,27
+copper_iud,207,Copper IUD,,AS LICENSED,skipped,not a medicine label (device),,,,,,0,,0
+ivermectin,208,Ivermectin,ivermectin,ORAL,ok,,847a1dd7-d65b-4a0e-a67d-d90392059dac,20251218,Rx,ORAL,Ivermectin,11,uses dosage contraindications warnings side_effects pregnancy children overdose,14
+japanese_encephalitis_vaccine,209,Japanese Encephalitis vaccine,,AS LICENSED,skipped,not a medicine label (vaccine),,,,,,0,,0
+ketamine,210,Ketamine,ketamine hydrochloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+labetalol,211,Labetalol,labetalol hydrochloride,INJECTION | ORAL,ok,,e2e50571-d8c1-43e7-b90f-877ba1c35c9b,20260831,Rx,ORAL,Labetalol Hydrochloride,42,uses dosage contraindications warnings side_effects pregnancy children overdose,17
+lactulose,212,Lactulose,lactulose,ORAL,ok,,3363bdbd-f0d1-45b3-8193-7fdb0a310cc2,20261015,Rx,ORAL,Lactulose,24,uses dosage contraindications warnings side_effects pregnancy children overdose,8
+lamivudine,213,Lamivudine,lamivudine,ORAL,ok,,6fd4d6b9-65ea-4988-8d6f-dd220ec5052d,20260313,Rx,ORAL,LAMIVUDINE,18,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,27
+l_asparaginase,214,L-Asparaginase,,INJECTION,skipped,no openFDA label: no openFDA generic name for this ingredient set,,,,,,0,,0
+latanoprost,215,Latanoprost,latanoprost,OPHTHALMIC,ok,,7474dc53-e5e5-44f2-9f56-b2cbacdc0c32,20250626,Rx,OPHTHALMIC,Latanoprost,17,uses dosage contraindications warnings side_effects pregnancy children overdose,16
+lenalidomide,216,Lenalidomide,lenalidomide,ORAL,ok,,dffe719b-4f61-47e2-b71c-673322d487f5,20250825,Rx,ORAL,LENALIDOMIDE,21,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,74
+letrozole,217,Letrozole,letrozole,ORAL,ok,,e1390a0d-0280-49a5-a2d4-d2e13e9952ca,20210701,Rx,ORAL,Letrozole,18,uses dosage contraindications warnings side_effects pregnancy children overdose,34
+leuprolide,218,Leuprolide,leuprolide acetate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+levetiracetam,219,Levetiracetam,levetiracetam,INJECTION | ORAL,ok,,a91defd2-486b-4995-ba4c-640525ab575d,20260721,Rx,ORAL,Levetiracetam,46,uses dosage contraindications warnings side_effects pregnancy children overdose,42
+levodopa_carbidopa,220,Levodopa + Carbidopa,carbidopa and levodopa,ORAL,ok,,4ce99f65-5857-448c-b22a-9b3b64de69e2,20260429,Rx,ORAL,Carbidopa and Levodopa,49,uses dosage contraindications warnings side_effects pregnancy children overdose,23
+levofloxacin,221,Levofloxacin,levofloxacin,ORAL,ok,,7a12135e-cbad-4fe1-98f7-53c41d1f2a21,20260120,Rx,ORAL,levofloxacin,46,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,49
+levonorgestrel,222,Levonorgestrel,levonorgestrel,ORAL,ok,,07567b80-d8a1-41c0-95e4-33afa584bbc4,20260715,OTC,ORAL,Levonorgestrel,46,uses directions do_not_use ask_doctor_or_pharmacist when_using,5
+levothyroxine,223,Levothyroxine,levothyroxine sodium,ORAL,ok,,ff7f5eff-4c90-4aa0-8915-704f92dea8aa,20261123,Rx,ORAL,Levothyroxine sodium,49,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,25
+lignocaine,224,Lignocaine (Lidocaine),lidocaine,INJECTION | TOPICAL,ok,,5b9c949b-bddf-7db8-e063-6294a90ae5c1,20261116,OTC,TOPICAL,Lidocaine,47,uses directions do_not_use ask_doctor stop_use when_using otc_warnings,7
+lignocaine_adrenaline,225,Lignocaine + Adrenaline,lidocaine hydrochloride and epinephrine,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+linezolid,226,Linezolid,linezolid,ORAL,ok,,83a84897-ccca-42a1-ab1a-bbf1d43a982b,20261124,Rx,ORAL,Linezolid,21,uses dosage contraindications warnings side_effects pregnancy children overdose,37
+lithium,227,Lithium,lithium carbonate,ORAL,ok,,b839ff4b-f62d-41ab-a823-550a756d58ec,20260816,Rx,ORAL,Lithium Carbonate,50,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,30
+loperamide,228,Loperamide,loperamide hydrochloride,ORAL,ok,,5b173bb9-3cca-44ce-9bcb-b9ecc93d3dcf,20260528,OTC,ORAL,Loperamide Hydrochloride,50,uses directions do_not_use ask_doctor ask_doctor_or_pharmacist stop_use when_using pregnancy_breastfeeding,8
+lopinavir_ritonavir,229,Lopinavir + Ritonavir,lopinavir and ritonavir,ORAL,ok,,115178c8-5ee2-4d96-820e-ea8264c1ac10,20260827,Rx,ORAL,Lopinavir and Ritonavir,4,uses dosage contraindications warnings side_effects pregnancy children overdose,43
+lorazepam,230,Lorazepam,lorazepam,INJECTION | ORAL,ok,,45e31a87-a8db-4dda-b94b-83535b62e8e2,20250914,Rx,ORAL,Lorazepam,45,boxed_warning uses dosage contraindications warnings side_effects pregnancy overdose,19
+magnesium_sulphate,231,Magnesium sulphate,magnesium sulfate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+mannitol,232,Mannitol,mannitol,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+measles_vaccine,233,Measles vaccine,,AS LICENSED,skipped,not a medicine label (vaccine),,,,,,0,,0
+mebendazole,234,Mebendazole,mebendazole,ORAL,ok,,a720c424-517a-461b-8e13-6c37caf8aa3f,20211005,Rx,ORAL,VERMOX,1,uses dosage contraindications warnings side_effects pregnancy children overdose,13
+medroxyprogesterone,235,Medroxyprogesterone,medroxyprogesterone acetate,INJECTION | ORAL,ok,,2627eb11-06bf-4a45-9172-094468e3ca07,20260521,Rx,ORAL,medroxyprogesterone acetate,22,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,22
+mefenamic_acid,236,Mefenamic acid,mefenamic acid,ORAL,ok,,9b8b3e03-4801-4ae8-b44e-e01d1ab1e34b,20260317,Rx,ORAL,Mefenamic acid,6,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,31
+mefloquine,237,Mefloquine,mefloquine hydrochloride,ORAL,ok,,09716a24-d7da-42b2-af29-c03a1b6670bd,20250926,Rx,ORAL,Mefloquine Hydrochloride,3,boxed_warning uses dosage contraindications warnings side_effects children overdose,17
+meglumine_diatrizoate,238,Meglumine diatrizoate,,INJECTION,skipped,not a medicine label (diagnostic),,,,,,0,,0
+melphalan,239,Melphalan,melphalan hydrochloride,ORAL,skipped,route mismatch (no label for ORAL),,,,,,0,,0
+meropenem,240,Meropenem,meropenem,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+mesna,241,Mesna,mesna,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+metformin,242,Metformin,metformin hydrochloride,ORAL,ok,,7cc02a26-5c22-445b-ad8f-3e7570c143d3,20260908,Rx,ORAL,Metformin Hydrochloride,50,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,22
+methotrexate,243,Methotrexate,methotrexate,INJECTION | ORAL,ok,,70c09984-2b36-424f-8b27-3fd0cd4e833d,20261015,Rx,ORAL,Methotrexate,27,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,27
+methylergometrine,244,Methylergometrine,methylergonovine maleate,INJECTION | ORAL,ok,,0a318b77-d280-4571-992f-82e2e0a57c9b,20240321,Rx,ORAL,Methylergonovine Maleate,7,uses dosage contraindications warnings side_effects pregnancy children overdose,11
+methylprednisolone,245,Methylprednisolone,methylprednisolone,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+gentian_violet,246,Gentian violet (Methylrosanilinium),gentian violet,TOPICAL,ok,,419cc9a2-bfde-a516-e063-6294a90a065c,20251020,OTC,TOPICAL,Gentian Violet,4,uses purpose directions do_not_use stop_use pregnancy_breastfeeding otc_warnings,7
+methylene_blue,247,Methylene blue (Methylthioninium),methylene blue,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+metoclopramide,248,Metoclopramide,metoclopramide,INJECTION | ORAL,ok,,697ec7b1-945a-4a31-b585-f051dc246165,20260624,Rx,ORAL,Metoclopramide,38,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,25
+metoprolol,249,Metoprolol,metoprolol tartrate,INJECTION | ORAL,ok,,6399f2c3-7799-4f8b-b8b7-8d2137b1f852,20260728,Rx,ORAL,Metoprolol Tartrate,46,uses dosage contraindications warnings side_effects pregnancy children overdose,20
+metronidazole,250,Metronidazole,metronidazole,INJECTION | ORAL,ok,,71f5ce2f-17f8-45fc-b27d-2bf982591ab3,20260821,Rx,ORAL,Metronidazole,34,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,19
+midazolam,251,Midazolam,midazolam hydrochloride,INJECTION | NASAL | ORAL,ok,,9a443652-6aff-4e27-83fe-90c65fa0f3c1,20260526,Rx,ORAL,Midazolam Hydrochloride,6,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,31
+mifepristone,252,Mifepristone,mifepristone,ORAL,ok,,63c068cd-9370-460f-829b-70e8c7ebe91e,20250925,Rx,ORAL,Mifepristone,5,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,24
+miltefosine,253,Miltefosine,miltefosine,ORAL,ok,,bcb387ac-2e90-4f5e-94b2-d3635190678e,20261008,Rx,ORAL,IMPAVIDO,2,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,20
+misoprostol,254,Misoprostol,misoprostol,ORAL,ok,,c4fe14fb-0a43-4c31-9cd6-29eb0d156705,20260825,Rx,ORAL,misoprostol,19,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,13
+montelukast,255,Montelukast,montelukast sodium,ORAL,ok,,1eeb3123-9e93-4681-8096-800a7c7acf8a,20260728,Rx,ORAL,montelukast sodium,50,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,31
+morphine,256,Morphine,morphine sulfate,INJECTION | ORAL,ok,,ca359246-4674-4b32-b8b2-673d32b7112f,20260203,Rx,ORAL,Morphine Sulfate,39,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,58
+moxifloxacin,257,Moxifloxacin,moxifloxacin,ORAL,ok,,1c6f7150-a8f4-408f-956f-c26d37030cf4,20261026,Rx,ORAL,Moxifloxacin,6,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,41
+mupirocin,258,Mupirocin,mupirocin,TOPICAL,ok,,6c9cd7fc-b72e-406e-b9aa-0f1bc035b832,20260728,Rx,TOPICAL,mupirocin,41,uses dosage contraindications warnings side_effects pregnancy children,11
+mycophenolate_mofetil,259,Mycophenolate mofetil,mycophenolate mofetil,ORAL,ok,,c3ded171-89da-4644-9ee8-dbcf6258036f,20261026,Rx,ORAL,Mycophenolate Mofetil,42,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,35
+n_acetylcysteine,260,N-acetylcysteine (Acetylcysteine),acetylcysteine,INJECTION | ORAL,ok,,5558a5f5-e821-473b-7d8a-5d33d09f0586,20260522,Rx,ORAL,Acetylcysteine,3,uses dosage contraindications warnings side_effects pregnancy,24
+naloxone,261,Naloxone,naloxone hydrochloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+natamycin,262,Natamycin,natamycin,OPHTHALMIC,ok,,2818fcb8-5bac-41fb-864e-3b598308a428,20251105,Rx,OPHTHALMIC,NATACYN,2,uses dosage contraindications side_effects pregnancy children,6
+neostigmine,263,Neostigmine,neostigmine,INJECTION | ORAL,skipped,route mismatch (no label for ORAL),,,,,,0,,0
+nevirapine,264,Nevirapine,nevirapine,ORAL,ok,,c6e93829-7024-48f6-8023-da6ff27dfc0a,20260715,Rx,ORAL,Nevirapine,9,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,33
+nicotine_replacement_therapy,265,Nicotine replacement therapy,nicotine,ORAL,ok,,efa1059d-85d0-4af2-9980-cc19b11f408b,20260922,OTC,ORAL,nicotine,12,uses directions ask_doctor ask_doctor_or_pharmacist stop_use pregnancy_breastfeeding,7
+nifedipine,266,Nifedipine,nifedipine,ORAL,ok,,fb6d8f32-198e-4ccf-bf25-069c03d624fd,20260209,Rx,ORAL,Nifedipine,50,uses dosage contraindications warnings side_effects pregnancy children overdose,16
+nitrofurantoin,267,Nitrofurantoin,nitrofurantoin,ORAL,ok,,4e06b31e-cc49-4526-beb6-e77021823aa9,20250813,Rx,ORAL,NITROFURANTOIN,17,uses dosage contraindications warnings side_effects pregnancy children overdose,19
+nitrous_oxide,268,Nitrous oxide,,AS LICENSED,skipped,not a medicine label (gas),,,,,,0,,0
+noradrenaline,269,Noradrenaline,norepinephrine bitartrate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+norethisterone,270,Norethisterone,norethindrone,ORAL,ok,,0d2f8fea-3675-40d2-afd9-9fcb148dbd4b,20260131,Rx,ORAL,Norethindrone,21,uses dosage contraindications warnings side_effects pregnancy children overdose,16
+nystatin,271,Nystatin,nystatin,ORAL | VAGINAL,ok,,b25cbae5-eaf5-4501-b013-02c778ca4a4e,20261117,Rx,ORAL,NYSTATIN,23,uses dosage contraindications side_effects pregnancy overdose,6
+omeprazole,272,Omeprazole,omeprazole,ORAL,ok,,ad585722-e963-4b2b-b99f-f21f8cb24297,20261116,OTC,ORAL,OMEPRAZOLE,50,uses directions do_not_use ask_doctor ask_doctor_or_pharmacist stop_use pregnancy_breastfeeding,7
+ondansetron,273,Ondansetron,ondansetron,INJECTION | ORAL,ok,,b50c1767-8a50-49ab-be31-6533021ae7c4,20261109,Rx,ORAL,Ondansetron,36,uses dosage contraindications warnings side_effects pregnancy children overdose,25
+oral_polio_vaccine,274,Oral polio vaccine,,AS LICENSED,skipped,not a medicine label (vaccine),,,,,,0,,0
+oral_rehydration_salts,275,Oral rehydration salts,,AS LICENSED,skipped,not a medicine label (dialysis_or_iv_fluid),,,,,,0,,0
+ormeloxifene,276,Ormeloxifene (Centchroman),,ORAL,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+oxaliplatin,277,Oxaliplatin,oxaliplatin,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+oxygen,278,Oxygen,,AS LICENSED,skipped,not a medicine label (gas),,,,,,0,,0
+oxytocin,279,Oxytocin,oxytocin,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+paclitaxel,280,Paclitaxel,paclitaxel,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+pantoprazole,281,Pantoprazole,pantoprazole sodium,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+para_aminosalicylic_acid,282,Para-aminosalicylic acid (PAS),,ORAL,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+paracetamol,283,Paracetamol,acetaminophen,INJECTION | ORAL | RECTAL,ok,,3f96aeb1-a533-4d36-9a1f-62fc094b6754,20261026,OTC,ORAL,Acetaminophen,50,uses directions do_not_use ask_doctor ask_doctor_or_pharmacist stop_use pregnancy_breastfeeding otc_warnings,8
+paromomycin,284,Paromomycin,paromomycin sulfate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+peritoneal_dialysis_solution,285,Peritoneal dialysis solution,,AS LICENSED,skipped,not a medicine label (dialysis_or_iv_fluid),,,,,,0,,0
+permethrin,286,Permethrin,permethrin,TOPICAL,ok,,31de941a-d5b9-8de5-6695-daca8b57d010,20260724,Rx,TOPICAL,Permethrin,12,uses dosage contraindications warnings side_effects pregnancy children overdose,8
+pheniramine,287,Pheniramine,,INJECTION,skipped,no openFDA label: no openFDA generic name for this ingredient set,,,,,,0,,0
+phenobarbitone,288,Phenobarbitone (Phenobarbital),phenobarbital,INJECTION | ORAL,ok,,4e2910f2-173d-4b5c-aad3-44f4ab40d8cb,20260902,Rx,ORAL,Phenobarbital,50,uses dosage contraindications warnings side_effects pregnancy overdose,14
+phenoxymethyl_penicillin,289,Phenoxymethyl penicillin,penicillin v potassium,ORAL,ok,,55a44735-6d6e-3012-e054-00144ff8d46c,20241231,Rx,ORAL,Penicillin V Potassium,50,uses dosage contraindications warnings side_effects,11
+phenylephrine,290,Phenylephrine,phenylephrine hydrochloride,OPHTHALMIC,ok,,2ba80bb2-24f3-4bce-bc04-a6ff4c54fefb,20250918,Rx,OPHTHALMIC,PHENYLEPHRINE HYDROCHLORIDE,5,uses dosage contraindications warnings side_effects pregnancy children overdose,10
+phenytoin,291,Phenytoin,phenytoin sodium,INJECTION | ORAL,ok,,f4353734-29b0-4027-824d-2fc97f778c67,20260201,Rx,ORAL,Phenytoin Sodium,23,uses dosage contraindications warnings side_effects pregnancy children overdose,33
+phytomenadione,292,Phytomenadione (Vitamin K1),phytonadione,INJECTION | ORAL,ok,,54f23bc8-d8f3-40e8-a93d-3121cc581d54,20260316,Rx,ORAL,Phytonadione,13,uses dosage contraindications side_effects pregnancy children,10
+pilocarpine,293,Pilocarpine,pilocarpine hydrochloride,OPHTHALMIC,ok,,189762b1-608a-4240-b1b5-0db3278224bb,20261102,Rx,OPHTHALMIC,PILOCARPINE HYDROCHLORIDE,5,uses dosage warnings side_effects pregnancy children overdose,11
+piperacillin_tazobactam,294,Piperacillin + Tazobactam,piperacillin and tazobactam,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+platelet_concentrates,295,Platelet concentrates,,AS LICENSED,skipped,not a medicine label (blood_product),,,,,,0,,0
+podophyllin_resin,296,Podophyllin resin,,TOPICAL,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+potassium_chloride,297,Potassium chloride,potassium chloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+potassium_permanganate,298,Potassium permanganate,,TOPICAL,skipped,not a medicine label (other_nondrug),,,,,,0,,0
+povidone_iodine,299,Povidone iodine,povidone-iodine,OPHTHALMIC | TOPICAL,ok,,4a7a627c-505d-992b-e063-6394a90a54ca,20260604,OTC,TOPICAL,Povidone-Iodine,49,uses directions do_not_use ask_doctor stop_use,5
+pralidoxime_chloride,300,Pralidoxime chloride,pralidoxime chloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+praziquantel,301,Praziquantel,praziquantel,ORAL,ok,,16f2b9c4-a260-4a31-bd52-e5945913246c,20260812,Rx,ORAL,PRAZIQUANTEL,2,uses dosage contraindications warnings side_effects pregnancy children,16
+prednisolone,302,Prednisolone,prednisolone sodium phosphate,INJECTION | OPHTHALMIC | ORAL,ok,,93b372f7-b811-4c15-85c4-c6dbac342cb4,20260818,Rx,ORAL,Prednisolone Sodium Phosphate,22,uses dosage contraindications warnings side_effects pregnancy children overdose,21
+primaquine,303,Primaquine,primaquine phosphate,ORAL,ok,,1bfbf4ae-81b8-4160-a00d-6322aadd4b59,20260211,Rx,ORAL,Primaquine Phosphate,5,uses dosage contraindications warnings side_effects pregnancy children overdose,12
+procaine_benzylpenicillin,304,Procaine benzylpenicillin,,INJECTION,skipped,no openFDA label: no openFDA generic name for this ingredient set,,,,,,0,,0
+proparacaine,305,Proparacaine,proparacaine hydrochloride,OPHTHALMIC,ok,,509fed7b-637b-418c-93cd-19f49ba8740c,20260424,Rx,OPHTHALMIC,Proparacaine Hydrochloride,13,uses dosage contraindications warnings side_effects pregnancy children,7
+propofol,306,Propofol,propofol,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+propranolol,307,Propranolol,propranolol hydrochloride,ORAL,ok,,5dbeb127-ed90-cc0b-e063-6394a90a03e1,20261013,Rx,ORAL,propranolol hydrochloride,49,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,16
+protamine_sulphate,308,Protamine sulphate,protamine sulfate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+pyrazinamide,309,Pyrazinamide,pyrazinamide,ORAL,ok,,e2dbbdf9-ddfd-4d6d-ad42-6e658969f11e,20251113,Rx,ORAL,Pyrazinamide,4,uses dosage contraindications warnings side_effects pregnancy children overdose,9
+pyridoxine,310,Pyridoxine (Vitamin B6),pyridoxine hydrochloride,ORAL,skipped,route mismatch (no label for ORAL),,,,,,0,,0
+quinine,311,Quinine,quinine sulfate,INJECTION | ORAL,ok,,e782283e-2608-4fd6-a8b2-6c30b9d5d3b0,20250415,Rx,ORAL,Quinine Sulfate,9,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,25
+rabies_vaccine,312,Rabies vaccine,,AS LICENSED,skipped,not a medicine label (vaccine),,,,,,0,,0
+raltegravir,313,Raltegravir,raltegravir,ORAL,ok,,090aa265-9fc8-4aea-81fe-ce052c3f38df,20260704,Rx,ORAL,Raltegravir,6,uses dosage warnings side_effects pregnancy children overdose,31
+ramipril,314,Ramipril,ramipril,ORAL,ok,,01da05d8-e72e-4208-bf92-a5cd929f15ab,20220701,Rx,ORAL,Ramipril,39,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,27
+packed_red_blood_cells,315,Packed red blood cells,,AS LICENSED,skipped,not a medicine label (blood_product),,,,,,0,,0
+ribavirin,316,Ribavirin,ribavirin,ORAL,ok,,35f99f76-f2ef-4a81-91ff-285419664be3,20240206,Rx,ORAL,Ribavirin,2,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,53
+riboflavin,317,Riboflavin (Vitamin B2),,ORAL,skipped,no openFDA label: no openFDA generic name for this ingredient set,,,,,,0,,0
+rifampicin,318,Rifampicin,rifampin,ORAL,ok,,410a314f-83bf-d9b3-e063-6294a90a872c,20251013,Rx,ORAL,RIFAMPIN,10,uses dosage contraindications warnings side_effects pregnancy children overdose,23
+ringer_lactate,319,Ringer lactate,,INJECTION,skipped,not a medicine label (dialysis_or_iv_fluid),,,,,,0,,0
+risperidone,320,Risperidone,risperidone,INJECTION | ORAL,ok,,43aa2a4f-1123-4f86-800b-9218882f7bcd,20260331,Rx,ORAL,Risperidone,45,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,58
+ritonavir,321,Ritonavir,ritonavir,ORAL,ok,,3c811e3e-f685-4af7-a4d1-037f2613ee68,20250605,Rx,ORAL,Ritonavir,7,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,33
+rituximab,322,Rituximab,rituximab,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+rotavirus_vaccine,323,Rotavirus vaccine,,AS LICENSED,skipped,not a medicine label (vaccine),,,,,,0,,0
+salbutamol,324,Salbutamol,albuterol sulfate,ORAL | RESPIRATORY (INHALATION),ok,,081b7bbb-6692-4512-b135-863b73bf30a5,20251013,Rx,RESPIRATORY (INHALATION),Albuterol Sulfate,50,uses dosage contraindications warnings side_effects pregnancy children overdose,25
+salicylic_acid,325,Salicylic acid,salicylic acid,TOPICAL,ok,,5fd43a0b-91d9-5b80-e063-6394a90a4d35,20261109,OTC,TOPICAL,Salicylic Acid,50,uses do_not_use ask_doctor stop_use when_using,5
+sevoflurane,326,Sevoflurane,sevoflurane,RESPIRATORY (INHALATION),ok,,22700993-851a-48aa-941e-1d2b6b04081f,20250430,Rx,RESPIRATORY (INHALATION),SEVOFLURANE,13,uses dosage contraindications warnings side_effects pregnancy children overdose,25
+silver_sulfadiazine,327,Silver sulfadiazine,silver sulfadiazine,TOPICAL,ok,,f1a0f489-0d9e-66c4-e053-2a95a90a063d,20241231,Rx,TOPICAL,Silver Sulfadiazine,20,uses dosage contraindications warnings side_effects pregnancy children,9
+snake_venom_antiserum,328,Snake venom antiserum,,AS LICENSED | INJECTION,skipped,not a medicine label (immunoglobulin_antiserum),,,,,,0,,0
+sodium_bicarbonate,329,Sodium bicarbonate,sodium bicarbonate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+sodium_chloride,330,Sodium chloride,sodium chloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+sodium_nitrite,331,Sodium nitrite,sodium nitrite,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+sodium_nitroprusside,332,Sodium nitroprusside,sodium nitroprusside,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+sodium_thiosulfate,333,Sodium thiosulfate,sodium thiosulfate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+sodium_valproate,334,Sodium valproate,valproic acid,INJECTION | ORAL,ok,,2314af65-b928-42a9-91eb-6372909ab4f5,20260331,Rx,ORAL,Valproic Acid,23,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,57
+sofosbuvir,335,Sofosbuvir,sofosbuvir,ORAL,ok,,80beab2c-396e-4a37-a4dc-40fdb62859cf,20241226,Rx,ORAL,Sovaldi,1,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,31
+somatostatin,336,Somatostatin,,INJECTION,skipped,no openFDA label: no US equivalent: somatostatin is not sold in the US; octreotide is a different molecule,,,,,,0,,0
+spironolactone,337,Spironolactone,spironolactone,ORAL,ok,,48115c9e-c82f-438d-b178-dce1b73687db,20260825,Rx,ORAL,Spironolactone,50,uses dosage contraindications warnings side_effects pregnancy children overdose,18
+streptokinase,338,Streptokinase,,INJECTION,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+streptomycin,339,Streptomycin,streptomycin,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+succinylcholine,340,Succinylcholine,succinylcholine chloride,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+sulfasalazine,341,Sulfasalazine,sulfasalazine,ORAL,ok,,257cee60-b68f-4c2b-b57d-8e4d73d17e09,20261030,Rx,ORAL,Sulfasalazine,14,uses dosage contraindications warnings side_effects pregnancy children overdose,23
+sumatriptan,342,Sumatriptan,sumatriptan succinate,ORAL,ok,,1d2cd01c-05e7-44cf-a71d-0f474e826b7e,20260826,Rx,ORAL,Sumatriptan Succinate,34,uses dosage contraindications warnings side_effects pregnancy children overdose,23
+surfactant,343,Surfactant,poractant alfa,ORAL,skipped,route mismatch (no label for ORAL),,,,,,0,,0
+tacrolimus,344,Tacrolimus,tacrolimus,ORAL,ok,,3e8bc65e-8048-4073-8e45-570330603000,20260106,Rx,ORAL,Tacrolimus,40,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,61
+tamoxifen,345,Tamoxifen,tamoxifen citrate,ORAL,ok,,c82205a3-ae0c-4ce5-b04b-9581cd8c70d4,20251110,Rx,ORAL,Tamoxifen Citrate,14,boxed_warning uses dosage contraindications warnings side_effects children overdose,41
+telmisartan,346,Telmisartan,telmisartan,ORAL,ok,,c55e4fe1-f04d-4995-a706-9f432fde57e4,20260520,Rx,ORAL,Telmisartan,42,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,24
+temozolomide,347,Temozolomide,temozolomide,ORAL,ok,,27e5a781-e4f2-4489-9def-7971d0b86d9c,20211128,Rx,ORAL,temozolomide,22,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,25
+tenecteplase,348,Tenecteplase,tenecteplase,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+teneligliptin,349,Teneligliptin,,ORAL,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+tenofovir_lamivudine,350,Tenofovir + Lamivudine,lamivudine and tenofovir disoproxil fumarate,ORAL,ok,,a300f04d-118f-4136-aaf3-ddfd00197f86,20210215,Rx,ORAL,CIMDUO,1,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,28
+tenofovir_lamivudine_dolutegravir,351,Tenofovir + Lamivudine + Dolutegravir,,ORAL,skipped,combination not in openFDA: no openFDA generic name for this ingredient set,,,,,,0,,0
+tenofovir_lamivudine_efavirenz,352,Tenofovir + Lamivudine + Efavirenz,"efavirenz, lamivudine and tenofovir disoproxil fumarate",ORAL,ok,,98342153-b9de-4318-aac4-9f8d19590cd7,20240507,Rx,ORAL,"Efavirenz, Lamivudine and Tenofovir Disoproxil Fumarate",3,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,46
+tenofovir_alafenamide,353,Tenofovir alafenamide (TAF),tenofovir alafenamide,ORAL,ok,,72e6b33c-0351-4070-9172-eeaa186c01d2,20250714,Rx,ORAL,VEMLIDY,1,boxed_warning uses dosage warnings side_effects pregnancy children overdose,26
+tenofovir_disoproxil,354,Tenofovir disoproxil (TDF),tenofovir disoproxil fumarate,ORAL,ok,,18285dda-d63f-4f0e-821f-a4f2df335c35,20230811,Rx,ORAL,Tenofovir Disoproxil Fumarate,18,boxed_warning uses dosage warnings side_effects pregnancy children overdose,43
+terbinafine,355,Terbinafine,terbinafine hydrochloride,TOPICAL,ok,,6016e546-6c02-4af0-888c-c0899865c5f0,20261009,OTC,TOPICAL,Terbinafine Hydrochloride,31,uses directions do_not_use stop_use when_using,5
+tetanus_toxoid,356,Tetanus toxoid,,AS LICENSED,skipped,not a medicine label (vaccine),,,,,,0,,0
+thalidomide,357,Thalidomide,thalidomide,ORAL,ok,,2eda833b-1357-4ed4-a093-194524fcb061,20260903,Rx,ORAL,Thalomid,1,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,44
+thiamine,358,Thiamine (Vitamin B1),thiamine hydrochloride,INJECTION | ORAL,skipped,route mismatch (no label for ORAL),,,,,,0,,0
+thiopentone,359,Thiopentone (Thiopental),,INJECTION,skipped,no openFDA label: no openFDA label,,,,,,0,,0
+timolol,360,Timolol,timolol maleate,OPHTHALMIC,ok,,b686bbad-1ef7-4b94-a316-4d182a40b89a,20241104,Rx,OPHTHALMIC,Timolol Maleate,29,uses dosage contraindications warnings side_effects pregnancy children overdose,16
+tiotropium,361,Tiotropium,tiotropium bromide,RESPIRATORY (INHALATION),ok,,496b38ee-45b6-4bb2-a35e-9023c3b73719,20261031,Rx,RESPIRATORY (INHALATION),Tiotropium Bromide,4,uses dosage contraindications warnings side_effects pregnancy children overdose,18
+tramadol,362,Tramadol,tramadol hydrochloride,INJECTION | ORAL,ok,,aefc85bc-0820-4aee-8d94-313c5f1658f5,20260601,Rx,ORAL,Tramadol Hydrochloride,50,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,67
+tranexamic_acid,363,Tranexamic acid,tranexamic acid,INJECTION | ORAL,ok,,82bc4879-bcf5-47c4-8636-a73c4e7d0de9,20250919,Rx,ORAL,Tranexamic Acid,17,uses dosage contraindications warnings side_effects pregnancy children overdose,18
+trastuzumab,364,Trastuzumab,trastuzumab,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+trihexyphenidyl,365,Trihexyphenidyl,trihexyphenidyl hydrochloride,ORAL,ok,,9036c9f0-6d2d-4d0f-a20e-e36f9be228f7,20241119,Rx,ORAL,Trihexyphenidyl Hydrochloride,10,uses dosage contraindications warnings side_effects pregnancy children overdose,14
+tropicamide,366,Tropicamide,tropicamide,OPHTHALMIC,ok,,521592d1-53a1-4314-8b3f-d808f3bccfcd,20220126,Rx,OPHTHALMIC,Tropicamide,7,uses dosage contraindications warnings side_effects pregnancy children,7
+tuberculin_ppd,367,Tuberculin PPD,,AS LICENSED,skipped,not a medicine label (diagnostic),,,,,,0,,0
+valganciclovir,368,Valganciclovir,valganciclovir,ORAL,ok,,2f742420-d5f1-4fda-b6a7-e11fdb651dbc,20261104,Rx,ORAL,Valganciclovir,14,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,36
+vancomycin,369,Vancomycin,vancomycin hydrochloride,INJECTION | ORAL,ok,,127d95d1-8070-41ac-8343-3168b0cf1312,20260805,Rx,ORAL,vancomycin hydrochloride,21,uses dosage contraindications warnings side_effects pregnancy children overdose,18
+vecuronium,370,Vecuronium,vecuronium bromide,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+verapamil,371,Verapamil,verapamil hydrochloride,INJECTION | ORAL,ok,,1de6ad5c-942e-4381-b01f-e5e63bbf72ef,20260310,Rx,ORAL,VERAPAMIL HYDROCHLORIDE,36,uses dosage contraindications warnings side_effects pregnancy children overdose,17
+vinblastine,372,Vinblastine,vinblastine sulfate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+vincristine,373,Vincristine,vincristine sulfate,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+vitamin_a,374,Vitamin A,,INJECTION | ORAL,skipped,no openFDA label: no openFDA generic name for this ingredient set,,,,,,0,,0
+warfarin,375,Warfarin,warfarin sodium,ORAL,ok,,cdbbc317-35d3-42ba-94f0-c83891358529,20261006,Rx,ORAL,Warfarin Sodium,49,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,29
+water_for_injection,376,Water for injection,,INJECTION,skipped,not a medicine label (dialysis_or_iv_fluid),,,,,,0,,0
+whole_blood,377,Whole blood,,AS LICENSED,skipped,not a medicine label (blood_product),,,,,,0,,0
+xylometazoline,378,Xylometazoline,xylometazoline hydrochloride,NASAL,ok,,e9da6f39-8620-faca-e053-2995a90a8a57,20220930,OTC,NASAL,Metarivin Soln. 0.1%,1,uses purpose otc_warnings,3
+zidovudine,379,Zidovudine,zidovudine,ORAL,ok,,437f55b2-f6d9-0065-e063-6294a90ab929,20260119,Rx,ORAL,Zidovudine,6,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,29
+zidovudine_lamivudine,380,Zidovudine + Lamivudine,lamivudine and zidovudine,ORAL,ok,,005f1b9d-1950-4ef3-a9d6-c428a40a3630,20230329,Rx,ORAL,LAMIVUDINE and ZIDOVUDINE,10,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,28
+zidovudine_lamivudine_nevirapine,381,Zidovudine + Lamivudine + Nevirapine,,ORAL,skipped,combination not in openFDA: no openFDA generic name for this ingredient set,,,,,,0,,0
+zinc_sulphate,382,Zinc sulphate,zinc sulfate,ORAL,ok,,21b581c7-06e8-dea3-e063-6294a90a91a3,20240909,OTC,ORAL,Zincum sulphuricum,2,uses directions stop_use pregnancy_breastfeeding,4
+zoledronic_acid,383,Zoledronic acid,zoledronic acid,INJECTION,skipped,injection/other route only in NLEM (INJECTION),,,,,,0,,0
+zolpidem,384,Zolpidem,zolpidem tartrate,ORAL,ok,,92c58053-7ed8-4a3d-a2f7-8e30c4e5a367,20250601,Rx,ORAL,Zolpidem Tartrate,50,boxed_warning uses dosage contraindications warnings side_effects pregnancy children overdose,27
