@@ -17,3 +17,6 @@ __pycache__/
 venv/
 env/
 .env
+
+# llama-server logs
+*.server.log

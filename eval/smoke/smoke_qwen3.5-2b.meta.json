@@ -1,0 +1,37 @@
+{
+ "name": "smoke_qwen3.5-2b",
+ "config_file": "configs/qwen3.5-2b.json",
+ "model_name": "bartowski/Qwen_Qwen3.5-2B-GGUF (from Qwen/Qwen3.5-2B)",
+ "model_file": "Qwen_Qwen3.5-2B-Q4_K_M.gguf",
+ "model_sha256": "57a1085840f497d764a7fc5d346922dbde961efb54cc792ea81d694fd846a1d8",
+ "quant": "Q4_K_M",
+ "runtime": "llama.cpp llama-server (CPU)",
+ "llama_cpp_version": "version: 1.1.0-dev (build 12843, commit 918fe468d) built with Clang 22.1.8 for Windows x86_64",
+ "threads": 8,
+ "ctx": 4096,
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.9,
+  "top_k": 40,
+  "min_p": 0.05,
+  "repeat_penalty": 1.05,
+  "max_tokens": 400,
+  "seed": 42
+ },
+ "chat_template_kwargs": {
+  "enable_thinking": false
+ },
+ "system_prompt_file": "eval/smoke/system_draft.txt",
+ "system_prompt_sha256": "83d5c5c5caa18939f9d1ba7896b299c01dbaacbe754301763033a6e8c1c350d7",
+ "system_prompt_tokens": 124,
+ "rows_files": [
+  "eval/smoke/rows.jsonl"
+ ],
+ "n_rows": 9,
+ "ms_per_row_median": 14176,
+ "ms_per_row_mean": 13889,
+ "gen_tok_per_s_median": 19.18,
+ "truncated_rows": 1,
+ "rows_with_reasoning": 0,
+ "date": "2026-12-05 12:15"
+}
