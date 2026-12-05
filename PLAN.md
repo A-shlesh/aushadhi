@@ -1,4 +1,4 @@
-# Aushadhi — Offline Medicine-Label Explainer (Plan v1, 4 Dec 2026)
+# Aushadhi — Offline Medicine-Label Explainer (Plan v2, 5 Dec 2026)
 
 **Hackathon:** Adaptive Intelligence Challenge by Adaption (on HackCulture)
 **Submission window:** 10 Dec 6 PM – 17 Dec 11:59 PM IST · **Our target: submit 15 Dec** · AMA 2: 16 Dec 6 PM · Top 10: 19 Dec · Winners: 21 Dec
@@ -37,8 +37,9 @@ A small open model that **explains official medicine labels in plain language, i
 - **Medicine list:** India's National List of Essential Medicines (NLEM 2022, ~380 medicines) → India-relevant generics. Check its licence/terms.
 - **Label text:** openFDA drug label API / DailyMed (US labels, public domain). Already split into sections (`indications_and_usage`, `dosage_and_administration`, `contraindications`, `warnings_and_cautions`, `boxed_warning`, `adverse_reactions`, `pregnancy`, `pediatric_use`, `overdosage`…).
 - **Name mapping:** Indian name ↔ US name (paracetamol ↔ acetaminophen, salbutamol ↔ albuterol, adrenaline ↔ epinephrine, glibenclamide ↔ glyburide…). Keep a reviewed mapping file.
-- Pick one representative label per generic (prefer the plain generic, oral form, recent). Clean the text: strip tables/references, split very long sections into chunks a 4B model handles on a phone.
-- **Facts for checking:** from each section, extract by code the numbers + units (mg, mL, times/day, hours, ages, weeks), key warning phrases and medicine names. The checkers compare outputs to these.
+- Pick one representative label per generic (single ingredient, generic-named not brand-named, NLEM route, has the wanted sections, newest). Clean the text: strip tables, "[see …]" refs, section numbers, US adverse-event reporting boilerplate; **dedupe sentences** (openFDA often repeats Highlights + full section); keep OTC bullets as separate lines; split into chunks ≤1,200 chars on sentence/bullet boundaries.
+- Names carry the salt form openFDA uses (metformin hydrochloride, amlodipine besylate, albuterol sulfate).
+- **Facts for checking:** from each section, extract by code the numbers + units (mg, mL, times/day, hours, ages, weeks), key warning phrases and medicine names. Exclude phone numbers, section refs and receptor names ("beta 2"). The checkers compare outputs to these.
 - **Splits by medicine, never by section:** test medicines never appear in training. Freeze the test ids.
 - Dataset card must say: labels are US FDA labels (doses/brands may differ in India), explanations are generated + filtered, not medical advice.
 
@@ -51,8 +52,10 @@ A small open model that **explains official medicine labels in plain language, i
 
 ## 6. Model
 - **Tiny AutoScientist** (models < 10B, for on-device). Options seen: Gemma 3 4B PT, Qwen3 4B Base, Qwen3.5 2B, Qwen3.5 4B.
-- **Primary: Qwen3.5 4B** (multilingual, instruct-ready). **Backup: Qwen3.5 2B** (faster, smaller). Pick after a quick test of both on ~30 sections in all 3 languages (also our first baseline signal).
-- Phone: 4-bit GGUF (4B ≈ 2.5 GB, 2B ≈ 1.3 GB) in an offline Android app (e.g. PocketPal) on a 6–8 GB phone; note tokens/sec.
+- **Chosen: Qwen3.5 4B** (instruct, `Qwen/Qwen3.5-4B`). Phase 0 smoke test (9 rows each): 4B right script 9/9, no invented doses, 7.6 tok/s, ~4.4 GB RAM; 2B wrong language 3/9, invented facts, a weekly→monthly dose error. **2B only if phone speed forces it.**
+- Local runtime: `bartowski/Qwen_Qwen3.5-4B-GGUF` Q4_K_M (no official Qwen GGUF), llama.cpp b12843 Windows CPU, thinking off via `--jinja` + `chat_template_kwargs {"enable_thinking": false}`.
+- Known base weaknesses (our improvement room): Kannada loops/repetition, Kannada digits despite instruction, wrong Kannada words; Hindi drops some limits.
+- Phone: 4-bit GGUF (4B ≈ 2.5 GB, 2B ≈ 1.3 GB) in an offline Android app (e.g. PocketPal) on a 6–8 GB phone; note tokens/sec. 4B used ~4.4 GB at ctx 4096 on the laptop → phone may need ctx 2048 (chunks ≤1,200 chars keep this fine). **Check base 4B GGUF loads in PocketPal early (Phase 0).**
 - Optional reference: a big "All sizes" model (e.g. Gemma 4 31B) prompted, not trained, to say "our 4B phone model gets close to a 31B server model". Only if cheap.
 
 ## 7. Evaluation (how we prove improvement)
@@ -82,7 +85,7 @@ A small open model that **explains official medicine labels in plain language, i
 
 | # | Phase | Dates | Where | Done when |
 |---|---|---|---|---|
-| 0 | Setup + quick tests | 4–5 Dec | Ashlesh + sub-chat | New repo set up; reusable code copied from the old project; Qwen3.5 2B/4B GGUF + llama.cpp running locally; Adaption tests: Kannada script direct (~20 rows), Hindi Expand (~20 rows) |
+| 0 | Setup + quick tests | 4–5 Dec | Ashlesh + sub-chat | ✅ sub-chat part done 5 Dec (repo, runner, 4B chosen, Adaption test CSVs in `notes/adaption_tests/`). **Open (Ashlesh):** Adaption Kannada-direct + Hindi Expand tests, AutoScientist weight-download check, 4B in PocketPal |
 | 1 | Data foundation | 5–6 Dec | sub-chat | NLEM list + name mapping; openFDA labels fetched + cleaned + sectioned; facts extracted; splits by medicine (test frozen); stats |
 | 2 | Gold explanations | 6–8 Dec | sub-chat + Ashlesh | ~120 gold explanations (≈40 sections × 3 languages) + ~20 refusal examples, Ashlesh-reviewed |
 | 3 | Eval + baseline | 6–8 Dec | sub-chat | Checkers + checker accuracy; refusal set; baseline on Qwen3.5 2B + 4B; model choice; "before" scores |
@@ -111,6 +114,7 @@ Old folder: `C:\Workspace\hackathons\adaption` (the old cricket project). Reuse 
 ## 12. Open questions
 - NLEM licence/terms; openFDA coverage of all NLEM generics?
 - Does AutoScientist take chat-format (system/user/assistant) data? Cost of one Tiny run?
-- Qwen3.5 GGUF availability + llama.cpp support on Windows CPU.
+- ~~Qwen3.5 GGUF availability + llama.cpp support on Windows CPU.~~ Answered: works (bartowski Q4_K_M, llama.cpp b12843).
+- **Can we download AutoScientist's trained weights (full or adapter) to make a GGUF?** Needed for the phone demo.
 - Kannada: IndicTrans2 vs Adaption direct, which reads more naturally?
 - One model for all 3 languages (language tag in the input) — confirm it fits the 4B budget.
