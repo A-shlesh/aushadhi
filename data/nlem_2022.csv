@@ -1,0 +1,385 @@
+nlem_no,medicine,variants,is_combination,dosage_forms,routes,level_of_care,therapeutic_sections,section_numbers
+1,5-aminosalicylic acid (Mesalazine/Mesalaine),,no,Tablet 400 mg | Suppository 500 mg Retention Enema,ORAL | RECTAL,"S,T",17 Gastrointestinal Medicines > Anti-inflammatory medicines,17.3.1
+2,5-Fluorouracil,,no,Injection 250 mg/ 5 mL,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.1
+3,6-Mercaptopurine,,no,Tablet 50 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.2
+4,Abacavir,,no,Tablet 60 mg (p) | Tablet 300 mg,ORAL,"S,T",6 Anti-infective Medicines > Nucleoside Reverse Transcriptase Inhibitors,6.7.1.1
+5,Abacavir (A) + Lamivudine (B),,yes,Tablet 60 mg (A) + 30 mg (B) (p) | Tablet 600 mg (A) + 300 mg (B),ORAL,"S,T",6 Anti-infective Medicines > Nucleoside Reverse Transcriptase Inhibitors,6.7.1.2
+6,Acetazolamide,,no,Tablet 250 mg,ORAL,"P,S,T",21 Ophthalmological Medicines > Miotics and Antiglaucoma Medicines,21.4.1
+7,Acetylsalicylic acid,,no,Tablet 300 mg to 500 mg | Effervescent/ Dispersible/ Enteric coated Tablet 300 mg to 500 mg | Conventional/Effervescent/ Dispersible/ Enteric coated | Tablets 150 mg Conventional/Effervescent/ Dispersible/ Enteric coated | Tablets 325 mg | Enteric coated Tablet 75 mg | Enteric coated Tablet 100 mg,ORAL,"P,S,T","2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Non-opioid Analgesics, Antipyretics and Non-steroidal Anti | 5 Medicines used in Neurological Disorders > Antimigraine Medicines | 10 Cardiovascular Medicines > Antiplatelet and Antithrombotic Medicines",2.1.1 | 5.2.1 | 10.5.1
+8,Actinomycin D,,no,Powder for Injection 0.5 mg,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.3
+9,Activated Charcoal,,no,Powder (as licensed),AS LICENSED,"P,S,T",4 Antidotes and Other Substances used in Management of Poisonings/Envenomation > Nonspecific,4.1.1
+10,Acyclovir,,no,Tablet 200 mg | Tablet 400 mg | Tablet 800 mg | Powder for Injection 250 mg | Powder for Injection 500 mg | Oral liquid 400 mg/5 mL (p) | Injection 250 mg | Ointment 3%,INJECTION | OPHTHALMIC | ORAL,"P,S,T",6 Anti-infective Medicines > Antiherpes Medicines | 6 Anti-infective Medicines > Medicines for treating Opportunistic Infections in People living with | 21 Ophthalmological Medicines > Anti-infective Medicines,6.6.1.1 | 6.7.5.1 | 21.1.1
+11,Adenosine,,no,Injection 3 mg/mL,INJECTION,"S,T",10 Cardiovascular Medicines > Antiarrhythmic medicines,10.2.1
+12,Adrenaline,,no,Injection 1 mg/mL,INJECTION,"P,S,T",3 Antiallergics and Medicines used in Anaphylaxis,3.1
+13,Albendazole,,no,Tablet 400 mg | Chewable Tablet 400 mg | Oral liquid 200 mg/5 mL (p),ORAL,"P,S,T",6 Anti-infective Medicines > Intestinal Anthelminthics | 6 Anti-infective Medicines > Antifilarial,6.1.1.1 | 6.1.2.1
+14,Allopurinol,,no,Tablet 100 mg | Tablet 300 mg,ORAL,"P,S,T | S,T","2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Medicines used to treat Gout | 7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care",2.3.1 | 7.4.1
+15,All-trans retinoic acid,,no,Capsule 10 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.4
+16,Alprostadil,,no,Injection 0.5 mg/mL,INJECTION,"S,T",20 Medicines for Neonatal Care,20.1
+17,Amikacin,,no,Injection 100 mg/mL | Injection 250 mg/mL | Injection 500 mg/mL,INJECTION,"S,T",6 Anti-infective Medicines > Antituberculosis Medicines,6.4.1
+18,Amiodarone,,no,Tablet 100 mg | Tablet 200 mg | Injection 50 mg/mL,INJECTION | ORAL,"S,T",10 Cardiovascular Medicines > Antiarrhythmic medicines,10.2.2
+19,Amitriptyline,,no,Tablet 10 mg | Tablet 25 mg | Tablet 75 mg | Tablet 50 mg,ORAL,"P,S,T | S,T",5 Medicines used in Neurological Disorders > For Prophylaxis | 7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care | 23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Depressive Disorders,5.2.1.1 | 7.4.2 | 23.2.1.1
+20,Amlodipine,,no,Tablet 2.5 mg | Tablet 5 mg | Tablet 10 mg,ORAL,"P,S,T",10 Cardiovascular Medicines > Antihypertensive Medicines,10.3.1
+21,Amoxicillin,,no,Capsule 250 mg | Capsule 500 mg | Oral liquid 125 mg/5 mL (p) | Oral liquid 250 mg/5 mL (p) | Powder for Injection 250 mg | Powder for Injection 500 mg | Powder for injection 1000 mg,INJECTION | ORAL,"P,S,T",6 Anti-infective Medicines > Beta-lactam Medicines,6.2.1.1
+22,Amoxicillin (A) + Clavulanic acid (B),,yes,"Tablet 500 mg (A) + 125 mg (B) | Oral liquid 200 mg (A) + 28.5 mg (B)/5 mL (p) | Dry Syrup 125 mg (A) + 31.25 (B)/ 5 mL (p) S,T | Powder for Injection 500 mg (A) + 100 mg (B) | Powder for Injection 1 g (A) + 200 mg (B)",INJECTION | ORAL,"P,S,T",6 Anti-infective Medicines > Beta-lactam Medicines,6.2.1.2
+23,Amphotericin B,Amphotericin B (conventional) | Lipid Amphotericin B | Liposomal Amphotericin B,no,a) Amphotericin B (conventional) - Injection 50 mg/vial b) Lipid Amphotericin B - Injection 50 mg/vial c) Liposomal Amphotericin B - Injection 50 mg/vial | a) Amphotericin B (conventional)- Injection 50 mg b) Lipid Amphotericin B- Injection 50 mg c) Liposomal Amphotericin B- Injection 50 mg,INJECTION,"S,T",6 Anti-infective Medicines > Antifungal Medicines | 6 Anti-infective Medicines > Antileishmaniasis Medicines,6.5.1 | 6.9.2.1
+24,Ampicillin,,no,Powder for Injection 500 mg | Powder for Injection 1000 mg,INJECTION,"P,S,T",6 Anti-infective Medicines > Beta-lactam Medicines,6.2.1.3
+25,Anti-D immunoglobulin,,no,As Licensed,AS LICENSED,"S,T",19 Immunologicals > Sera and Immunoglobulins (Liquid/ Lyophilized),19.2.3
+26,Anti-rabies immunoglobulin,,no,As Licensed,AS LICENSED,"P,S,T",19 Immunologicals > Sera and Immunoglobulins (Liquid/ Lyophilized),19.2.1
+27,Anti-tetanus immunoglobulin,,no,As Licensed,AS LICENSED,"P,S,T",19 Immunologicals > Sera and Immunoglobulins (Liquid/ Lyophilized),19.2.2
+28,Arsenic trioxide,,no,Injection 1mg/ mL,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.5
+29,Artemether (A) + Lumefantrine (B),,yes,Tablet 20 mg (A) + 120 mg (B) | Tablet 40 mg (A) + 240 mg (B) | Tablet 80 mg (A) + 480 mg (B),ORAL,"P,S,T",6 Anti-infective Medicines > For curative treatment,6.10.1.1
+30,Artesunate,,no,Powder for Injection 60 mg | Powder for Injection 120 mg,INJECTION,"P,S,T",6 Anti-infective Medicines > For curative treatment,6.10.1.2
+31,Artesunate (A) + Sulphadoxine Pyrimethamine (B),,yes,Combi pack (A+B) 1 Tablet 25 mg (A) + 1 Tablet (250 mg + 12.5 mg) (B) 1 Tablet 50 mg (A) + 1 Tablet (500 mg + 25 mg) (B) 1 Tablet 100 mg (A) + 1 Tablet (750 mg + 37.5 mg) (B) 1 Tablet 150 mg (A) + 2 Tablet (500 mg + 25 mg) (B) 1 Tablet 200 mg (A) + 2 Tablet (750 mg + 37.5 mg) (B),ORAL,"P,S,T",6 Anti-infective Medicines > For curative treatment,6.10.1.3
+32,Ascorbic acid (Vitamin C),,no,Tablet 100 mg | Tablet 500 mg,ORAL,"P,S,T",26 Vitamins and Minerals,26.1
+33,Atazanavir (A) + Ritonavir (B),,yes,Tablet 300 mg (A) + Tablet 100 mg (B),ORAL,"S,T",6 Anti-infective Medicines > Protease Inhibitors,6.7.4.1
+34,Atorvastatin,,no,Tablet 10 mg | Tablet 20 mg | Tablet 40 mg | Tablet 80 mg,ORAL,"P,S,T",10 Cardiovascular Medicines > Hypolipidemic Medicines,10.6.1
+35,Atracurium,,no,Injection 10 mg/mL,INJECTION,"S,T",1 Medicines used in Anaesthesia > Muscle Relaxants and Cholinesterase Inhibitors,1.4.1
+36,Atropine,,no,Injection 0.6 mg/mL | Drops 1% | Ointment 1%,INJECTION | OPHTHALMIC,"P,S,T",1 Medicines used in Anaesthesia > Preoperative Medication and Sedation for Short Term Procedures | 4 Antidotes and Other Substances used in Management of Poisonings/Envenomation > Specific | 21 Ophthalmological Medicines > Mydriatics,1.3.1 | 4.2.1 | 21.5.1
+37,Azathioprine,,no,Tablet 25 mg (p) | Tablet 50 mg,ORAL,"S,T | T","2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Disease Modifying Agents used in Rheumatoid Disorders | 7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Immunosuppressive Medicines",2.4.1 | 7.3.1
+38,Azithromycin,,no,Tablet 250 mg | Tablet 500 mg | Oral liquid 200 mg/5 mL (p) | Powder for Injection 500 mg | Tablet 1000 mg,INJECTION | ORAL,"P,S,T",6 Anti-infective Medicines > Other Antibacterials | 6 Anti-infective Medicines > Additional Medicines for Syndromic Management of Sexually,6.2.2.1 | 6.7.6.1
+39,Baclofen,,no,Tablet 5 mg | Tablet 10 mg | Tablet 20 mg,ORAL,"S,T",1 Medicines used in Anaesthesia > Muscle Relaxants and Cholinesterase Inhibitors,1.4.2
+40,Barium sulphate,,no,Oral Liquid 95% w/v,ORAL,"S,T",12 Diagnostic agents > Radiocontrast Media,12.2.1
+41,BCG vaccine,,no,As licensed,AS LICENSED,"P,S,T",19 Immunologicals > Vaccines,19.3.1
+42,Bedaquiline,,no,Tablet 100 mg,ORAL,T,6 Anti-infective Medicines > Antituberculosis Medicines,6.4.2
+43,Bendamustine Hydrochloride,,no,Injection 25 mg/ vial | Injection 100 mg/vial,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.6
+44,Benzathine benzylpenicillin,,no,Powder for Injection 6 lac units | Powder for Injection 12 lac units | Powder for injection 24 lac units,INJECTION,"P,S,T",6 Anti-infective Medicines > Beta-lactam Medicines,6.2.1.4
+45,Benzoyl peroxide,,no,Gel 2.5 % - 5 %,TOPICAL,"P,S,T",11 Dermatological Medicines (Topical) > Keratolytic agents,11.4.1
+46,Benzylpenicillin,,no,Powder for injection 5 lac units | Powder for injection 10 lac units,INJECTION,"P,S,T",6 Anti-infective Medicines > Beta-lactam Medicines,6.2.1.5
+47,Betamethasone,,no,Injection 4 mg/mL,INJECTION,"P,S,T",22 Oxytocics and Antioxytocics > Medicines used in Preterm Labour,22.2.1
+48,Betamethasone (valerate),,no,Cream 0.05 % | Cream 0.1 %,TOPICAL,"P,S,T",11 Dermatological Medicines (Topical) > Antiinflammatory and Antipruritic Medicines,11.3.1
+49,Bicalutamide,,no,Tablet 50 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Hormones and Anti-hormones used in Cancer Therapy,7.2.1
+50,Bisacodyl,,no,Tablet 5 mg | Suppository 5 mg,ORAL | RECTAL,"P,S,T",17 Gastrointestinal Medicines > Laxatives,17.5.1
+51,Bleomycin,,no,Powder for Injection 15 units,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.7
+52,Bortezomib,,no,Powder for Injection 2 mg,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.8
+53,Budesonide,,no,Nasal Spray 50 mcg/dose | Nasal Spray 100 mcg/dose | Inhalation (MDI/DPI) 100 mcg/dose | Inhalation (MDI/DPI) 200 mcg/dose | Respirator solution for use in nebulizer 0.5 mg/mL | Respirator solution for use in nebulizer 1 mg/mL,NASAL | RESPIRATORY (INHALATION),"P,S,T","16 Ear, Nose and Throat Medicines | 24 Medicines acting on the Respiratory tract > Antiasthmatic Medicines",16.1 | 24.1.1
+54,Budesonide (A) +Formoterol (B),,yes,Inhalation (MDI/DPI) 100 mcg (A) + 6 mcg (B) | Inhalation (MDI/DPI) 200 mcg (A) + 6 mcg (B) | Inhalation (MDI/DPI) 400 mcg (A) + 6 mcg (B),RESPIRATORY (INHALATION),"P,S,T",24 Medicines acting on the Respiratory tract > Antiasthmatic Medicines,24.1.2
+55,Bupivacaine,,no,Injection 0.25 % | Injection 0.5 % | Injection 0.5 % with 7.5 % glucose,INJECTION,"S,T",1 Medicines used in Anaesthesia > Local Anaesthetics,1.2.1
+56,Buprenorphine,,no,Tablet (Sub-lingual) 0.4 mg,ORAL,"P,S,T",23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Disorders due to Psychoactive substance abuse,23.5.1
+57,Buprenorphine (A) + Naloxone (B),,yes,Tablet (Sub-lingual) 0.4 mg (A) + 0.1 mg (B) | Tablet (Sub-lingual) 2 mg (A) + 0.5 mg (B),ORAL,"P,S,T",23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Disorders due to Psychoactive substance abuse,23.5.2
+58,Caffeine,,no,Oral liquid 20 mg/mL | Injection 20 mg/mL,INJECTION | ORAL,"S,T",20 Medicines for Neonatal Care,20.2
+59,Calamine,,no,Lotion (As per IP),TOPICAL,"P,S,T",11 Dermatological Medicines (Topical) > Antiinflammatory and Antipruritic Medicines,11.3.2
+60,Calcium carbonate,,no,Tablet 625 mg (equivalent to elemental calcium 250 mg) | Tablet 1250 mg (equivalent to elemental calcium 500 mg),ORAL,"P,S,T",26 Vitamins and Minerals,26.2
+61,Calcium folinate,,no,Tablet 15 mg | Injection 3 mg/mL,INJECTION | ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.9
+62,Calcium gluconate,,no,Injection 100 mg/mL,INJECTION,"P,S,T",4 Antidotes and Other Substances used in Management of Poisonings/Envenomation > Specific | 26 Vitamins and Minerals,4.2.2 | 26.3
+63,Capecitabine,,no,Tablet 500 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.10
+64,Carbamazepine,,no,Tablet 100 mg | Tablet 200 mg | Tablet 400 mg | Modified Release - Tablet 200 mg | Oral liquid 100 mg/5 mL (p),ORAL,"P,S,T",5 Medicines used in Neurological Disorders > Anticonvulsants/ Antiepileptics | 23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Bipolar Disorders,5.1.1 | 23.2.2.3
+65,Carbimazole,,no,Tablet 5 mg | Tablet 10 mg | Tablet 20 mg,ORAL,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Thyroid and Antithyroid Medicines",18.6.1
+66,Carboplatin,,no,Injection 10 mg/mL,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.11
+67,Carboxymethyl cellulose,,no,Drops 0.5% Drops 1%,OPHTHALMIC,"P,S,T",21 Ophthalmological Medicines > Miscellaneous,21.6.1
+68,Cefadroxil,,no,Tablet 500 mg | Tablet 100 mg | Oral liquid 125 mg/5 mL (p),ORAL,"P,S,T",6 Anti-infective Medicines > Beta-lactam Medicines,6.2.1.6
+69,Cefazolin,,no,Powder for Injection 500 mg | Powder for Injection 1000 mg,INJECTION,"P,S,T",6 Anti-infective Medicines > Beta-lactam Medicines,6.2.1.7
+70,Cefixime,,no,Tablet 200 mg | Tablet 400 mg | Oral liquid 50 mg/5 mL (p) | Oral liquid 100 mg/5 mL (p),ORAL,"S,T",6 Anti-infective Medicines > Beta-lactam Medicines,6.2.1.8
+71,Cefotaxime,,no,Powder for Injection 250 mg | Powder for Injection 500 mg | Powder for Injection 1000 mg | Injection 1000 mg,INJECTION,"P,S,T | S,T",6 Anti-infective Medicines > Beta-lactam Medicines | 6 Anti-infective Medicines > Medicines for treating Opportunistic Infections in People living with,6.2.1.9 | 6.7.5.2
+72,Ceftazidime,,no,Powder for Injection 250 mg | Powder for Injection 1000 mg,INJECTION,"S,T",6 Anti-infective Medicines > Beta-lactam Medicines,6.2.1.10
+73,Ceftriaxone,,no,Powder for Injection 250 mg | Powder for Injection 500 mg | Powder for Injection 1000 mg | Powder for Injection 2000 mg,INJECTION,"S,T",6 Anti-infective Medicines > Beta-lactam Medicines,6.2.1.11
+74,Cefuroxime,,no,Tablet 500 mg | Oral liquid 125 mg/ 5 mL (p) | Injection 1500 mg,INJECTION | ORAL,"P,S,T",6 Anti-infective Medicines > Other Antibacterials,6.2.2.2
+75,Cetirizine,,no,Tablet 10 mg | Oral liquid 5 mg/5 mL (p),ORAL,"P,S,T",3 Antiallergics and Medicines used in Anaphylaxis,3.2
+76,Chlorambucil,,no,Tablet 2 mg | Tablet 5 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.12
+77,Chlorhexidine,,no,Solution 5% (Concentrate),TOPICAL,"P,S,T",14 Antiseptics and Disinfectants > Antiseptics,14.1.1
+78,Chloroquine,,no,Tablet 150 mg | Oral liquid 50 mg/5 mL,ORAL,"P,S,T",6 Anti-infective Medicines > For curative treatment,6.10.1.4
+79,Cholecalciferol,,no,Solid oral dosage form 1000 IU Solid oral dosage form 60000 IU | Oral liquid 400 IU/mL,ORAL,"P,S,T",26 Vitamins and Minerals,26.4
+80,Ciprofloxacin,,no,Tablet 250 mg | Tablet 500 mg | Oral liquid 250 mg/ 5 mL (p) | Injection 200 mg/ 100 mL | Drops 0.3 % | Drops 0.3% | Ointment 0.3%,INJECTION | OPHTHALMIC | ORAL | OTIC,"P,S,T","6 Anti-infective Medicines > Other Antibacterials | 16 Ear, Nose and Throat Medicines | 21 Ophthalmological Medicines > Anti-infective Medicines",6.2.2.3 | 16.2 | 21.1.2
+81,Cisplatin,,no,Injection 1mg/mL,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.13
+82,Clarithromycin,,no,Tablet 250 mg | Tablet 500 mg | Oral liquid 125 mg/5 mL (p) | Tablet 750 mg,ORAL,"S,T",6 Anti-infective Medicines > Other Antibacterials | 6 Anti-infective Medicines > Antituberculosis Medicines,6.2.2.4 | 6.4.3
+83,Clindamycin,,no,Capsule 150 mg | Capsule 300 mg | Injection 150 mg /mL | Tablet 300 mg,INJECTION | ORAL,"P,S,T",6 Anti-infective Medicines > Other Antibacterials | 6 Anti-infective Medicines > Medicines for treating Opportunistic Infections in People living with | 6 Anti-infective Medicines > Antipneumocystosis and Antitoxoplasmosis Medicines | 6 Anti-infective Medicines > For curative treatment,6.2.2.5 | 6.7.5.3 | 6.9.3.1 | 6.10.1.5
+84,Clobazam,,no,Tablet 5 mg | Tablet 10 mg,ORAL,"S,T",5 Medicines used in Neurological Disorders > Anticonvulsants/ Antiepileptics,5.1.2
+85,Clofazimine,,no,Capsule 50 mg | Capsule 100 mg,ORAL,"P,S,T | S,T",6 Anti-infective Medicines > Antileprosy Medicines | 6 Anti-infective Medicines > Antituberculosis Medicines,6.3.1 | 6.4.4
+86,Clomiphene citrate,,no,Tablet 50 mg | Tablet 100 mg,ORAL,T,"18 Hormones, other Endocrine Medicines and Contraceptives > Ovulation Inducers",18.4.1
+87,Clomipramine,,no,Capsule 10 mg | Capsule 25 mg | Capsule 75 mg,ORAL,"P,S,T",23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Obsessive Compulsive Disorders and Panic attacks,23.4.1
+88,Clonazepam,,no,Tablet 0.25 mg | Tablet 0.5 mg | Tablet 1 mg,ORAL,"P,S,T",23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Generalized Anxiety and Sleep Disorders,23.3.1
+89,Clopidogrel,,no,Tablet 75 mg | Tablet 150 mg,ORAL,"P,S,T",10 Cardiovascular Medicines > Antiplatelet and Antithrombotic Medicines,10.5.2
+90,Clotrimazole,,no,Pessary 100 mg | Ointment 1 % | Cream 1 % | Lotion 1 % | Drops 1 %,OTIC | TOPICAL | VAGINAL,"P,S,T","6 Anti-infective Medicines > Antifungal Medicines | 6 Anti-infective Medicines > Medicines for treating Opportunistic Infections in People living with | 11 Dermatological Medicines (Topical) > Antifungal Medicines | 16 Ear, Nose and Throat Medicines",6.5.2 | 6.7.5.4 | 11.1.1 | 16.3
+91,Cloxacillin,,no,Capsule 250 mg | Capsule 500 mg | Oral Liquid 125 mg/5 mL (p) | Powder for Injection 250 mg,INJECTION | ORAL,"P,S,T",6 Anti-infective Medicines > Beta-lactam Medicines,6.2.1.12
+92,Clozapine,,no,Tablet 25 mg | Tablet 50 mg | Tablet 100 mg,ORAL,T,23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Psychotic Disorders,23.1.1
+93,Coagulation factor IX,,no,Powder for Injection 600 IU,INJECTION,"S,T",9 Blood products and Plasma substitutes > Plasma fractions for specific use,9.3.1
+94,Coagulation factor VIII,,no,Powder for Injection 250 IU | Powder for Injection 500 IU,INJECTION,"S,T",9 Blood products and Plasma substitutes > Plasma fractions for specific use,9.3.2
+95,Coal tar (A) + Salicylic Acid (B),,yes,Solution 1 % (A) + 3 % (B),TOPICAL,"P,S,T",11 Dermatological Medicines (Topical) > Keratolytic agents,11.4.2
+96,Colchicine,,no,Tablet 0.5 mg,ORAL,"P,S,T","2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Medicines used to treat Gout",2.3.2
+97,Condom,,no,"As Licensed as per the standards of Drugs Rules, 1945",AS LICENSED,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Barrier methods",18.2.3.1
+98,Co-trimoxazole [Sulphamethoxazole (A) + Trimethoprim (B)],,yes,Tablet 400 mg (A) + 80 mg (B) | Tablet 800 mg (A) + 160 mg (B) | Oral liquid 200 mg (A) + 40 mg (B)/5 mL (p),ORAL,"P,S,T",6 Anti-infective Medicines > Other Antibacterials | 6 Anti-infective Medicines > Antipneumocystosis and Antitoxoplasmosis Medicines,6.2.2.6 | 6.9.3.2
+99,Cryoprecipitate,,no,As licensed,AS LICENSED,"S,T",9 Blood products and Plasma substitutes > Plasma fractions for specific use,9.3.3
+100,Cyclophosphamide,,no,Tablet 50 mg | Powder for Injection 500 mg,INJECTION | ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.14
+101,Cycloserine,,no,Capsule 125 mg | Capsule 250 mg,ORAL,"S,T",6 Anti-infective Medicines > Antituberculosis Medicines,6.4.5
+102,Cyclosporine,,no,Capsule 25 mg | Capsule 50 mg | Capsule 100 mg | Oral liquid 100 mg/mL (p) | Injection 50 mg/mL,INJECTION | ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Immunosuppressive Medicines,7.3.2
+103,Cytosine arabinoside,,no,Injection 100 mg/vial | Injection 500 mg/vial | Injection 1000 mg/vial,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.15
+104,D- Penicillamine,,no,Capsule 150 mg (p) | Capsule 250 mg,ORAL,"P,S,T",4 Antidotes and Other Substances used in Management of Poisonings/Envenomation > Specific,4.2.3
+105,Dabigatran,,no,Tablet 110 mg | Tablet 150 mg,ORAL,"S,T",10 Cardiovascular Medicines > Antiplatelet and Antithrombotic Medicines,10.5.3
+106,Dacarbazine,,no,Powder for Injection 200 mg | Powder for Injection 500 mg,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.16
+107,Daclatasvir,,no,Tablet 30 mg | Tablet 60 mg,ORAL,"S,T",6 Anti-infective Medicines > Medicines used in Hepatitis B and Hepatitis C,6.8.1
+108,Dapsone,,no,Tablet 50 mg | Tablet 100 mg,ORAL,"P,S,T",6 Anti-infective Medicines > Antileprosy Medicines,6.3.2
+109,Darunavir,,no,Tablet 600 mg,ORAL,"S,T",6 Anti-infective Medicines > Protease Inhibitors,6.7.4.2
+110,Darunavir (A) + Ritonavir (B),,yes,Tablet 600 mg (A) + Tablet 100 mg (B),ORAL,"S,T",6 Anti-infective Medicines > Protease Inhibitors,6.7.4.3
+111,Daunorubicin,,no,Injection 5 mg/mL,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.17
+112,Delamanid,,no,Tablet 50 mg,ORAL,T,6 Anti-infective Medicines > Antituberculosis Medicines,6.4.6
+113,Desferrioxamine,,no,Powder for injection 500 mg,INJECTION,"S,T",4 Antidotes and Other Substances used in Management of Poisonings/Envenomation > Specific,4.2.4
+114,Dexamethasone,,no,Tablet 0.5 mg | Tablet 2 mg | Tablet 4 mg | Oral liquid 0.5 mg/5 mL (p) | Injection 4 mg/mL,INJECTION | ORAL,"P,S,T | S,T","3 Antiallergics and Medicines used in Anaphylaxis | 7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care | 18 Hormones, other Endocrine Medicines and Contraceptives > Adrenal Hormones and Synthetic substitutes | 27 Medicines for COVID 19 management",3.3 | 7.4.3 | 18.1.1 | 27.1
+115,Dextran-40,,no,Injection 10 %,INJECTION,"S,T",9 Blood products and Plasma substitutes > Plasma substitutes,9.2.1
+116,Diazepam,,no,Oral liquid 2 mg/5 mL (p) | Injection 5 mg/mL | Suppository 5 mg | Tablet 2 mg | Tablet 5 mg,INJECTION | ORAL | RECTAL,"P,S,T | S,T",5 Medicines used in Neurological Disorders > Anticonvulsants/ Antiepileptics | 7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care,5.1.3 | 7.4.4
+117,Diclofenac,,no,Tablet 50 mg | Injection 25 mg/mL,INJECTION | ORAL,"P,S,T","2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Non-opioid Analgesics, Antipyretics and Non-steroidal Anti",2.1.2
+118,Dicyclomine,,no,Tablet 10 mg | Oral Solution 10 mg/5mL | Injection 10 mg/ mL,INJECTION | ORAL,"P,S,T",17 Gastrointestinal Medicines > Antispasmodic medicines,17.4.1
+119,Diethylcarbamazine,,no,Tablet 50 mg | Tablet 100 mg | Oral liquid 120 mg/5 mL (p),ORAL,"P,S,T",6 Anti-infective Medicines > Antifilarial,6.1.2.2
+120,Digoxin,,no,Tablet 0.25 mg | Oral liquid 0.05 mg/mL | Injection 0.25 mg/mL,INJECTION | ORAL,"S,T",10 Cardiovascular Medicines > Antiarrhythmic medicines | 10 Cardiovascular Medicines > Medicines used in Shock and Heart failure,10.2.3 | 10.4.1
+121,Diltiazem,,no,"Tablet 30 mg | Tablet 60 mg | Modified Release Tablet 180 mg S, T Injection 5 mg/mL",INJECTION | ORAL,"P,S,T",10 Cardiovascular Medicines > Medicines used in Angina,10.1.1
+122,Dinoprostone,,no,Tablet 0.5 mg | Gel 0.5 mg,ORAL | TOPICAL,"S,T",22 Oxytocics and Antioxytocics > Oxytocics and Abortifacient,22.1.1
+123,Diphtheria antitoxin,,no,As Licensed,AS LICENSED,"P,S,T",19 Immunologicals > Sera and Immunoglobulins (Liquid/ Lyophilized),19.2.4
+124,Dobutamine,,no,Injection 50 mg/mL,INJECTION,"S,T",10 Cardiovascular Medicines > Medicines used in Shock and Heart failure,10.4.2
+125,Docetaxel,,no,Powder for Injection 20 mg | Powder for Injection 80 mg,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.18
+126,Dolutegravir,,no,Tablet 50 mg,ORAL,"S,T",6 Anti-infective Medicines > Integrase Inhibitors,6.7.3.1
+127,Domperidone,,no,Tablet 10 mg | Oral Liquid 1 mg/mL,ORAL,"P,S,T",17 Gastrointestinal Medicines > Antiemetics,17.2.1
+128,Donepezil,,no,Tablet 5 mg | Tablet 10 mg,ORAL,"S,T",5 Medicines used in Neurological Disorders > Medicines used in Dementia,5.4.1
+129,Dopamine,,no,Injection 40 mg/mL,INJECTION,"S,T",10 Cardiovascular Medicines > Medicines used in Shock and Heart failure,10.4.3
+130,Doxorubicin,,no,Injection 2 mg/mL,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.19
+131,Doxycycline,,no,Capsule 100 mg | Dry Syrup 50 mg/5 mL (p) Power for Injection 100 mg | Oral liquid 50 mg/ 5mL #for prophylaxis of P. vivax,INJECTION | ORAL,"P,S,T",6 Anti-infective Medicines > Other Antibacterials | 6 Anti-infective Medicines > For prophylaxis,6.2.2.7 | 6.10.2.1
+132,DPT vaccine,,no,As licensed,AS LICENSED,"P,S,T",19 Immunologicals > Vaccines,19.3.3
+133,DPT+ Hib+ Hep B vaccine,,yes,As licensed,AS LICENSED,"P,S,T",19 Immunologicals > Vaccines,19.3.2
+134,Efavirenz,,no,Tablet 200 mg (p) | Tablet 600 mg,ORAL,"S,T",6 Anti-infective Medicines > Non-nucleoside Reverse Transcriptase Inhibitors,6.7.2.1
+135,Enalapril,,no,Tablet 2.5 mg | Tablet 5 mg,ORAL,"P,S,T",10 Cardiovascular Medicines > Antihypertensive Medicines,10.3.2
+136,Enoxaparin,,no,Injection 40 mg/ 0.4 mL | Injection 60 mg/ 0.6 mL,INJECTION,"S,T",8 Medicines affecting Blood > Medicines affecting Coagulation | 10 Cardiovascular Medicines > Antiplatelet and Antithrombotic Medicines | 27 Medicines for COVID 19 management,8.2.1 | 10.5.4 | 27.2
+137,Entecavir,,no,Tablet 0.5 mg | Tablet 1 mg | Oral liquid 0.05 mg/mL (p),ORAL,"S,T",6 Anti-infective Medicines > Medicines used in Hepatitis B and Hepatitis C,6.8.2
+138,Erythropoietin,,no,Injection 2000 IU/mL | Injection 10000 IU/mL,INJECTION,"S,T",8 Medicines affecting Blood > Antianaemia Medicines,8.1.1
+139,Escitalopram,,no,Tablet 5 mg | Tablet 10 mg | Tablet 20 mg,ORAL,"P,S,T",23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Depressive Disorders,23.2.1.2
+140,Esmolol,,no,Injection 10 mg/mL,INJECTION,"S,T",10 Cardiovascular Medicines > Antiarrhythmic medicines,10.2.4
+141,Ethambutol,,no,Tablet 200 mg | Tablet 400 mg | Tablet 600 mg | Tablet 800 mg,ORAL,"P,S,T",6 Anti-infective Medicines > Antituberculosis Medicines,6.4.7
+142,Ethinylestradiol (A) + Levonorgestrel (B),,yes,Tablet 0.03 mg (A) + Tablet 0.15 mg (B),ORAL,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Hormonal Contraceptives",18.2.1.1
+143,Ethionamide,,no,Tablet 125 mg | Tablet 250 mg,ORAL,"S,T",6 Anti-infective Medicines > Antituberculosis Medicines,6.4.8
+144,Ethyl alcohol (Denatured),,no,Solution 70%,TOPICAL,"P,S,T",14 Antiseptics and Disinfectants > Antiseptics,14.1.2
+145,Etoposide,,no,Capsule 50 mg | Injection 20 mg/mL,INJECTION | ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.20
+146,Fentanyl,,no,Injection 50 mcg/mL,INJECTION,"S,T","2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Opioid Analgesics",2.2.1
+147,Ferrous Salts (A) + Folic Acid (B),,yes,Tablet 45 mg elemental iron (A) + 400 mcg (B) | Tablet 100 mg elemental iron (A) + 500 mcg (B) | Oral liquid 20 mg elemental iron (A) + 100 mcg/mL (B) (p),ORAL,"P,S,T",8 Medicines affecting Blood > Antianaemia Medicines,8.1.3
+148,Ferrous salts,,no,Tablet equivalent to 60 mg of elemental iron | Injection 50 mg/mL,INJECTION | ORAL,"P,S,T",8 Medicines affecting Blood > Antianaemia Medicines,8.1.2
+149,Filgrastim,,no,Injection 300 mcg,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care,7.4.5
+150,Fluconazole,,no,"Tablet 50 mg | Tablet 100 mg | Tablet 150 mg | Tablet 200 mg | Tablet 400 mg | Oral liquid 50 mg/ 5 mL (p) S,T Injection 200 mg / 100 mL",INJECTION | ORAL,"P,S,T",6 Anti-infective Medicines > Antifungal Medicines,6.5.3
+151,Fludrocortisone,,no,Tablet 0.1 mg,ORAL,"S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Adrenal Hormones and Synthetic substitutes",18.1.2
+152,Flunarizine,,no,Tablet 5 mg | Tablet 10 mg,ORAL,"P,S,T",5 Medicines used in Neurological Disorders > For Prophylaxis,5.2.1.2
+153,Fluorescein,,no,Ophthalmic Strips,OPHTHALMIC,"S,T",12 Diagnostic agents > Ophthalmic Medicines,12.1.1
+154,Fluoxetine,,no,Capsule 20 mg | Capsule 10 mg | Capsule 40 mg | Capsule 60 mg,ORAL,"P,S,T | S,T",7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care | 23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Depressive Disorders | 23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Obsessive Compulsive Disorders and Panic attacks,7.4.6 | 23.2.1.3 | 23.4.2
+155,Fluphenazine,,no,Injection 25 mg/mL,INJECTION,"P,S,T",23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Psychotic Disorders,23.1.2
+156,Folic Acid,,no,Tablet 1 mg | Tablet 5 mg,ORAL,"P,S,T",8 Medicines affecting Blood > Antianaemia Medicines,8.1.4
+157,Framycetin,,no,Cream 1 %,TOPICAL,"P,S,T",11 Dermatological Medicines (Topical) > Antibacterial Medicines,11.2.1
+158,Fresh frozen plasma,,no,As licensed,AS LICENSED,"S,T",9 Blood products and Plasma substitutes > Blood and Blood components,9.1.1
+159,Furosemide,,no,Tablet 40 mg | Oral liquid 10 mg/mL | Injection 10 mg/ mL,INJECTION | ORAL,"P,S,T",15 Diuretics,15.1
+160,Fusidic acid,,no,Cream 2 %,TOPICAL,"P,S,T",11 Dermatological Medicines (Topical) > Antibacterial Medicines,11.2.2
+161,Gadobenate dimeglumine,,no,Injection 529 mg/mL,INJECTION,T,12 Diagnostic agents > Radiocontrast Media,12.2.2
+162,Gefitinib,,no,Tablet 250 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.21
+163,Gemcitabine,,no,Powder for Injection 200 mg | Powder for Injection 1000 mg,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.22
+164,Gentamicin,,no,Injection 10 mg/mL | Injection 40 mg/mL,INJECTION,"P,S,T",6 Anti-infective Medicines > Other Antibacterials,6.2.2.8
+165,Glimepiride,,no,Tablet 1 mg | Tablet 2 mg,ORAL,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Insulins and other Antidiabetic agents",18.3.1.1
+166,Glucose,,no,Injection 25 % | Injection 5 % | Injection 10 % | Injection 50 %,INJECTION,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Medicines used to treat Hypoglycemia | 25 Solutions correcting Water, Electrolyte disturbances and Acid-base disturbances",18.3.2.1 | 25.1.1
+167,Glucose(A) + Sodium chloride (B),,yes,Injection 5% (A) + 0.9 % (B),INJECTION,"P,S,T","25 Solutions correcting Water, Electrolyte disturbances and Acid-base disturbances",25.1.2
+168,Glutaraldehyde,,no,As Licensed,AS LICENSED,"S,T",14 Antiseptics and Disinfectants > Disinfectants,14.2.1
+169,Glycerin,,no,Topical,TOPICAL,"P,S,T",11 Dermatological Medicines (Topical) > Miscellaneous,11.6.1
+170,Glyceryl trinitrate,,no,"Sublingual Tablet 0.5 mg S,T Injection 5 mg/mL",INJECTION,"P,S,T",10 Cardiovascular Medicines > Medicines used in Angina,10.1.2
+171,Glycopyrrolate,,no,Injection 0.2 mg/mL,INJECTION,"S,T",1 Medicines used in Anaesthesia > Preoperative Medication and Sedation for Short Term Procedures,1.3.2
+172,Griseofulvin,,no,Tablet 125 mg | Tablet 250 mg | Tablet 375 mg,ORAL,"P,S,T",6 Anti-infective Medicines > Antifungal Medicines,6.5.4
+173,Haemodialysis fluid,,no,As licensed,AS LICENSED,"S,T",13 Dialysis components (Haemodialysis and Peritoneal Dialysis),13.1
+174,Haloperidol,,no,Tablet 1.5 mg | Tablet 5 mg | Injection 5 mg/mL | Tablet 2 mg | Tablet 10 mg | Tablet 20 mg | Oral liquid 2 mg/5 mL,INJECTION | ORAL,"S,T",7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care | 23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Psychotic Disorders,7.4.7 | 23.1.3
+175,Halothane,,no,Liquid for inhalation,RESPIRATORY (INHALATION),"S,T",1 Medicines used in Anaesthesia > General Anaesthetics and Oxygen,1.1.1
+176,Heparin,,no,Injection 1000 IU/mL | Injection 5000 IU/mL,INJECTION,"S,T",8 Medicines affecting Blood > Medicines affecting Coagulation | 10 Cardiovascular Medicines > Antiplatelet and Antithrombotic Medicines,8.2.2 | 10.5.5
+177,Hepatitis B immunoglobulin,,no,As Licensed,AS LICENSED,"S,T",19 Immunologicals > Sera and Immunoglobulins (Liquid/ Lyophilized),19.2.5
+178,Hepatitis B vaccine,,no,As licensed,AS LICENSED,"P,S,T",19 Immunologicals > Vaccines,19.3.4
+179,Homatropine,,no,Drops 2%,OPHTHALMIC,"P,S,T",21 Ophthalmological Medicines > Mydriatics,21.5.2
+180,Hormone releasing IUD,,no,Contains 52 mg of Levonorgestrel,AS LICENSED,T,"18 Hormones, other Endocrine Medicines and Contraceptives > Intrauterine Devices",18.2.2.1
+181,Human chorionic gonadotropin,,no,Injection 2000 IU | Injection 5000 IU | Injection 10000 IU,INJECTION,"S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Ovulation Inducers",18.4.2
+182,Human normal immunoglobulin,,no,As Licensed,AS LICENSED,T,19 Immunologicals > Sera and Immunoglobulins (Liquid/ Lyophilized),19.2.6
+183,Hydrochlorothiazide,,no,Tablet 12.5 mg | Tablet 25 mg | Tablet 50 mg,ORAL,"P,S,T",10 Cardiovascular Medicines > Antihypertensive Medicines | 15 Diuretics,10.3.3 | 15.2
+184,Hydrocortisone,,no,Tablet 5 mg | Tablet 10 mg | Powder for Injection 100 mg | Powder for Injection 200 mg | Tablet 20 mg,INJECTION | ORAL,"P,S,T","3 Antiallergics and Medicines used in Anaphylaxis | 18 Hormones, other Endocrine Medicines and Contraceptives > Adrenal Hormones and Synthetic substitutes | 24 Medicines acting on the Respiratory tract > Antiasthmatic Medicines",3.4 | 18.1.3 | 24.1.3
+185,Hydrogen Peroxide,,no,Solution 6 %,TOPICAL,"P,S,T",14 Antiseptics and Disinfectants > Antiseptics,14.1.3
+186,Hydroxocobalamine,,no,Injection 1 mg/mL,INJECTION,"P,S,T",8 Medicines affecting Blood > Antianaemia Medicines,8.1.5
+187,Hydroxychloroquine,,no,Tablet 200 mg | Tablet 400 mg,ORAL,"P,S,T","2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Disease Modifying Agents used in Rheumatoid Disorders",2.4.2
+188,Hydroxypropyl methylcellulose,,no,Injection 2%,INJECTION,T,21 Ophthalmological Medicines > Miscellaneous,21.6.2
+189,Hydroxyurea,,no,Capsule 500 mg,ORAL,"S,T | T",7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines | 8 Medicines affecting Blood > Antianaemia Medicines,7.1.23 | 8.1.6
+190,Hyoscine butylbromide,,no,Tablet 100 mg | Injection 20 mg/ mL,INJECTION | ORAL,"P,S,T",17 Gastrointestinal Medicines > Antispasmodic medicines,17.4.2
+191,Ibuprofen,,no,Tablet 200 mg | Tablet 400 mg | Oral liquid 100 mg/5 mL (p),ORAL,"P,S,T","2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Non-opioid Analgesics, Antipyretics and Non-steroidal Anti | 5 Medicines used in Neurological Disorders > Antimigraine Medicines",2.1.3 | 5.2.2
+192,Ifosfamide,,no,Powder for Injection 1000 mg | Powder for Injection 2000 mg,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.24
+193,Imatinib,,no,Tablet 100 mg | Tablet 400 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.25
+194,Insulin (Soluble),,no,Injection 40 IU/mL,INJECTION,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Insulins and other Antidiabetic agents",18.3.1.2
+195,Insulin Glargine,,no,Injection 100 IU/mL,INJECTION,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Insulins and other Antidiabetic agents",18.3.1.4
+196,Insulin Intermediate Acting (NPH),,no,Injection 40 IU/mL,INJECTION,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Insulins and other Antidiabetic agents",18.3.1.3
+197,Insulin Premix Injection 30:70 (Regular : NPH),,no,Injection 40 IU/mL,INJECTION,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Insulins and other Antidiabetic agents",18.3.1.5
+198,Iohexol,,no,Injection 140 to 350 mg iodine/mL,INJECTION,"S,T",12 Diagnostic agents > Radiocontrast Media,12.2.3
+199,Ipratropium,,no,Inhalation (MDI/DPI) 20 mcg/dose | Respirator solution for use in nebulizer 250 mcg/mL,RESPIRATORY (INHALATION),"P,S,T",24 Medicines acting on the Respiratory tract > Antiasthmatic Medicines,24.1.4
+200,Irinotecan HCI Trihydrate,,no,Solution for injection 20 mg/ mL,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.26
+201,Iron sucrose,,no,Injection 20 mg/mL,INJECTION,"S,T",8 Medicines affecting Blood > Antianaemia Medicines,8.1.7
+202,Isoflurane,,no,Liquid for inhalation,RESPIRATORY (INHALATION),"S,T",1 Medicines used in Anaesthesia > General Anaesthetics and Oxygen,1.1.2
+203,Isoniazid,,no,Tablet 100 mg | Tablet 300 mg | Oral Liquid 50 mg/5 mL (p),ORAL,"P,S,T",6 Anti-infective Medicines > Antituberculosis Medicines,6.4.9
+204,Isosorbide dinitrate,,no,Tablet 5 mg | Tablet 10 mg,ORAL,"P,S,T",10 Cardiovascular Medicines > Medicines used in Angina,10.1.3
+205,Ispaghula,,no,Granules/ Husk/ Powder,ORAL,"P,S,T",17 Gastrointestinal Medicines > Laxatives,17.5.2
+206,Itraconazole,,no,Capsule 100 mg | Capsule 200 mg | Oral liquid 10 mg/mL,ORAL,"S,T",6 Anti-infective Medicines > Antifungal Medicines,6.5.5
+207,IUD containing Copper,,no,As licensed,AS LICENSED,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Intrauterine Devices",18.2.2.2
+208,Ivermectin,,no,Tablet 6 mg | Tablet 12 mg,ORAL,"P,S,T",6 Anti-infective Medicines > Antifilarial,6.1.2.3
+209,Japanese Encephalitis Vaccine,,no,As licensed,AS LICENSED,"P,S,T",19 Immunologicals > Vaccines,19.3.5
+210,Ketamine,,no,Injection 10 mg/mL | Injection 50 mg/mL,INJECTION,"P,S,T",1 Medicines used in Anaesthesia > General Anaesthetics and Oxygen,1.1.3
+211,Labetalol,,no,"Tablet 50 mg | Tablet 100 mg P,S,T Injection 5 mg/mL",INJECTION | ORAL,"P,S,T",10 Cardiovascular Medicines > Antihypertensive Medicines,10.3.4
+212,Lactulose,,no,Oral liquid 10 g/15 mL | Oral Liquid 10 g/15 mL,ORAL,"S,T",7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care | 17 Gastrointestinal Medicines > Laxatives,7.4.8 | 17.5.3
+213,Lamivudine,,no,Tablet 100 mg | Tablet 150 mg,ORAL,"S,T",6 Anti-infective Medicines > Nucleoside Reverse Transcriptase Inhibitors,6.7.1.3
+214,L-Asparaginase,,no,Powder for Injection 5000 KU | Powder for Injection 10000 KU,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.27
+215,Latanoprost,,no,Drops 0.005 %,OPHTHALMIC,"P,S,T",21 Ophthalmological Medicines > Miotics and Antiglaucoma Medicines,21.4.2
+216,Lenalidomide,,no,Capsule 5 mg | Capsule 25 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.28
+217,Letrozole,,no,Tablet 2.5 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Hormones and Anti-hormones used in Cancer Therapy,7.2.2
+218,Leuprolide acetate,,no,Powder for injection 3.75 mg | Powder for injection 11.25 mg | Powder for injection 22.5 mg,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Hormones and Anti-hormones used in Cancer Therapy,7.2.3
+219,Levetiracetam,,no,Tablet 250 mg | Tablet 500 mg | Tablet 750 mg | Modified Release Tablet 750 mg | Oral liquid 100 mg/mL (p) | Injection 100 mg/mL,INJECTION | ORAL,"S,T",5 Medicines used in Neurological Disorders > Anticonvulsants/ Antiepileptics,5.1.4
+220,Levodopa (A) + Carbidopa (B),,yes,Tablet 100 mg (A) + 10 mg (B) | Tablet 100 mg (A) + 25 mg (B) | Tablet 250 mg (A) + 25 mg (B) | Modified Release - Tablet 100 mg (A) + 25 mg (B) | Tablet 200 mg (A) + 50 mg (B),ORAL,"P,S,T",5 Medicines used in Neurological Disorders > Antiparkinsonism Medicines,5.3.1
+221,Levofloxacin,,no,Tablet 250 mg | Tablet 500 mg | Tablet 750 mg,ORAL,"P,S,T",6 Anti-infective Medicines > Antituberculosis Medicines,6.4.10
+222,Levonorgestrel,,no,Tablet 0.75 mg | Tablet 1.5 mg,ORAL,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Hormonal Contraceptives",18.2.1.2
+223,Levothyroxine,,no,"Tablet 12.5 mcg to 150 mcg* (*Several strengths are available in market such as 12.5,25,50,62.5, 75, 88,100, 112mcg. Therefore, it was considered to give a range of available strengths)",ORAL,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Thyroid and Antithyroid Medicines",18.6.2
+224,Lignocaine,,no,Topical forms 2-5 % | Injection 1 % | Injection 2 % | Injection 5 % with 7.5 % glucose | Injection 2%,INJECTION | TOPICAL,"P,S,T | S,T",1 Medicines used in Anaesthesia > Local Anaesthetics | 10 Cardiovascular Medicines > Antiarrhythmic medicines,1.2.2 | 10.2.5
+225,Lignocaine (A) + Adrenaline (B),,yes,Injection 1% (A) + 1:200000 (5 mcg/mL) (B) | Injection 2% (A) + 1:200000 (5 mcg/mL) (B),INJECTION,"P,S,T",1 Medicines used in Anaesthesia > Local Anaesthetics,1.2.3
+226,Linezolid,,no,Tablet 300 mg | Tablet 600 mg,ORAL,"P,S,T",6 Anti-infective Medicines > Antituberculosis Medicines,6.4.11
+227,Lithium,,no,Tablet 300 mg,ORAL,"S,T",23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Bipolar Disorders,23.2.2.1
+228,Loperamide,,no,Tablet 2 mg,ORAL,"S,T",7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care,7.4.9
+229,Lopinavir (A) + Ritonavir (B),,yes,Tablet 100 mg (A) + 25 mg (B) | Tablet 200 mg (A) + 50 mg (B) | Oral Liquid 80 mg (A) + 20 mg (B) /mL (p) | Capsule/ Sachet (containing pellets/granules) 40 mg (A) + 10 mg (B) (p),ORAL,"S,T",6 Anti-infective Medicines > Protease Inhibitors,6.7.4.4
+230,Lorazepam,,no,Tablet 1 mg | Tablet 2 mg | Injection 2 mg/mL | Injection 4 mg/mL,INJECTION | ORAL,"P,S,T",5 Medicines used in Neurological Disorders > Anticonvulsants/ Antiepileptics,5.1.5
+231,Magnesium sulphate,,no,Injection 500 mg/mL,INJECTION,"S,T",5 Medicines used in Neurological Disorders > Anticonvulsants/ Antiepileptics,5.1.6
+232,Mannitol,,no,Injection 10 % | Injection 20 %,INJECTION,"P,S,T",15 Diuretics,15.3
+233,Measles vaccine,,no,As licensed,AS LICENSED,"P,S,T",19 Immunologicals > Vaccines,19.3.6
+234,Mebendazole,,no,Tablet 100 mg | Oral liquid 100 mg/5 mL (p),ORAL,"P,S,T",6 Anti-infective Medicines > Intestinal Anthelminthics,6.1.1.2
+235,Medroxyprogesterone acetate,,no,Tablet 5 mg | Tablet 10 mg | Injection 150 mg/ mL,INJECTION | ORAL,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Progestogens",18.5.1
+236,Mefenamic acid,,no,Tablet 250 mg | Oral liquid 100 mg/5 mL (p),ORAL,"P,S,T","2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Non-opioid Analgesics, Antipyretics and Non-steroidal Anti",2.1.4
+237,Mefloquine,,no,"Tablet 250 mg #Only for use as chemoprophylaxis for long term travellers like military and travel troops, travelling from low endemic to high endemic area.",ORAL,T,6 Anti-infective Medicines > For prophylaxis,6.10.2.2
+238,Meglumine diatrizoate,,no,Injection 60 % w/v | Injection 76 % w/v,INJECTION,"S,T",12 Diagnostic agents > Radiocontrast Media,12.2.4
+239,Melphalan,,no,Tablet 2 mg | Tablet 5 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.29
+240,Meropenem,,no,Powder for Injection 500 mg (as trihydrate) | Powder for Injection 1000 mg (as trihydrate),INJECTION,T,6 Anti-infective Medicines > Beta-lactam Medicines,6.2.1.14
+241,Mesna,,no,Injection 100 mg/mL,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care,7.4.11
+242,Metformin,,no,Tablet 500 mg | Tablet 1000 mg | Modified release Tablet 1000 mg,ORAL,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Insulins and other Antidiabetic agents",18.3.1.6
+243,Methotrexate,,no,Tablet 2.5 mg | Tablet 5 mg | Tablet 10 mg | Injection 50 mg/mL,INJECTION | ORAL,"P,S,T | S,T","2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Disease Modifying Agents used in Rheumatoid Disorders | 7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines",2.4.3 | 7.1.30
+244,Methylergometrine,,no,Tablet 0.125 mg | Injection 0.2 mg/mL,INJECTION | ORAL,"P,S,T",22 Oxytocics and Antioxytocics > Oxytocics and Abortifacient,22.1.2
+245,Methylprednisolone,,no,Injection 40mg/mL | Injection 40 mg/mL,INJECTION,"S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Adrenal Hormones and Synthetic substitutes | 27 Medicines for COVID 19 management",18.1.4 | 27.3
+246,Methylrosanilinium chloride (Gentian Violet),,no,Topical preparation 0.25% to 2%,TOPICAL,"P,S,T",14 Antiseptics and Disinfectants > Antiseptics,14.1.4
+247,Methylthioninium chloride (Methylene blue),,no,Injection 10 mg/mL,INJECTION,"S,T",4 Antidotes and Other Substances used in Management of Poisonings/Envenomation > Specific,4.2.5
+248,Metoclopramide,,no,Tablet 10 mg | Oral liquid 5 mg/5 mL (p) | Injection 5 mg/mL,INJECTION | ORAL,"P,S,T | S,T",7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care | 17 Gastrointestinal Medicines > Antiemetics,7.4.10 | 17.2.2
+249,Metoprolol,,no,"Tablet 25 mg | Tablet 50 mg | Tablet 100 mg | Modified Release Tablet 100 mg S,T Injection 1 mg/mL",INJECTION | ORAL,"P,S,T",10 Cardiovascular Medicines > Medicines used in Angina,10.1.4
+250,Metronidazole,,no,Tablet 200 mg | Tablet 400 mg | Oral liquid 200 mg/5 mL (p) | Injection 500 mg/100 mL,INJECTION | ORAL,"P,S,T",6 Anti-infective Medicines > Other Antibacterials | 6 Anti-infective Medicines > Medicines for Amoebiasis and other Parasitic Infections,6.2.2.9 | 6.9.1.1
+251,Midazolam,,no,Tablet 7.5 mg | Nasal Spray 0.5mg | Nasal Spray 1.25 mg | Injection 1 mg/mL | Injection 5 mg/mL | Tablet 15 mg | Nasal Spray 0.5 mg/actuation | Nasal Spray 1.25 mg/actuation,INJECTION | NASAL | ORAL,"P,S,T | S,T",1 Medicines used in Anaesthesia > Preoperative Medication and Sedation for Short Term Procedures | 5 Medicines used in Neurological Disorders > Anticonvulsants/ Antiepileptics | 7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care,1.3.3 | 5.1.7 | 7.4.12
+252,Mifepristone,,no,Tablet 200 mg,ORAL,"P,S,T",22 Oxytocics and Antioxytocics > Oxytocics and Abortifacient,22.1.3
+253,Miltefosine,,no,Capsule 50 mg,ORAL,"P,S,T",6 Anti-infective Medicines > Antileishmaniasis Medicines,6.9.2.2
+254,Misoprostol,,no,Tablet 100 mcg | Tablet 200 mcg,ORAL,"P,S,T",22 Oxytocics and Antioxytocics > Oxytocics and Abortifacient,22.1.4
+255,Montelukast,,no,Tablet 4 mg | Tablet 5 mg (including chewable tablets) | Tablet 10 mg,ORAL,"S,T",24 Medicines acting on the Respiratory tract > Antiasthmatic Medicines,24.1.5
+256,Morphine,,no,Injection 10 mg/mL | Injection 15 mg/mL | Tablet 10 mg | Modified Release Tablet 30 mg,INJECTION | ORAL,"P,S,T | S,T","1 Medicines used in Anaesthesia > Preoperative Medication and Sedation for Short Term Procedures | 2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Opioid Analgesics | 7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care",1.3.4 | 2.2.2 | 7.4.13
+257,Moxifloxacin,,no,Tablet 400 mg,ORAL,"P,S,T",6 Anti-infective Medicines > Antituberculosis Medicines,6.4.12
+258,Mupirocin,,no,Ointment 2%,TOPICAL,"P,S,T",6 Anti-infective Medicines > Antifungal Medicines,6.5.6
+259,Mycophenolate mofetil,,no,Tablet 250 mg | Tablet 500 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Immunosuppressive Medicines,7.3.3
+260,N-acetylcysteine,,no,Sachet 200 mg | Injection 200 mg/mL,INJECTION | ORAL,"P,S,T",4 Antidotes and Other Substances used in Management of Poisonings/Envenomation > Specific,4.2.6
+261,Naloxone,,no,Injection 0.4 mg/mL,INJECTION,"P,S,T",4 Antidotes and Other Substances used in Management of Poisonings/Envenomation > Specific,4.2.7
+262,Natamycin,,no,Drops 5 %,OPHTHALMIC,"P,S,T",21 Ophthalmological Medicines > Anti-infective Medicines,21.1.3
+263,Neostigmine,,no,Tablet 15 mg | Injection 0.5 mg/mL,INJECTION | ORAL,"P,S,T | S,T",1 Medicines used in Anaesthesia > Muscle Relaxants and Cholinesterase Inhibitors | 4 Antidotes and Other Substances used in Management of Poisonings/Envenomation > Specific,1.4.3 | 4.2.8
+264,Nevirapine,,no,Tablet 200 mg | Dispersible Tablet 50 mg (p) | Oral liquid 50 mg/ 5 mL (p),ORAL,"P,S,T",6 Anti-infective Medicines > Non-nucleoside Reverse Transcriptase Inhibitors,6.7.2.2
+265,Nicotine replacement therapy (NRT),,no,Oral Dosage forms 2 mg | Oral Dosage forms 4 mg,ORAL,"P,S,T",23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Disorders due to Psychoactive substance abuse,23.5.3
+266,Nifedipine,,no,Tablet 10 mg,ORAL,"S,T",22 Oxytocics and Antioxytocics > Medicines used in Preterm Labour,22.2.2
+267,Nitrofurantoin,,no,Tablet 100 mg | Oral liquid 25 mg/5 mL (p),ORAL,"P,S,T",6 Anti-infective Medicines > Other Antibacterials,6.2.2.10
+268,Nitrous oxide,,no,As licensed for medical purpose,AS LICENSED,"P,S,T",1 Medicines used in Anaesthesia > General Anaesthetics and Oxygen,1.1.4
+269,Noradrenaline,,no,Injection 2 mg/mL,INJECTION,"S,T",10 Cardiovascular Medicines > Medicines used in Shock and Heart failure,10.4.4
+270,Norethisterone,,no,Tablet 5 mg,ORAL,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Progestogens",18.5.2
+271,Nystatin,,no,Pessary 1 Lac IU | Oral Liquid 1 Lac IU/mL (p),ORAL | VAGINAL,"S,T",6 Anti-infective Medicines > Antifungal Medicines,6.5.7
+272,Omeprazole,,no,Capsule 10 mg | Capsule 20 mg | Capsule 40 mg | Powder for oral liquid 20 mg,ORAL,"P,S,T",17 Gastrointestinal Medicines > Antiulcer Medicines,17.1.1
+273,Ondansetron,,no,Tablet 4 mg | Tablet 8 mg | Oral liquid 2 mg/5 mL (p) | Injection 2 mg/mL | Oral Liquid 2 mg/5 mL (p) | Injection 2 mg/ mL,INJECTION | ORAL,"S,T",7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care | 17 Gastrointestinal Medicines > Antiemetics,7.4.14 | 17.2.3
+274,Oral poliomyelitis vaccine,,no,As licensed,AS LICENSED,"P,S,T",19 Immunologicals > Vaccines,19.3.7
+275,Oral rehydration salts,,no,As licensed,AS LICENSED,"P,S,T","17 Gastrointestinal Medicines > Medicines used in diarrhea | 25 Solutions correcting Water, Electrolyte disturbances and Acid-base disturbances",17.6.1 | 25.1.3
+276,Ormeloxifene (Centchroman),,no,Tablet 30 mg,ORAL,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Hormonal Contraceptives",18.2.1.3
+277,Oxaliplatin,,no,Injection 5 mg/mL in 10 mL vial | Injection 5 mg/mL in 20 mL vial,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.31
+278,Oxygen,,no,As licensed for medical purpose,AS LICENSED,"P,S,T",1 Medicines used in Anaesthesia > General Anaesthetics and Oxygen | 27 Medicines for COVID 19 management,1.1.5 | 27.5
+279,Oxytocin,,no,Injection 5 IU/mL | Injection 10 IU/mL,INJECTION,"P,S,T",22 Oxytocics and Antioxytocics > Oxytocics and Abortifacient,22.1.5
+280,Paclitaxel,,no,Injection 30 mg/5 mL | Injection 100 mg/16.7 mL,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.32
+281,Pantoprazole,,no,Injection 40 mg,INJECTION,"S,T",17 Gastrointestinal Medicines > Antiulcer Medicines,17.1.2
+282,Para- aminosalicylic acid,,no,Granules (As licensed),ORAL,"S,T",6 Anti-infective Medicines > Antituberculosis Medicines,6.4.13
+283,Paracetamol,,no,Tablet 500 mg | Tablet 650 mg | Oral liquid 120 mg/5 mL (p) | Oral Liquid 125 mg/5 mL (p) | Oral Liquid 250 mg/5 mL (p) | Injection 150 mg/ mL | Suppository 80 mg | Suppository 170 mg | Oral liquid 120 mg/5mL (p) | Oral Liquid 125 mg/5mL (p) | Oral Liquid 250 mg/5mL (p),INJECTION | ORAL | RECTAL,"P,S,T","2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Non-opioid Analgesics, Antipyretics and Non-steroidal Anti | 5 Medicines used in Neurological Disorders > Antimigraine Medicines | 27 Medicines for COVID 19 management",2.1.5 | 5.2.3 | 27.4
+284,Paromomycin,,no,Injection 375 mg/mL,INJECTION,"P,S,T",6 Anti-infective Medicines > Antileishmaniasis Medicines,6.9.2.3
+285,Peritoneal dialysis solution,,no,As licensed,AS LICENSED,"S,T",13 Dialysis components (Haemodialysis and Peritoneal Dialysis),13.2
+286,Permethrin,,no,Lotion 1 % | Cream 5 %,TOPICAL,"P,S,T",11 Dermatological Medicines (Topical) > Scabicides and Pediculicides,11.5.1
+287,Pheniramine,,no,Injection 22.75 mg/mL,INJECTION,"P,S,T",3 Antiallergics and Medicines used in Anaphylaxis,3.5
+288,Phenobarbitone,,no,"Tablet 30 mg | Tablet 60 mg | Oral liquid 20 mg/5 mL (p) S,T Injection 200 mg/mL",INJECTION | ORAL,"P,S,T",5 Medicines used in Neurological Disorders > Anticonvulsants/ Antiepileptics,5.1.8
+289,Phenoxymethyl penicillin,,no,Tablet 250 mg,ORAL,"P,S,T",6 Anti-infective Medicines > Other Antibacterials,6.2.2.11
+290,Phenylephrine,,no,Drops 5 % Drops 10 %,OPHTHALMIC,"P,S,T",21 Ophthalmological Medicines > Mydriatics,21.5.3
+291,Phenytoin,,no,Tablet 50 mg | Tablet 100 mg | Tablet 300 mg | Modified Release Tablet 300 mg | Oral liquid 30 mg/5 mL (p) | Oral liquid 125 mg/5 mL (p) | Injection 25 mg/mL | Injection 50 mg/mL,INJECTION | ORAL,"P,S,T",5 Medicines used in Neurological Disorders > Anticonvulsants/ Antiepileptics,5.1.9
+292,Phytomenadione(Vitamin K1),,no,Tablet 10 mg | Injection 10 mg/mL,INJECTION | ORAL,"P,S,T",8 Medicines affecting Blood > Medicines affecting Coagulation,8.2.3
+293,Pilocarpine,,no,Drops 2 % Drops 4 %,OPHTHALMIC,"P,S,T",21 Ophthalmological Medicines > Miotics and Antiglaucoma Medicines,21.4.3
+294,Piperacillin (A) + Tazobactam (B)*,,yes,Powder for Injection 1000 mg (A) + 125 mg (B) | Powder for Injection 2000 mg (A) + 250 mg (B) | Powder for Injection 4000 mg (A) + 500 mg (B),INJECTION,T,6 Anti-infective Medicines > Beta-lactam Medicines,6.2.1.13
+295,Platelet rich plasma/ Platelet concentrates,,no,As licensed,AS LICENSED,"S,T",9 Blood products and Plasma substitutes > Blood and Blood components,9.1.2
+296,Podophyllin resin,,no,Solution 20 %,TOPICAL,"S,T",11 Dermatological Medicines (Topical) > Keratolytic agents,11.4.3
+297,Potassium chloride,,no,"Oral liquid 500 mg/5 mL S,T Injection 150 mg/mL",INJECTION,"P,S,T","25 Solutions correcting Water, Electrolyte disturbances and Acid-base disturbances",25.1.4
+298,Potassium permanganate,,no,Crystals for topical | solution,TOPICAL,"P,S,T",14 Antiseptics and Disinfectants > Disinfectants,14.2.2
+299,Povidone iodine,,no,Solution 4 % to 10 % | Drops 5 %,OPHTHALMIC | TOPICAL,"P,S,T",14 Antiseptics and Disinfectants > Antiseptics | 21 Ophthalmological Medicines > Anti-infective Medicines,14.1.5 | 21.1.4
+300,Pralidoxime chloride (2-PAM),,no,Injection 25 mg/mL,INJECTION,"P,S,T",4 Antidotes and Other Substances used in Management of Poisonings/Envenomation > Specific,4.2.9
+301,Praziquantel,,no,Tablet 600 mg,ORAL,"S,T",6 Anti-infective Medicines > Anti-schistosomal and Anti-trematodal Medicine,6.1.3.1
+302,Prednisolone,,no,Tablet 5 mg | Tablet 10 mg | Tablet 20 mg | Oral liquid 5 mg/5 mL (p) | Oral liquid 15 mg/5 mL (p) | Tablet 40 mg | Injection 20 mg/2 mL | Drops 1 %,INJECTION | OPHTHALMIC | ORAL,"P,S,T | S,T","3 Antiallergics and Medicines used in Anaphylaxis | 7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Hormones and Anti-hormones used in Cancer Therapy | 18 Hormones, other Endocrine Medicines and Contraceptives > Adrenal Hormones and Synthetic substitutes | 21 Ophthalmological Medicines > Antiinflammatory Medicine",3.6 | 7.2.4 | 18.1.5 | 21.2.1
+303,Primaquine,,no,Tablet 2.5 mg | Tablet 7.5 mg | Tablet 15 mg,ORAL,"P,S,T",6 Anti-infective Medicines > For curative treatment,6.10.1.6
+304,Procaine Benzylpenicillin,,no,Powder for injection 1000 mg (=1 million IU),INJECTION,"P,S,T",6 Anti-infective Medicines > Other Antibacterials,6.2.2.12
+305,Proparacaine,,no,Eye Drops 0.5% | Drops 0.5 %,OPHTHALMIC,"P,S,T | S,T",12 Diagnostic agents > Ophthalmic Medicines | 21 Ophthalmological Medicines > Local Anaesthetic,12.1.2 | 21.3.1
+306,Propofol,,no,Injection 10 mg/mL,INJECTION,"P,S,T",1 Medicines used in Anaesthesia > General Anaesthetics and Oxygen,1.1.6
+307,Propranolol,,no,Tablet 10 mg | Tablet 20 mg | Tablet 40 mg,ORAL,"P,S,T",5 Medicines used in Neurological Disorders > For Prophylaxis,5.2.1.3
+308,Protamine Sulphate,,no,Injection 10 mg/mL,INJECTION,"S,T",8 Medicines affecting Blood > Medicines affecting Coagulation,8.2.4
+309,Pyrazinamide,,no,Tablet 500 mg | Tablet 750 mg | Tablet 1000 mg | Tablet 1500 mg | Oral liquid 250 mg/5 mL (p),ORAL,"P,S,T",6 Anti-infective Medicines > Antituberculosis Medicines,6.4.14
+310,Pyridoxine,,no,Tablet 10 mg | Tablet 50 mg | Tablet 100 mg,ORAL,"P,S,T",26 Vitamins and Minerals,26.5
+311,Quinine,,no,Tablet 300 mg | Injection 300 mg/mL,INJECTION | ORAL,"P,S,T",6 Anti-infective Medicines > For curative treatment,6.10.1.7
+312,Rabies vaccine,,no,As licensed,AS LICENSED,"P,S,T",19 Immunologicals > For Specific Group of Individuals,19.4.1
+313,Raltegravir,,no,Tablet 400 mg,ORAL,"S,T",6 Anti-infective Medicines > Integrase Inhibitors,6.7.3.2
+314,Ramipril,,no,Tablet 2.5 mg | Tablet 5 mg,ORAL,"P,S,T",10 Cardiovascular Medicines > Antihypertensive Medicines,10.3.5
+315,Red blood cells/ Packed RBCs,,no,As licensed,AS LICENSED,"S,T",9 Blood products and Plasma substitutes > Blood and Blood components,9.1.3
+316,Ribavirin,,no,Capsule 200 mg,ORAL,"S,T",6 Anti-infective Medicines > Medicines used in Hepatitis B and Hepatitis C,6.8.3
+317,Riboflavin,,no,Tablet 10 mg,ORAL,"P,S,T",26 Vitamins and Minerals,26.6
+318,Rifampicin,,no,Capsule 150 mg | Capsule 300 mg | Capsule 450 mg | Capsule 600 mg | Oral liquid 100 mg/ 5 mL (p),ORAL,"P,S,T",6 Anti-infective Medicines > Antileprosy Medicines | 6 Anti-infective Medicines > Antituberculosis Medicines,6.3.3 | 6.4.15
+319,Ringer lactate,,no,Injection (as per IP),INJECTION,"P,S,T","25 Solutions correcting Water, Electrolyte disturbances and Acid-base disturbances",25.1.5
+320,Risperidone,,no,Tablet 1 mg | Tablet 2 mg | Tablet 4 mg | Oral liquid 1 mg/mL | Injection (Long acting) 25 mg | Injection (Long acting) 37.5 mg,INJECTION | ORAL,"P,S,T",23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Psychotic Disorders,23.1.4
+321,Ritonavir,,no,Tablet 100 mg,ORAL,"S,T",6 Anti-infective Medicines > Protease Inhibitors,6.7.4.5
+322,Rituximab,,no,Injection 10 mg/mL,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.33
+323,Rotavirus vaccine,,no,As licensed,AS LICENSED,"P,S,T",19 Immunologicals > Vaccines,19.3.8
+324,Salbutamol,,no,Tablet 2 mg | Tablet 4 mg | Oral liquid 2 mg/5 mL | Inhalation (MDI/DPI*) 100 mcg/dose | Respirator Solution (Solution for Nebulizer 5 mg/mL),ORAL | RESPIRATORY (INHALATION),"P,S,T",24 Medicines acting on the Respiratory tract > Antiasthmatic Medicines,24.1.6
+325,Salicylic acid,,no,Ointment 3-6 %,TOPICAL,"P,S,T",11 Dermatological Medicines (Topical) > Keratolytic agents,11.4.4
+326,Sevoflurane,,no,Liquid for inhalation,RESPIRATORY (INHALATION),"S,T",1 Medicines used in Anaesthesia > General Anaesthetics and Oxygen,1.1.7
+327,Silver sulphadiazine,,no,Cream 1 %,TOPICAL,"P,S,T",11 Dermatological Medicines (Topical) > Antibacterial Medicines,11.2.3
+328,Snake Venom Antiserum,,no,Soluble/ liquid polyvalent - As licensed | Lyophilized polyvalent - As licensed | a) Soluble/ liquid polyvalent - As Licensed b) Lyophilized polyvalent - As Licensed,AS LICENSED | INJECTION,"P,S,T",4 Antidotes and Other Substances used in Management of Poisonings/Envenomation > Specific | 19 Immunologicals > Sera and Immunoglobulins (Liquid/ Lyophilized),4.2.10 | 19.2.7
+329,Sodium bicarbonate,,no,Injection (as per IP),INJECTION,"P,S,T","25 Solutions correcting Water, Electrolyte disturbances and Acid-base disturbances",25.1.6
+330,Sodium chloride,,no,"Injection 0.9% S,T Injection 3%",INJECTION,"P,S,T","25 Solutions correcting Water, Electrolyte disturbances and Acid-base disturbances",25.1.7
+331,Sodium nitrite,,no,Injection 30 mg/mL,INJECTION,"S,T",4 Antidotes and Other Substances used in Management of Poisonings/Envenomation > Specific,4.2.11
+332,Sodium nitroprusside,,no,Injection 10 mg/mL,INJECTION,"S,T",10 Cardiovascular Medicines > Antihypertensive Medicines,10.3.6
+333,Sodium thiosulphate,,no,Injection 250 mg/mL,INJECTION,"S,T",4 Antidotes and Other Substances used in Management of Poisonings/Envenomation > Specific,4.2.12
+334,Sodium Valproate,,no,"Tablet 200 mg | Tablet 300 mg | Tablet 500 mg | Modified Release - Tablet 300 mg | Oral liquid 200 mg/5 mL (p) S,T Injection 100 mg/mL",INJECTION | ORAL,"P,S,T",5 Medicines used in Neurological Disorders > Anticonvulsants/ Antiepileptics | 23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Bipolar Disorders,5.1.10 | 23.2.2.2
+335,Sofosbuvir,,no,Tablet 400 mg,ORAL,"S,T",6 Anti-infective Medicines > Medicines used in Hepatitis B and Hepatitis C,6.8.4
+336,Somatostatin,,no,Powder for Injection 3 mg,INJECTION,T,17 Gastrointestinal Medicines > Other medicines,17.7.1
+337,Spironolactone,,no,Tablet 25 mg | Tablet 50 mg,ORAL,"P,S,T",10 Cardiovascular Medicines > Medicines used in Shock and Heart failure | 15 Diuretics,10.4.5 | 15.4
+338,Streptokinase,,no,"Injection 750,000 IU | Injection 15,00,000 IU",INJECTION,"S,T",10 Cardiovascular Medicines > Antiplatelet and Antithrombotic Medicines,10.5.6
+339,Streptomycin,,no,Powder for Injection 750 mg | Powder for Injection 1000 mg,INJECTION,"P,S,T",6 Anti-infective Medicines > Antituberculosis Medicines,6.4.16
+340,Succinylcholine,,no,Injection 50 mg/mL,INJECTION,"S,T",1 Medicines used in Anaesthesia > Muscle Relaxants and Cholinesterase Inhibitors,1.4.4
+341,Sulfasalazine,,no,Tablet 500 mg,ORAL,"S,T","2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Disease Modifying Agents used in Rheumatoid Disorders",2.4.4
+342,Sumatriptan,,no,Tablet 25 mg | Tablet 50 mg,ORAL,"P,S,T",5 Medicines used in Neurological Disorders > Antimigraine Medicines,5.2.4
+343,Surfactant,,no,Suspension for intratracheal instillation (As licensed),ORAL,"S,T",20 Medicines for Neonatal Care,20.3
+344,Tacrolimus,,no,Capsule 0.5 mg | Capsule 1 mg | Capsule 2 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Immunosuppressive Medicines,7.3.4
+345,Tamoxifen,,no,Tablet 10 mg | Tablet 20 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Hormones and Anti-hormones used in Cancer Therapy,7.2.5
+346,Telmisartan,,no,Tablet 20 mg | Tablet 40 mg | Tablet 80 mg,ORAL,"P,S,T",10 Cardiovascular Medicines > Antihypertensive Medicines,10.3.7
+347,Temozolomide,,no,Capsule 20 mg | Capsule 100 mg | Capsule 250 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.34
+348,Tenecteplase,,no,Injection 30 mg/vial | Injection 40 mg/vial,INJECTION,"S,T",10 Cardiovascular Medicines > Antiplatelet and Antithrombotic Medicines,10.5.7
+349,Teneligliptin,,no,Tablet 20 mg,ORAL,"P,S,T","18 Hormones, other Endocrine Medicines and Contraceptives > Insulins and other Antidiabetic agents",18.3.1.7
+350,Tenofovir (A) + Lamivudine (B),,yes,Tablet 300 mg (A) + 300 mg (B),ORAL,"S,T",6 Anti-infective Medicines > Nucleoside Reverse Transcriptase Inhibitors,6.7.1.5
+351,Tenofovir (A) + Lamivudine (B) + Dolutegravir (C),,yes,Tablet 300 mg (A) + 300 mg (B) + 50 mg (C),ORAL,"P,S,T",6 Anti-infective Medicines > Nucleoside Reverse Transcriptase Inhibitors,6.7.1.6
+352,Tenofovir (A) + Lamivudine (B) + Efavirenz (C),,yes,Tablet 300 mg (A) + 300 mg (B) + 600 mg (C),ORAL,"S,T",6 Anti-infective Medicines > Nucleoside Reverse Transcriptase Inhibitors,6.7.1.7
+353,Tenofovir Alafenamide Fumarate (TAF),,no,Tablet 25 mg,ORAL,"S,T",6 Anti-infective Medicines > Medicines used in Hepatitis B and Hepatitis C,6.8.5
+354,Tenofovir Disproxil Fumarate (TDF),,no,Tablet 300 mg,ORAL,"S,T",6 Anti-infective Medicines > Nucleoside Reverse Transcriptase Inhibitors | 6 Anti-infective Medicines > Medicines used in Hepatitis B and Hepatitis C,6.7.1.4 | 6.8.6
+355,Terbinafine,,no,Cream 1%,TOPICAL,"P,S,T",6 Anti-infective Medicines > Antifungal Medicines,6.5.8
+356,Tetanus toxoid,,no,As licensed,AS LICENSED,"P,S,T",19 Immunologicals > Vaccines,19.3.9
+357,Thalidomide,,no,Capsule 50 mg | Capsule 100 mg,ORAL,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.35
+358,Thiamine,,no,Tablet 100 mg | Injection 100 mg/mL,INJECTION | ORAL,"P,S,T",26 Vitamins and Minerals,26.7
+359,Thiopentone,,no,Powder for injection 0.5 g | Powder for injection 1 g,INJECTION,"P,S,T",1 Medicines used in Anaesthesia > General Anaesthetics and Oxygen,1.1.8
+360,Timolol,,no,Drops 0.25 % Drops 0.5 %,OPHTHALMIC,"P,S,T",21 Ophthalmological Medicines > Miotics and Antiglaucoma Medicines,21.4.4
+361,Tiotropium,,no,Inhalation (MDI) 9 mcg/dose | Inhalation (DPI) 18 mcg/dose | MDI- Metered Dose Inhaler | DPI- Dry Powder Inhaler,RESPIRATORY (INHALATION),"P,S,T",24 Medicines acting on the Respiratory tract > Antiasthmatic Medicines,24.1.7
+362,Tramadol,,no,Capsule 50 mg | Capsule 100 mg | Injection 50 mg/mL,INJECTION | ORAL,"S,T","2 Analgesics, Antipyretics, Non-steroidal Anti-inflammatory Drugs (NSAIDs), Medicines used to treat Gout and Disease Modifying Agents used in Rheumatoid Disorders > Opioid Analgesics | 7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care",2.2.3 | 7.4.15
+363,Tranexamic acid,,no,Tablet 500 mg | Injection 100 mg/mL,INJECTION | ORAL,"P,S,T",8 Medicines affecting Blood > Medicines affecting Coagulation,8.2.5
+364,Trastuzumab,,no,Injection 440 mg/50 mL,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.36
+365,Trihexyphenidyl,,no,Tablet 2 mg,ORAL,"P,S,T",5 Medicines used in Neurological Disorders > Antiparkinsonism Medicines,5.3.2
+366,Tropicamide,,no,Eye drop 1 % | Drops 1 %,OPHTHALMIC,"P,S,T | S,T",12 Diagnostic agents > Ophthalmic Medicines | 21 Ophthalmological Medicines > Mydriatics,12.1.3 | 21.5.4
+367,"Tuberculin, Purified Protein derivative",,no,As Licensed,AS LICENSED,"P,S,T",19 Immunologicals > Diagnostic agents,19.1.1
+368,Valganciclovir,,no,Tablet 450 mg | Powder for oral solution 50 mg/mL | Tablet/Capsule 450 mg,ORAL,"S,T",6 Anti-infective Medicines > Anti-cytomegalovirus (CMV) medicines | 6 Anti-infective Medicines > Medicines for treating Opportunistic Infections in People living with,6.6.2.1 | 6.7.5.5
+369,Vancomycin,,no,Capsule 125 mg | Capsule 250 mg | Powder for Injection 250 mg | Powder for Injection 500 mg | Powder for Injection 1000 mg,INJECTION | ORAL,"S,T",6 Anti-infective Medicines > Other Antibacterials,6.2.2.13
+370,Vecuronium,,no,Powder for injection 4 mg | Powder for injection 10 mg,INJECTION,"S,T",1 Medicines used in Anaesthesia > Muscle Relaxants and Cholinesterase Inhibitors,1.4.5
+371,Verapamil,,no,Tablet 40 mg | Tablet 80 mg | Injection 2.5 mg/ mL,INJECTION | ORAL,"S,T",10 Cardiovascular Medicines > Antiarrhythmic medicines,10.2.6
+372,Vinblastine,,no,Injection 1 mg/mL,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.37
+373,Vincristine,,no,Injection 1 mg/mL,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Antineoplastic medicines,7.1.38
+374,Vitamin A,,no,Capsule/Tablet 50000 IU (including Chewable Tablet) | Oral liquid 100000 IU/mL | Injection 50000 IU/mL,INJECTION | ORAL,"P,S,T",26 Vitamins and Minerals,26.8
+375,Warfarin,,no,Tablet 1 mg | Tablet 2 mg | Tablet 3 mg | Tablet 5 mg,ORAL,"S,T",8 Medicines affecting Blood > Medicines affecting Coagulation,8.2.6
+376,Water for Injection,,no,Injection,INJECTION,"P,S,T","25 Solutions correcting Water, Electrolyte disturbances and Acid-base disturbances > Miscellaneous",25.2.1
+377,Whole blood,,no,As licensed,AS LICENSED,"S,T",9 Blood products and Plasma substitutes > Blood and Blood components,9.1.4
+378,Xylometazoline,,no,Nasal drops 0.05 % | Nasal drops 0.1 %,NASAL,"P,S,T","16 Ear, Nose and Throat Medicines",16.4
+379,Zidovudine,,no,Tablet 300 mg | Oral liquid 50 mg/5 mL (p),ORAL,"S,T",6 Anti-infective Medicines > Nucleoside Reverse Transcriptase Inhibitors,6.7.1.8
+380,Zidovudine (A) + Lamivudine (B),,yes,Tablet 60 mg (A) + 30 mg (B) (p) | Tablet 300 mg (A) + 150 mg (B),ORAL,"S,T",6 Anti-infective Medicines > Nucleoside Reverse Transcriptase Inhibitors,6.7.1.9
+381,Zidovudine (A) + Lamivudine (B) + Nevirapine (C),,yes,Tablet 60 mg (A) + 30 mg (B) + 50 mg (C) (p) | Tablet 300 mg (A) + 150 mg (B) + 200 mg (C),ORAL,"S,T",6 Anti-infective Medicines > Nucleoside Reverse Transcriptase Inhibitors,6.7.1.10
+382,Zinc Sulphate,,no,Dispersible Tablet 20 mg,ORAL,"P,S,T",17 Gastrointestinal Medicines > Medicines used in diarrhea,17.6.2
+383,Zoledronic acid,,no,Powder for Injection 4 mg,INJECTION,T,7 Anti-cancer agents including Immunosuppressives and Medicines used in Palliative Care > Medicines used in Palliative Care,7.4.16
+384,Zolpidem,,no,Tablet 5 mg | Tablet 10 mg,ORAL,"P,S,T",23 Medicines used in treatment of Psychiatric Disorders > Medicines used in Generalized Anxiety and Sleep Disorders,23.3.2
