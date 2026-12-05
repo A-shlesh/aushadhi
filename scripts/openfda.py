@@ -2,9 +2,10 @@
 
   python -I scripts/openfda.py acetaminophen metformin     # prints label count + sections per name
 
-Cache: data/raw/openfda/<query sha1>.json (git-ignored, re-downloadable).
+Cache: data/raw/openfda/<url sha1>.json.gz (Phase 0 files: .json), git-ignored, re-downloadable.
 No API key: openFDA allows 240 requests/minute and 1,000/day per IP without one; we sleep between calls.
 """
+import gzip
 import hashlib
 import json
 import os
@@ -23,23 +24,24 @@ PAUSE = 0.4  # seconds between live requests
 _last = [0.0]
 
 
-def query(search, limit=100, skip=0):
-    """Return the parsed JSON for one search (from cache if present). Missing results -> {"results": []}."""
-    params = {"search": search, "limit": str(limit)}
-    if skip:
-        params["skip"] = str(skip)
+def _get(params):
+    """Parsed JSON for one API call (from cache if present). openFDA's 404 "no matches" -> {"results": []}."""
     url = API + "?" + urllib.parse.urlencode(params)
     os.makedirs(CACHE, exist_ok=True)
-    path = os.path.join(CACHE, hashlib.sha1(url.encode()).hexdigest() + ".json")
+    key = hashlib.sha1(url.encode()).hexdigest()
+    old, path = os.path.join(CACHE, key + ".json"), os.path.join(CACHE, key + ".json.gz")
+    if os.path.exists(old):
+        with open(old, encoding="utf-8") as f:
+            return json.load(f)["response"]
     if os.path.exists(path):
-        with open(path, encoding="utf-8") as f:
+        with gzip.open(path, "rt", encoding="utf-8") as f:
             return json.load(f)["response"]
     wait = PAUSE - (time.time() - _last[0])
     if wait > 0:
         time.sleep(wait)
-    for attempt in range(4):
+    for attempt in range(5):
         try:
-            with urllib.request.urlopen(url, timeout=60) as r:
+            with urllib.request.urlopen(url, timeout=90) as r:
                 data = json.loads(r.read().decode("utf-8"))
             break
         except urllib.error.HTTPError as e:
@@ -50,12 +52,40 @@ def query(search, limit=100, skip=0):
                 time.sleep(5 * (attempt + 1))
                 continue
             raise
+        except (urllib.error.URLError, TimeoutError):
+            time.sleep(5 * (attempt + 1))
     else:
         raise RuntimeError(f"openFDA failed: {url}")
     _last[0] = time.time()
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
+    STATS["live"] += 1
+    with gzip.open(path, "wt", encoding="utf-8") as f:
         json.dump({"url": url, "fetched": time.strftime("%Y-%m-%d %H:%M"), "response": data}, f, ensure_ascii=False)
     return data
+
+
+STATS = {"live": 0}
+
+
+def query(search, limit=100, skip=0, sort=None):
+    """Labels for one search expression."""
+    params = {"search": search, "limit": str(limit)}
+    if skip:
+        params["skip"] = str(skip)
+    if sort:
+        params["sort"] = sort
+    return _get(params)
+
+
+def count_terms(search, field="openfda.generic_name.exact", limit=100):
+    """[(term, count)] of `field` over labels matching `search` (one small call)."""
+    res = _get({"search": search, "count": field, "limit": str(limit)}).get("results", [])
+    return [(r["term"], r["count"]) for r in res]
+
+
+def labels_exact(generic_name, limit=50):
+    """Newest `limit` labels whose openfda.generic_name is exactly `generic_name` (case-insensitive)."""
+    q = generic_name.upper().replace('"', "")
+    return query(f'openfda.generic_name.exact:"{q}"', limit=limit, sort="effective_time:desc").get("results", [])
 
 
 def labels_for_generic(name, limit=100):

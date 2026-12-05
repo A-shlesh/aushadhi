@@ -1,0 +1,385 @@
+nlem_no,medicine,name_display,us_base,kind,needs_review,note
+1,5-aminosalicylic acid (Mesalazine/Mesalaine),Mesalazine (5-ASA),mesalamine,drug,yes,INN mesalazine = USAN mesalamine
+2,5-Fluorouracil,Fluorouracil (5-FU),fluorouracil,drug,no,
+3,6-Mercaptopurine,Mercaptopurine,mercaptopurine,drug,no,
+4,Abacavir,Abacavir,abacavir,drug,no,
+5,Abacavir (A) + Lamivudine (B),Abacavir + Lamivudine,abacavir and lamivudine,drug,no,
+6,Acetazolamide,Acetazolamide,acetazolamide,drug,no,
+7,Acetylsalicylic acid,Aspirin (Acetylsalicylic acid),aspirin,drug,yes,acetylsalicylic acid = aspirin
+8,Actinomycin D,Dactinomycin (Actinomycin D),dactinomycin,drug,yes,Actinomycin D = dactinomycin
+9,Activated Charcoal,Activated charcoal,activated charcoal,drug,no,
+10,Acyclovir,Acyclovir,acyclovir,drug,no,
+11,Adenosine,Adenosine,adenosine,drug,no,
+12,Adrenaline,Adrenaline,epinephrine,drug,yes,INN adrenaline = USAN epinephrine
+13,Albendazole,Albendazole,albendazole,drug,no,
+14,Allopurinol,Allopurinol,allopurinol,drug,no,
+15,All-trans retinoic acid,All-trans retinoic acid (ATRA),tretinoin,drug,yes,ATRA = tretinoin (oral capsule Vesanoid discontinued in US)
+16,Alprostadil,Alprostadil,alprostadil,drug,no,
+17,Amikacin,Amikacin,amikacin,drug,no,
+18,Amiodarone,Amiodarone,amiodarone,drug,no,
+19,Amitriptyline,Amitriptyline,amitriptyline,drug,no,
+20,Amlodipine,Amlodipine,amlodipine,drug,no,
+21,Amoxicillin,Amoxicillin,amoxicillin,drug,no,
+22,Amoxicillin (A) + Clavulanic acid (B),Amoxicillin + Clavulanic acid,amoxicillin and clavulanate,drug,yes,US label says clavulanate potassium
+23,Amphotericin B,Amphotericin B,amphotericin b,drug,no,
+24,Ampicillin,Ampicillin,ampicillin,drug,no,
+25,Anti-D immunoglobulin,Anti-D immunoglobulin,rho(d) immune globulin,immunoglobulin_antiserum,yes,US: Rho(D) immune globulin; biologic
+26,Anti-rabies immunoglobulin,Anti-rabies immunoglobulin,rabies immune globulin,immunoglobulin_antiserum,yes,US: rabies immune globulin (human)
+27,Anti-tetanus immunoglobulin,Anti-tetanus immunoglobulin,tetanus immune globulin,immunoglobulin_antiserum,yes,US: tetanus immune globulin (human)
+28,Arsenic trioxide,Arsenic trioxide,arsenic trioxide,drug,no,
+29,Artemether (A) + Lumefantrine (B),Artemether + Lumefantrine,artemether and lumefantrine,drug,no,
+30,Artesunate,Artesunate,artesunate,drug,no,
+31,Artesunate (A) + Sulphadoxine Pyrimethamine (B),Artesunate + Sulfadoxine-Pyrimethamine,artesunate and sulfadoxine and pyrimethamine,drug,yes,not marketed in US; sulfadoxine-pyrimethamine (Fansidar) withdrawn
+32,Ascorbic acid (Vitamin C),Vitamin C (Ascorbic acid),ascorbic acid,drug,no,
+33,Atazanavir (A) + Ritonavir (B),Atazanavir + Ritonavir,atazanavir and ritonavir,drug,yes,no US fixed-dose combo; separate labels (Evotaz is atazanavir/cobicistat)
+34,Atorvastatin,Atorvastatin,atorvastatin,drug,no,
+35,Atracurium,Atracurium,atracurium,drug,no,
+36,Atropine,Atropine,atropine,drug,no,
+37,Azathioprine,Azathioprine,azathioprine,drug,no,
+38,Azithromycin,Azithromycin,azithromycin,drug,no,
+39,Baclofen,Baclofen,baclofen,drug,no,
+40,Barium sulphate,Barium sulphate,barium sulfate,diagnostic,no,
+41,BCG vaccine,BCG vaccine,bcg live,vaccine,no,
+42,Bedaquiline,Bedaquiline,bedaquiline,drug,no,
+43,Bendamustine Hydrochloride,Bendamustine,bendamustine,drug,no,
+44,Benzathine benzylpenicillin,Benzathine benzylpenicillin,penicillin g benzathine,drug,yes,INN benzathine benzylpenicillin = penicillin G benzathine
+45,Benzoyl peroxide,Benzoyl peroxide,benzoyl peroxide,drug,no,
+46,Benzylpenicillin,Benzylpenicillin,penicillin g,drug,yes,INN benzylpenicillin = penicillin G
+47,Betamethasone,Betamethasone,betamethasone,drug,no,
+48,Betamethasone (valerate),Betamethasone (topical),betamethasone,drug,yes,NLEM lists valerate salt (topical); check salt on US label
+49,Bicalutamide,Bicalutamide,bicalutamide,drug,no,
+50,Bisacodyl,Bisacodyl,bisacodyl,drug,no,
+51,Bleomycin,Bleomycin,bleomycin,drug,no,
+52,Bortezomib,Bortezomib,bortezomib,drug,no,
+53,Budesonide,Budesonide,budesonide,drug,no,
+54,Budesonide (A) +Formoterol (B),Budesonide + Formoterol,budesonide and formoterol,drug,no,
+55,Bupivacaine,Bupivacaine,bupivacaine,drug,no,
+56,Buprenorphine,Buprenorphine,buprenorphine,drug,no,
+57,Buprenorphine (A) + Naloxone (B),Buprenorphine + Naloxone,buprenorphine and naloxone,drug,no,
+58,Caffeine,Caffeine,caffeine,drug,no,
+59,Calamine,Calamine,calamine,drug,yes,OTC monograph; may not appear as Rx label in openFDA
+60,Calcium carbonate,Calcium carbonate,calcium carbonate,drug,no,
+61,Calcium folinate,Calcium folinate (Leucovorin),leucovorin,drug,yes,INN calcium folinate = USAN leucovorin calcium
+62,Calcium gluconate,Calcium gluconate,calcium gluconate,drug,no,
+63,Capecitabine,Capecitabine,capecitabine,drug,no,
+64,Carbamazepine,Carbamazepine,carbamazepine,drug,no,
+65,Carbimazole,Carbimazole,methimazole,drug,yes,carbimazole not marketed in US; prodrug of methimazole (thiamazole) - verify
+66,Carboplatin,Carboplatin,carboplatin,drug,no,
+67,Carboxymethyl cellulose,Carboxymethyl cellulose,carboxymethylcellulose,drug,yes,"eye drops, OTC; US name carboxymethylcellulose sodium"
+68,Cefadroxil,Cefadroxil,cefadroxil,drug,no,
+69,Cefazolin,Cefazolin,cefazolin,drug,no,
+70,Cefixime,Cefixime,cefixime,drug,no,
+71,Cefotaxime,Cefotaxime,cefotaxime,drug,yes,Claforan discontinued in US; may lack current label
+72,Ceftazidime,Ceftazidime,ceftazidime,drug,no,
+73,Ceftriaxone,Ceftriaxone,ceftriaxone,drug,no,
+74,Cefuroxime,Cefuroxime,cefuroxime,drug,no,
+75,Cetirizine,Cetirizine,cetirizine,drug,no,
+76,Chlorambucil,Chlorambucil,chlorambucil,drug,no,
+77,Chlorhexidine,Chlorhexidine,chlorhexidine,drug,no,
+78,Chloroquine,Chloroquine,chloroquine,drug,no,
+79,Cholecalciferol,Cholecalciferol (Vitamin D3),cholecalciferol,drug,yes,US mostly dietary supplement; few drug labels
+80,Ciprofloxacin,Ciprofloxacin,ciprofloxacin,drug,no,
+81,Cisplatin,Cisplatin,cisplatin,drug,no,
+82,Clarithromycin,Clarithromycin,clarithromycin,drug,no,
+83,Clindamycin,Clindamycin,clindamycin,drug,no,
+84,Clobazam,Clobazam,clobazam,drug,no,
+85,Clofazimine,Clofazimine,clofazimine,drug,yes,not marketed in US (investigational/compassionate use)
+86,Clomiphene citrate,Clomifene (Clomiphene),clomiphene,drug,no,
+87,Clomipramine,Clomipramine,clomipramine,drug,no,
+88,Clonazepam,Clonazepam,clonazepam,drug,no,
+89,Clopidogrel,Clopidogrel,clopidogrel,drug,no,
+90,Clotrimazole,Clotrimazole,clotrimazole,drug,no,
+91,Cloxacillin,Cloxacillin,cloxacillin,drug,yes,not marketed in US; dicloxacillin is the US equivalent
+92,Clozapine,Clozapine,clozapine,drug,no,
+93,Coagulation factor IX,Coagulation factor IX,coagulation factor ix,blood_product,yes,biologic; US names e.g. coagulation factor IX (recombinant/human)
+94,Coagulation factor VIII,Coagulation factor VIII,antihemophilic factor,blood_product,yes,US name antihemophilic factor (factor VIII); biologic
+95,Coal tar (A) + Salicylic Acid (B),Coal tar + Salicylic acid,coal tar and salicylic acid,drug,yes,"topical, mostly OTC; uncertain US label"
+96,Colchicine,Colchicine,colchicine,drug,no,
+97,Condom,Condom,condom,device,no,
+98,Co-trimoxazole [Sulphamethoxazole (A) + Trimethoprim (B)],Co-trimoxazole,sulfamethoxazole and trimethoprim,drug,yes,INN co-trimoxazole = sulfamethoxazole and trimethoprim
+99,Cryoprecipitate,Cryoprecipitate,cryoprecipitate,blood_product,no,
+100,Cyclophosphamide,Cyclophosphamide,cyclophosphamide,drug,no,
+101,Cycloserine,Cycloserine,cycloserine,drug,no,
+102,Cyclosporine,Ciclosporin (Cyclosporine),cyclosporine,drug,yes,INN ciclosporin = USAN cyclosporine
+103,Cytosine arabinoside,Cytarabine,cytarabine,drug,yes,cytosine arabinoside = cytarabine
+104,D- Penicillamine,Penicillamine,penicillamine,drug,no,
+105,Dabigatran,Dabigatran,dabigatran,drug,no,
+106,Dacarbazine,Dacarbazine,dacarbazine,drug,no,
+107,Daclatasvir,Daclatasvir,daclatasvir,drug,yes,Daklinza withdrawn from US market
+108,Dapsone,Dapsone,dapsone,drug,no,
+109,Darunavir,Darunavir,darunavir,drug,no,
+110,Darunavir (A) + Ritonavir (B),Darunavir + Ritonavir,darunavir and ritonavir,drug,yes,no US fixed-dose combo (Prezcobix is darunavir/cobicistat)
+111,Daunorubicin,Daunorubicin,daunorubicin,drug,no,
+112,Delamanid,Delamanid,delamanid,drug,yes,not marketed in US
+113,Desferrioxamine,Desferrioxamine (Deferoxamine),deferoxamine,drug,yes,INN desferrioxamine = USAN deferoxamine
+114,Dexamethasone,Dexamethasone,dexamethasone,drug,no,
+115,Dextran-40,Dextran-40,dextran 40,drug,yes,US: low molecular weight dextran (LMD); label may be limited
+116,Diazepam,Diazepam,diazepam,drug,no,
+117,Diclofenac,Diclofenac,diclofenac,drug,no,
+118,Dicyclomine,Dicyclomine,dicyclomine,drug,no,
+119,Diethylcarbamazine,Diethylcarbamazine,diethylcarbamazine,drug,yes,not marketed in US (CDC only)
+120,Digoxin,Digoxin,digoxin,drug,no,
+121,Diltiazem,Diltiazem,diltiazem,drug,no,
+122,Dinoprostone,Dinoprostone,dinoprostone,drug,no,
+123,Diphtheria antitoxin,Diphtheria antitoxin,diphtheria antitoxin,immunoglobulin_antiserum,yes,not licensed in US (CDC IND only)
+124,Dobutamine,Dobutamine,dobutamine,drug,no,
+125,Docetaxel,Docetaxel,docetaxel,drug,no,
+126,Dolutegravir,Dolutegravir,dolutegravir,drug,no,
+127,Domperidone,Domperidone,domperidone,drug,yes,not approved in US
+128,Donepezil,Donepezil,donepezil,drug,no,
+129,Dopamine,Dopamine,dopamine,drug,no,
+130,Doxorubicin,Doxorubicin,doxorubicin,drug,no,
+131,Doxycycline,Doxycycline,doxycycline,drug,no,
+132,DPT vaccine,DPT vaccine,diphtheria and tetanus toxoids and pertussis vaccine,vaccine,yes,US uses DTaP/Tdap products; whole-cell DPT not marketed
+133,DPT+ Hib+ Hep B vaccine,DPT + Hib + Hep B vaccine (Pentavalent),diphtheria and tetanus toxoids and pertussis and haemophilus b and hepatitis b vaccine,vaccine,yes,pentavalent not marketed in US
+134,Efavirenz,Efavirenz,efavirenz,drug,no,
+135,Enalapril,Enalapril,enalapril,drug,no,
+136,Enoxaparin,Enoxaparin,enoxaparin,drug,no,
+137,Entecavir,Entecavir,entecavir,drug,no,
+138,Erythropoietin,Erythropoietin,epoetin alfa,drug,yes,INN erythropoietin/epoetin; US epoetin alfa (biologic)
+139,Escitalopram,Escitalopram,escitalopram,drug,no,
+140,Esmolol,Esmolol,esmolol,drug,no,
+141,Ethambutol,Ethambutol,ethambutol,drug,no,
+142,Ethinylestradiol (A) + Levonorgestrel (B),Ethinylestradiol + Levonorgestrel,ethinyl estradiol and levonorgestrel,drug,yes,US spelling ethinyl estradiol
+143,Ethionamide,Ethionamide,ethionamide,drug,no,
+144,Ethyl alcohol (Denatured),Ethyl alcohol (denatured),alcohol,other_nondrug,yes,antiseptic/denatured alcohol; OTC monograph
+145,Etoposide,Etoposide,etoposide,drug,no,
+146,Fentanyl,Fentanyl,fentanyl,drug,no,
+147,Ferrous Salts (A) + Folic Acid (B),Ferrous salts + Folic acid,ferrous fumarate and folic acid,drug,yes,iron+folate; US mostly supplement; salt unknown
+148,Ferrous salts,Ferrous salts,ferrous sulfate,drug,yes,US mostly supplement/OTC; salt varies
+149,Filgrastim,Filgrastim,filgrastim,drug,no,
+150,Fluconazole,Fluconazole,fluconazole,drug,no,
+151,Fludrocortisone,Fludrocortisone,fludrocortisone,drug,no,
+152,Flunarizine,Flunarizine,flunarizine,drug,yes,not marketed in US
+153,Fluorescein,Fluorescein,fluorescein,diagnostic,no,
+154,Fluoxetine,Fluoxetine,fluoxetine,drug,no,
+155,Fluphenazine,Fluphenazine,fluphenazine,drug,no,
+156,Folic Acid,Folic acid,folic acid,drug,no,
+157,Framycetin,Framycetin,neomycin,drug,yes,"framycetin = neomycin B; framycetin not marketed in US, closest is neomycin"
+158,Fresh frozen plasma,Fresh frozen plasma,fresh frozen plasma,blood_product,no,
+159,Furosemide,Furosemide,furosemide,drug,no,
+160,Fusidic acid,Fusidic acid,fusidic acid,drug,yes,not marketed in US
+161,Gadobenate dimeglumine,Gadobenate dimeglumine,gadobenate dimeglumine,diagnostic,no,
+162,Gefitinib,Gefitinib,gefitinib,drug,no,
+163,Gemcitabine,Gemcitabine,gemcitabine,drug,no,
+164,Gentamicin,Gentamicin,gentamicin,drug,no,
+165,Glimepiride,Glimepiride,glimepiride,drug,no,
+166,Glucose,Glucose (Dextrose),dextrose,dialysis_or_iv_fluid,yes,glucose = dextrose in US
+167,Glucose(A) + Sodium chloride (B),Glucose + Sodium chloride,dextrose and sodium chloride,dialysis_or_iv_fluid,yes,glucose = dextrose in US
+168,Glutaraldehyde,Glutaraldehyde,glutaraldehyde,other_nondrug,yes,disinfectant; not a drug label
+169,Glycerin,Glycerin,glycerin,drug,no,
+170,Glyceryl trinitrate,Glyceryl trinitrate (Nitroglycerin),nitroglycerin,drug,yes,GTN = nitroglycerin
+171,Glycopyrrolate,Glycopyrrolate,glycopyrrolate,drug,no,
+172,Griseofulvin,Griseofulvin,griseofulvin,drug,no,
+173,Haemodialysis fluid,Haemodialysis fluid,hemodialysis solution,dialysis_or_iv_fluid,no,
+174,Haloperidol,Haloperidol,haloperidol,drug,no,
+175,Halothane,Halothane,halothane,drug,yes,discontinued in US
+176,Heparin,Heparin,heparin,drug,no,
+177,Hepatitis B immunoglobulin,Hepatitis B immunoglobulin,hepatitis b immune globulin,immunoglobulin_antiserum,yes,US: hepatitis B immune globulin (human)
+178,Hepatitis B vaccine,Hepatitis B vaccine,hepatitis b vaccine,vaccine,no,
+179,Homatropine,Homatropine,homatropine,drug,no,
+180,Hormone releasing IUD,Hormone releasing IUD,levonorgestrel,device,yes,levonorgestrel IUS (Mirena/Liletta); could be looked up as drug
+181,Human chorionic gonadotropin,Human chorionic gonadotropin,chorionic gonadotropin,drug,yes,US: chorionic gonadotropin (hCG)
+182,Human normal immunoglobulin,Human normal immunoglobulin,immune globulin,immunoglobulin_antiserum,yes,"US: immune globulin (human), IV/SC/IM"
+183,Hydrochlorothiazide,Hydrochlorothiazide,hydrochlorothiazide,drug,no,
+184,Hydrocortisone,Hydrocortisone,hydrocortisone,drug,no,
+185,Hydrogen Peroxide,Hydrogen peroxide,hydrogen peroxide,other_nondrug,yes,OTC antiseptic
+186,Hydroxocobalamine,Hydroxocobalamin,hydroxocobalamin,drug,no,
+187,Hydroxychloroquine,Hydroxychloroquine,hydroxychloroquine,drug,no,
+188,Hydroxypropyl methylcellulose,Hydroxypropyl methylcellulose,hypromellose,drug,yes,USAN hypromellose; ophthalmic OTC
+189,Hydroxyurea,Hydroxyurea,hydroxyurea,drug,no,
+190,Hyoscine butylbromide,Hyoscine butylbromide,scopolamine butylbromide,drug,yes,not marketed in US; butylscopolamine. Hyoscine hydrobromide = scopolamine
+191,Ibuprofen,Ibuprofen,ibuprofen,drug,no,
+192,Ifosfamide,Ifosfamide,ifosfamide,drug,no,
+193,Imatinib,Imatinib,imatinib,drug,no,
+194,Insulin (Soluble),Insulin (soluble/regular),insulin human,drug,yes,US: human insulin regular (Humulin R/Novolin R)
+195,Insulin Glargine,Insulin glargine,insulin glargine,drug,no,
+196,Insulin Intermediate Acting (NPH),Insulin NPH (isophane),insulin isophane,drug,yes,US: human insulin isophane (NPH)
+197,Insulin Premix Injection 30:70 (Regular : NPH),Insulin 30:70 premix,insulin human isophane and insulin human regular,drug,yes,US: 70/30 human insulin isophane and regular
+198,Iohexol,Iohexol,iohexol,diagnostic,no,
+199,Ipratropium,Ipratropium,ipratropium,drug,no,
+200,Irinotecan HCI Trihydrate,Irinotecan,irinotecan,drug,no,
+201,Iron sucrose,Iron sucrose,iron sucrose,drug,no,
+202,Isoflurane,Isoflurane,isoflurane,drug,no,
+203,Isoniazid,Isoniazid,isoniazid,drug,no,
+204,Isosorbide dinitrate,Isosorbide dinitrate,isosorbide dinitrate,drug,no,
+205,Ispaghula,Ispaghula (Psyllium),psyllium,drug,yes,ispaghula = psyllium husk; OTC
+206,Itraconazole,Itraconazole,itraconazole,drug,no,
+207,IUD containing Copper,Copper IUD,copper,device,no,
+208,Ivermectin,Ivermectin,ivermectin,drug,no,
+209,Japanese Encephalitis Vaccine,Japanese Encephalitis vaccine,japanese encephalitis vaccine,vaccine,no,
+210,Ketamine,Ketamine,ketamine,drug,no,
+211,Labetalol,Labetalol,labetalol,drug,no,
+212,Lactulose,Lactulose,lactulose,drug,no,
+213,Lamivudine,Lamivudine,lamivudine,drug,no,
+214,L-Asparaginase,L-Asparaginase,asparaginase,drug,yes,US: asparaginase Erwinia chrysanthemi / pegaspargase; native E. coli product not marketed
+215,Latanoprost,Latanoprost,latanoprost,drug,no,
+216,Lenalidomide,Lenalidomide,lenalidomide,drug,no,
+217,Letrozole,Letrozole,letrozole,drug,no,
+218,Leuprolide acetate,Leuprolide,leuprolide,drug,no,
+219,Levetiracetam,Levetiracetam,levetiracetam,drug,no,
+220,Levodopa (A) + Carbidopa (B),Levodopa + Carbidopa,carbidopa and levodopa,drug,yes,US order carbidopa and levodopa
+221,Levofloxacin,Levofloxacin,levofloxacin,drug,no,
+222,Levonorgestrel,Levonorgestrel,levonorgestrel,drug,no,
+223,Levothyroxine,Levothyroxine,levothyroxine,drug,no,
+224,Lignocaine,Lignocaine (Lidocaine),lidocaine,drug,yes,lignocaine = lidocaine
+225,Lignocaine (A) + Adrenaline (B),Lignocaine + Adrenaline,lidocaine and epinephrine,drug,yes,"lignocaine=lidocaine, adrenaline=epinephrine"
+226,Linezolid,Linezolid,linezolid,drug,no,
+227,Lithium,Lithium,lithium,drug,no,
+228,Loperamide,Loperamide,loperamide,drug,no,
+229,Lopinavir (A) + Ritonavir (B),Lopinavir + Ritonavir,lopinavir and ritonavir,drug,no,
+230,Lorazepam,Lorazepam,lorazepam,drug,no,
+231,Magnesium sulphate,Magnesium sulphate,magnesium sulfate,drug,no,
+232,Mannitol,Mannitol,mannitol,drug,no,
+233,Measles vaccine,Measles vaccine,measles vaccine,vaccine,yes,US uses MMR; monovalent measles not marketed
+234,Mebendazole,Mebendazole,mebendazole,drug,no,
+235,Medroxyprogesterone acetate,Medroxyprogesterone,medroxyprogesterone,drug,no,
+236,Mefenamic acid,Mefenamic acid,mefenamic acid,drug,no,
+237,Mefloquine,Mefloquine,mefloquine,drug,no,
+238,Meglumine diatrizoate,Meglumine diatrizoate,diatrizoate meglumine,diagnostic,yes,US name diatrizoate meglumine
+239,Melphalan,Melphalan,melphalan,drug,no,
+240,Meropenem,Meropenem,meropenem,drug,no,
+241,Mesna,Mesna,mesna,drug,no,
+242,Metformin,Metformin,metformin,drug,no,
+243,Methotrexate,Methotrexate,methotrexate,drug,no,
+244,Methylergometrine,Methylergometrine,methylergonovine,drug,yes,INN methylergometrine = USAN methylergonovine
+245,Methylprednisolone,Methylprednisolone,methylprednisolone,drug,no,
+246,Methylrosanilinium chloride (Gentian Violet),Gentian violet (Methylrosanilinium),gentian violet,drug,yes,US: gentian violet; mostly unapproved/OTC
+247,Methylthioninium chloride (Methylene blue),Methylene blue (Methylthioninium),methylene blue,drug,yes,INN methylthioninium chloride = methylene blue
+248,Metoclopramide,Metoclopramide,metoclopramide,drug,no,
+249,Metoprolol,Metoprolol,metoprolol,drug,no,
+250,Metronidazole,Metronidazole,metronidazole,drug,no,
+251,Midazolam,Midazolam,midazolam,drug,no,
+252,Mifepristone,Mifepristone,mifepristone,drug,no,
+253,Miltefosine,Miltefosine,miltefosine,drug,no,
+254,Misoprostol,Misoprostol,misoprostol,drug,no,
+255,Montelukast,Montelukast,montelukast,drug,no,
+256,Morphine,Morphine,morphine,drug,no,
+257,Moxifloxacin,Moxifloxacin,moxifloxacin,drug,no,
+258,Mupirocin,Mupirocin,mupirocin,drug,no,
+259,Mycophenolate mofetil,Mycophenolate mofetil,mycophenolate mofetil,drug,no,
+260,N-acetylcysteine,N-acetylcysteine (Acetylcysteine),acetylcysteine,drug,no,
+261,Naloxone,Naloxone,naloxone,drug,no,
+262,Natamycin,Natamycin,natamycin,drug,no,
+263,Neostigmine,Neostigmine,neostigmine,drug,no,
+264,Nevirapine,Nevirapine,nevirapine,drug,no,
+265,Nicotine replacement therapy (NRT),Nicotine replacement therapy,nicotine,drug,yes,NRT gum/patch/lozenge; mostly OTC
+266,Nifedipine,Nifedipine,nifedipine,drug,no,
+267,Nitrofurantoin,Nitrofurantoin,nitrofurantoin,drug,no,
+268,Nitrous oxide,Nitrous oxide,nitrous oxide,gas,no,
+269,Noradrenaline,Noradrenaline,norepinephrine,drug,yes,INN noradrenaline = USAN norepinephrine
+270,Norethisterone,Norethisterone,norethindrone,drug,yes,INN norethisterone = USAN norethindrone
+271,Nystatin,Nystatin,nystatin,drug,no,
+272,Omeprazole,Omeprazole,omeprazole,drug,no,
+273,Ondansetron,Ondansetron,ondansetron,drug,no,
+274,Oral poliomyelitis vaccine,Oral polio vaccine,poliovirus vaccine,vaccine,yes,OPV not used in US; IPV only
+275,Oral rehydration salts,Oral rehydration salts,oral rehydration salts,dialysis_or_iv_fluid,yes,US: OTC electrolyte solutions
+276,Ormeloxifene (Centchroman),Ormeloxifene (Centchroman),ormeloxifene,drug,yes,not marketed in US
+277,Oxaliplatin,Oxaliplatin,oxaliplatin,drug,no,
+278,Oxygen,Oxygen,oxygen,gas,no,
+279,Oxytocin,Oxytocin,oxytocin,drug,no,
+280,Paclitaxel,Paclitaxel,paclitaxel,drug,no,
+281,Pantoprazole,Pantoprazole,pantoprazole,drug,no,
+282,Para- aminosalicylic acid,Para-aminosalicylic acid (PAS),aminosalicylic acid,drug,yes,US: aminosalicylic acid (Paser granules)
+283,Paracetamol,Paracetamol,acetaminophen,drug,yes,INN paracetamol = USAN acetaminophen
+284,Paromomycin,Paromomycin,paromomycin,drug,no,
+285,Peritoneal dialysis solution,Peritoneal dialysis solution,peritoneal dialysis solution,dialysis_or_iv_fluid,no,
+286,Permethrin,Permethrin,permethrin,drug,no,
+287,Pheniramine,Pheniramine,pheniramine,drug,yes,US only in OTC combos (e.g. naphazoline/pheniramine)
+288,Phenobarbitone,Phenobarbitone (Phenobarbital),phenobarbital,drug,yes,phenobarbitone = phenobarbital
+289,Phenoxymethyl penicillin,Phenoxymethyl penicillin,penicillin v,drug,yes,phenoxymethylpenicillin = penicillin V
+290,Phenylephrine,Phenylephrine,phenylephrine,drug,no,
+291,Phenytoin,Phenytoin,phenytoin,drug,no,
+292,Phytomenadione(Vitamin K1),Phytomenadione (Vitamin K1),phytonadione,drug,yes,INN phytomenadione = USAN phytonadione
+293,Pilocarpine,Pilocarpine,pilocarpine,drug,no,
+294,Piperacillin (A) + Tazobactam (B)*,Piperacillin + Tazobactam,piperacillin and tazobactam,drug,no,
+295,Platelet rich plasma/ Platelet concentrates,Platelet concentrates,platelets,blood_product,no,
+296,Podophyllin resin,Podophyllin resin,podophyllin,drug,yes,podophyllin resin not FDA-approved; podofilox is approved alternative
+297,Potassium chloride,Potassium chloride,potassium chloride,drug,no,
+298,Potassium permanganate,Potassium permanganate,potassium permanganate,other_nondrug,yes,not an approved US Rx; skip
+299,Povidone iodine,Povidone iodine,povidone-iodine,drug,no,
+300,Pralidoxime chloride (2-PAM),Pralidoxime chloride,pralidoxime,drug,no,
+301,Praziquantel,Praziquantel,praziquantel,drug,no,
+302,Prednisolone,Prednisolone,prednisolone,drug,no,
+303,Primaquine,Primaquine,primaquine,drug,no,
+304,Procaine Benzylpenicillin,Procaine benzylpenicillin,penicillin g procaine,drug,yes,INN procaine benzylpenicillin = penicillin G procaine
+305,Proparacaine,Proparacaine,proparacaine,drug,yes,INN proxymetacaine; USAN proparacaine
+306,Propofol,Propofol,propofol,drug,no,
+307,Propranolol,Propranolol,propranolol,drug,no,
+308,Protamine Sulphate,Protamine sulphate,protamine sulfate,drug,no,
+309,Pyrazinamide,Pyrazinamide,pyrazinamide,drug,no,
+310,Pyridoxine,Pyridoxine (Vitamin B6),pyridoxine,drug,no,
+311,Quinine,Quinine,quinine,drug,no,
+312,Rabies vaccine,Rabies vaccine,rabies vaccine,vaccine,no,
+313,Raltegravir,Raltegravir,raltegravir,drug,no,
+314,Ramipril,Ramipril,ramipril,drug,no,
+315,Red blood cells/ Packed RBCs,Packed red blood cells,red blood cells,blood_product,no,
+316,Ribavirin,Ribavirin,ribavirin,drug,no,
+317,Riboflavin,Riboflavin (Vitamin B2),riboflavin,drug,yes,US mostly supplement
+318,Rifampicin,Rifampicin,rifampin,drug,yes,INN rifampicin = USAN rifampin
+319,Ringer lactate,Ringer lactate,lactated ringers,dialysis_or_iv_fluid,yes,US: lactated Ringer's injection
+320,Risperidone,Risperidone,risperidone,drug,no,
+321,Ritonavir,Ritonavir,ritonavir,drug,no,
+322,Rituximab,Rituximab,rituximab,drug,no,
+323,Rotavirus vaccine,Rotavirus vaccine,rotavirus vaccine,vaccine,no,
+324,Salbutamol,Salbutamol,albuterol,drug,yes,INN salbutamol = USAN albuterol
+325,Salicylic acid,Salicylic acid,salicylic acid,drug,no,
+326,Sevoflurane,Sevoflurane,sevoflurane,drug,no,
+327,Silver sulphadiazine,Silver sulfadiazine,silver sulfadiazine,drug,no,
+328,Snake Venom Antiserum,Snake venom antiserum,antivenin,immunoglobulin_antiserum,yes,"US products are species-specific (CroFab, Anavip, coral snake antivenin)"
+329,Sodium bicarbonate,Sodium bicarbonate,sodium bicarbonate,drug,no,
+330,Sodium chloride,Sodium chloride,sodium chloride,drug,no,
+331,Sodium nitrite,Sodium nitrite,sodium nitrite,drug,no,
+332,Sodium nitroprusside,Sodium nitroprusside,nitroprusside,drug,yes,US label: nitroprusside sodium
+333,Sodium thiosulphate,Sodium thiosulfate,sodium thiosulfate,drug,no,
+334,Sodium Valproate,Sodium valproate,valproate,drug,yes,US names: valproic acid / divalproex sodium / valproate sodium inj
+335,Sofosbuvir,Sofosbuvir,sofosbuvir,drug,no,
+336,Somatostatin,Somatostatin,octreotide,drug,yes,somatostatin not marketed in US; octreotide is analogue - verify
+337,Spironolactone,Spironolactone,spironolactone,drug,no,
+338,Streptokinase,Streptokinase,streptokinase,drug,yes,not marketed in US
+339,Streptomycin,Streptomycin,streptomycin,drug,no,
+340,Succinylcholine,Succinylcholine,succinylcholine,drug,no,
+341,Sulfasalazine,Sulfasalazine,sulfasalazine,drug,no,
+342,Sumatriptan,Sumatriptan,sumatriptan,drug,no,
+343,Surfactant,Surfactant,poractant alfa,drug,yes,US: poractant alfa / beractant / calfactant; exact product unknown
+344,Tacrolimus,Tacrolimus,tacrolimus,drug,no,
+345,Tamoxifen,Tamoxifen,tamoxifen,drug,no,
+346,Telmisartan,Telmisartan,telmisartan,drug,no,
+347,Temozolomide,Temozolomide,temozolomide,drug,no,
+348,Tenecteplase,Tenecteplase,tenecteplase,drug,no,
+349,Teneligliptin,Teneligliptin,teneligliptin,drug,yes,not marketed in US
+350,Tenofovir (A) + Lamivudine (B),Tenofovir + Lamivudine,lamivudine and tenofovir disoproxil fumarate,drug,yes,US: Cimduo/Temixys; check
+351,Tenofovir (A) + Lamivudine (B) + Dolutegravir (C),Tenofovir + Lamivudine + Dolutegravir,dolutegravir and lamivudine and tenofovir disoproxil fumarate,drug,yes,TLD not US-marketed (PEPFAR tentative approval only)
+352,Tenofovir (A) + Lamivudine (B) + Efavirenz (C),Tenofovir + Lamivudine + Efavirenz,efavirenz and lamivudine and tenofovir disoproxil fumarate,drug,yes,US: Symfi; check
+353,Tenofovir Alafenamide Fumarate (TAF),Tenofovir alafenamide (TAF),tenofovir alafenamide,drug,no,
+354,Tenofovir Disproxil Fumarate (TDF),Tenofovir disoproxil (TDF),tenofovir disoproxil fumarate,drug,no,
+355,Terbinafine,Terbinafine,terbinafine,drug,no,
+356,Tetanus toxoid,Tetanus toxoid,tetanus toxoid,vaccine,yes,US: Td/Tdap products; plain TT limited
+357,Thalidomide,Thalidomide,thalidomide,drug,no,
+358,Thiamine,Thiamine (Vitamin B1),thiamine,drug,no,
+359,Thiopentone,Thiopentone (Thiopental),thiopental,drug,yes,thiopentone = thiopental; not marketed in US
+360,Timolol,Timolol,timolol,drug,no,
+361,Tiotropium,Tiotropium,tiotropium,drug,no,
+362,Tramadol,Tramadol,tramadol,drug,no,
+363,Tranexamic acid,Tranexamic acid,tranexamic acid,drug,no,
+364,Trastuzumab,Trastuzumab,trastuzumab,drug,no,
+365,Trihexyphenidyl,Trihexyphenidyl,trihexyphenidyl,drug,yes,US generic trihexyphenidyl still available but rare; verify
+366,Tropicamide,Tropicamide,tropicamide,drug,no,
+367,"Tuberculin, Purified Protein derivative",Tuberculin PPD,tuberculin purified protein derivative,diagnostic,no,
+368,Valganciclovir,Valganciclovir,valganciclovir,drug,no,
+369,Vancomycin,Vancomycin,vancomycin,drug,no,
+370,Vecuronium,Vecuronium,vecuronium,drug,no,
+371,Verapamil,Verapamil,verapamil,drug,no,
+372,Vinblastine,Vinblastine,vinblastine,drug,no,
+373,Vincristine,Vincristine,vincristine,drug,no,
+374,Vitamin A,Vitamin A,vitamin a,drug,yes,US: vitamin A palmitate (Aquasol A); mostly supplement
+375,Warfarin,Warfarin,warfarin,drug,no,
+376,Water for Injection,Water for injection,sterile water,dialysis_or_iv_fluid,yes,US: sterile water for injection
+377,Whole blood,Whole blood,whole blood,blood_product,no,
+378,Xylometazoline,Xylometazoline,xylometazoline,drug,yes,not marketed in US (oxymetazoline is US equivalent)
+379,Zidovudine,Zidovudine,zidovudine,drug,no,
+380,Zidovudine (A) + Lamivudine (B),Zidovudine + Lamivudine,lamivudine and zidovudine,drug,yes,US order lamivudine and zidovudine (Combivir)
+381,Zidovudine (A) + Lamivudine (B) + Nevirapine (C),Zidovudine + Lamivudine + Nevirapine,lamivudine and nevirapine and zidovudine,drug,yes,not US-marketed fixed-dose combo
+382,Zinc Sulphate,Zinc sulphate,zinc sulfate,drug,no,
+383,Zoledronic acid,Zoledronic acid,zoledronic acid,drug,no,
+384,Zolpidem,Zolpidem,zolpidem,drug,no,
