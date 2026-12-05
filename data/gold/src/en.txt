@@ -1,0 +1,150 @@
+# Gold explanations, English. One block per chunk: "=== <chunk_id>" then the body.
+# The closing line is added by scripts/build_gold.py. Lines starting with "#" are comments.
+
+=== aspirin.directions.0
+Drink a full glass of water with each dose. Adults and children 12 years and over take 4 to 8 chewable tablets every 4 hours. Do not take more than 48 tablets in 24 hours, unless a doctor tells you to. For children under 12 years, ask a doctor.
+
+=== aspirin.do_not_use.0
+Do not use Aspirin if you have ever had an allergic reaction to any other medicine for pain or fever. Also do not use it for at least 7 days after having your tonsils taken out or after surgery in the mouth, unless a doctor tells you to.
+
+=== aspirin.stop_use.0
+Stop using Aspirin and ask a doctor if you have an allergic reaction. Get medical help right away.
+Also stop and ask a doctor if you see signs of bleeding in the stomach. These are feeling faint, vomiting blood, bloody or black stools, or stomach pain that does not get better.
+Stop and ask a doctor if pain gets worse or lasts more than 10 days, or if fever gets worse or lasts more than 3 days. Do the same if there is redness or swelling, if new symptoms appear, or if your ears ring or you lose hearing. These could be signs of a serious problem.
+
+=== aspirin.pregnancy_breastfeeding.0
+If you are pregnant or breast-feeding, ask a health professional before using Aspirin. It is especially important not to use Aspirin from 20 weeks of pregnancy onward, unless a doctor clearly tells you to. It may cause problems for the unborn baby or problems during delivery.
+
+=== aspirin.otc_warnings.0
+Children and teenagers who have chicken pox or flu-like symptoms, or are getting better from them, should not use this medicine. If behaviour changes along with nausea and vomiting while using it, see a doctor. This could be an early sign of Reye's syndrome, a rare but serious illness.
+Aspirin may cause a severe allergic reaction. Signs include hives, a swollen face, wheezing (asthma) and shock.
+This medicine contains an NSAID, which may cause severe bleeding in the stomach. The chance is higher if you are 60 or older, have had stomach ulcers or bleeding problems, or take a blood thinner or a steroid medicine. It is also higher if you take other NSAIDs (aspirin, ibuprofen, naproxen or others). It is higher too if you have 3 or more alcoholic drinks every day while using it, or take more or for longer than directed.
+
+=== benzoyl_peroxide.when_using.0
+While using Benzoyl peroxide, avoid too much sun and use a sunscreen. Keep it away from your eyes, eyelids, lips, mouth and the moist inner linings of the body (mucous membranes). Keep it off your hair and coloured cloth, because it may bleach them.
+Your skin may get irritated. It may turn red, burn, itch, peel or possibly swell. Using it less often, or a lower strength, may reduce this. Irritation and dryness are more likely if you use another acne medicine on your skin at the same time. If irritation happens, use only one acne medicine on your skin at a time.
+
+=== lignocaine.directions.0
+Before the first use, prime the spray pump. Before sex, apply 3 or more sprays, but not more than 10, to the head and shaft of the penis, or use it as a doctor tells you. Do not use more than 24 sprays in 24 hours. Wait until all of the spray is absorbed. Wash it off after sex.
+
+=== povidone_iodine.do_not_use.0
+Do not use Povidone iodine in the eyes. Do not put it on large areas of the body for longer than 1 week, unless a doctor tells you to.
+
+=== povidone_iodine.directions.0
+First clean the affected area. Put a small amount of Povidone iodine on it 1 to 3 times a day. You may cover it with a sterile (germ-free) bandage. If you cover it, let the medicine dry first.
+
+=== xylometazoline.otc_warnings.0
+Stop using Xylometazoline and ask a doctor if you feel nervous or dizzy, or have sleep problems. Also stop and ask a doctor if pain, a blocked nose or cough gets worse or lasts more than 7 days. Do the same if fever gets worse or lasts more than 3 days, or if new symptoms appear.
+Keep it out of reach of children. If someone takes too much, get medical help or call a poison control centre right away. If you are pregnant or breast-feeding, ask a health professional before use.
+
+=== escitalopram.boxed_warning.0
+This is the label's most serious warning. In short studies, antidepressant medicines raised the risk of suicidal thoughts and actions in children, teenagers and young adults. Anyone taking an antidepressant should be watched closely for their condition getting worse and for new suicidal thoughts or actions. Escitalopram oral solution is not approved for children under 7 years of age.
+
+=== etoposide.boxed_warning.0
+This is the label's most serious warning. Etoposide should be given only under the care of a doctor who has experience with cancer medicines. It can cause a severe drop in the blood cells made by the bone marrow (myelosuppression). This can lead to infection or bleeding.
+
+=== mefenamic_acid.boxed_warning.0
+This is the label's most serious warning. Mefenamic acid is an NSAID, a type of pain medicine. NSAIDs raise the risk of serious blood clot problems in the heart and blood vessels, such as heart attack and stroke, which can be deadly. This risk may start early in treatment and may grow the longer you use it. Mefenamic acid must not be used around heart bypass surgery (CABG).
+NSAIDs also raise the risk of serious problems in the stomach and intestines, such as bleeding, ulcers and tears, which can be deadly. These can happen at any time, without warning signs. Older people, and people who have had stomach ulcers or stomach bleeding before, are at greater risk.
+
+=== ramipril.boxed_warning.0
+This is the label's most serious warning, about harm to an unborn baby. When pregnancy is found, Ramipril should be stopped as soon as possible. Medicines that act on the renin-angiotensin system, a system in the body that controls blood pressure, can injure or kill a baby growing in the womb.
+
+=== sofosbuvir.boxed_warning.0
+This is the label's most serious warning. It is about hepatitis B becoming active again in people who have both hepatitis C and hepatitis B. Everyone should be tested for current or past hepatitis B infection before starting Sofosbuvir.
+In some people with both infections, hepatitis B became active again during or after hepatitis C treatment, when they were not getting hepatitis B medicine. Some of these cases led to sudden severe hepatitis, liver failure and death. The doctor should watch for hepatitis flare-ups during and after treatment, and treat hepatitis B if needed.
+
+=== tenofovir_lamivudine.boxed_warning.0
+This is the label's most serious warning. In people who have both hepatitis B and HIV, hepatitis B has suddenly become much worse after they stopped taking lamivudine or tenofovir, the medicines in Tenofovir + Lamivudine. In these people, the doctor should check the liver closely and may start hepatitis B treatment if needed.
+
+=== amitriptyline.contraindications.0
+Do not take Amitriptyline if you have had an allergic reaction to it before. It should not be taken together with monoamine oxidase inhibitors (MAO inhibitors). Taking both at the same time has caused very high fever, severe fits (convulsions) and deaths. When changing from an MAO inhibitor to Amitriptyline, at least 14 days should pass after the MAO inhibitor is stopped. Amitriptyline should then be started carefully, raising the dose slowly.
+It should not be taken with cisapride, because this may change the heart rhythm and cause an irregular heartbeat. It is not recommended in the early recovery period after a heart attack.
+
+=== amoxicillin_clavulanic_acid.contraindications.0
+Do not take Amoxicillin + Clavulanic acid if you have ever had a serious allergic reaction to it, or to other beta-lactam antibiotics such as penicillins or cephalosporins. Serious reactions include anaphylaxis (a sudden, severe allergic reaction) and Stevens-Johnson syndrome (a severe skin reaction).
+Also do not take it if this medicine has caused you cholestatic jaundice (yellow skin or eyes because bile could not flow) or liver problems in the past.
+
+=== chloroquine.contraindications.0
+Do not use Chloroquine for anything other than sudden (acute) malaria if you have changes in the retina (the back of the eye). The same applies to changes in your field of vision, from any cause. Do not use it if you are allergic to 4-aminoquinoline medicines.
+
+=== medroxyprogesterone.contraindications.0
+Do not take Medroxyprogesterone if you have abnormal bleeding from the vagina with no known cause. Do not take it if you have, may have, or had breast cancer, or a tumour that depends on estrogen or progesterone.
+Do not take it if you have, or had, a blood clot in the legs or lungs (DVT or PE). The same goes for a clot in the arteries, such as a stroke or heart attack. Do not take it after a severe allergic reaction or swelling (angioedema) to it. Do not take it if you have liver disease, or if you are or may be pregnant.
+
+=== ramipril.contraindications.0
+Do not take Ramipril if you have had angioedema (sudden swelling of the face, lips, tongue or throat) while taking any ACE inhibitor. Also do not take it if you have angioedema that runs in the family or has no known cause. Do not take it if you are allergic to Ramipril or to any other ACE inhibitor, the group of medicines it belongs to.
+
+=== mefenamic_acid.contraindications.0
+Do not take Mefenamic acid if you are allergic to it or anything in it, such as a severe allergic reaction or a serious skin reaction. Do not take it if you have had asthma, hives or another allergic reaction after taking aspirin or other NSAIDs. Severe allergic reactions to NSAIDs, sometimes deadly, have happened in such people. It must not be used around heart bypass surgery (CABG).
+
+=== artemether_lumefantrine.dosage.0
+Artemether + Lumefantrine is taken over 3 days, 6 doses in total. Take the first dose, then the second dose 8 hours later. Then take a dose in the morning and in the evening for the next 2 days.
+Adults weighing 35 kg or more take 4 tablets per dose. For children, the number of tablets per dose depends on body weight. From 5 kg to under 15 kg, 1 tablet. From 15 kg to under 25 kg, 2 tablets. From 25 kg to under 35 kg, 3 tablets. From 35 kg and over, 4 tablets.
+Take the tablets with food. The tablets may be crushed and mixed with 1 to 2 teaspoons of water just before taking, also for children. People with malaria often do not feel like eating, but should go back to normal meals as soon as they can, because food helps the body take up the medicine.
+
+=== chloroquine.dosage.0
+Chloroquine doses are often given as the amount of chloroquine base. A 250 mg tablet of chloroquine phosphate has 150 mg of base, and a 500 mg tablet has 300 mg of base. For babies and children, the dose is best worked out from body weight.
+To prevent malaria, the adult dose is 500 mg (300 mg base) once a week, on exactly the same day each week. The child dose is 5 mg of base per kg of body weight, once a week, on exactly the same day each week. A child's dose should never be more than the adult dose, whatever the child weighs. If possible, start the medicine 2 weeks before you could be exposed to malaria.
+
+=== escitalopram.dosage.0
+For depression (major depressive disorder) in adults and in children 12 years and older, the starting dose of Escitalopram is 10 mg once a day. The usual dose is also 10 mg once a day, and the most is 20 mg once a day. In a study, 20 mg did not work better than 10 mg.
+Take it once a day, morning or evening, with or without food. For older people and people with liver problems, the usual dose is 10 mg once a day. The doctor may raise the dose up to the 20 mg maximum, after at least 1 week. When stopping Escitalopram, the dose should be lowered slowly when possible.
+
+=== mebendazole.dosage.0
+For people 1 year of age and older, the dose is 1 chewable tablet of Mebendazole 500 mg, taken only once. Chew the tablet fully before swallowing. Do not swallow it whole.
+If chewing is hard, put about 2 mL to 3 mL of drinking water on a spoon and place the tablet in it. Within 2 minutes the tablet soaks up the water and turns soft, so it can be swallowed. It can be taken with or without food.
+
+=== mefenamic_acid.dosage.0
+For mild to moderate pain in adults and teenagers 14 years and older, Mefenamic acid is taken as 500 mg by mouth at first. Then 250 mg every 6 hours if needed. For period pain (primary dysmenorrhea), the dose is 500 mg first, then 250 mg every 6 hours. Start when the bleeding and other symptoms begin.
+Use the lowest dose that works, for the shortest time. The doctor weighs the benefits and risks before choosing this medicine, and may change the dose and how often you take it after seeing how you respond.
+
+=== ramipril.dosage.0
+For high blood pressure, the starting dose of Ramipril is 2.5 mg once a day for people not taking a diuretic (water tablet). The doctor adjusts the dose based on your blood pressure after 2 to 4 weeks. The usual dose is 2.5 mg to 20 mg a day, taken at one time or split into 2 equal doses. In some people taking it once a day, the effect may fade before the next dose, and the doctor may raise the dose or give it twice a day.
+The label also gives another plan. It starts with 2.5 mg twice a day. If blood pressure drops too low, the dose is lowered to 1.25 mg twice a day. It is then raised, as tolerated, toward 5 mg twice a day, with increases about 3 weeks apart.
+
+=== mifepristone.dosage.0
+Take Mifepristone once a day by mouth with a meal, as a single daily dose. Swallow the tablet whole. Do not split, crush or chew it.
+The starting dose is 300 mg once a day. Depending on how you respond, the doctor may raise it in steps of 300 mg, up to 1200 mg once a day at most. The dose should not go over 20 mg/kg of body weight a day. With kidney problems, or mild to moderate liver problems, it should not go over 600 mg once a day. Do not use it with severe liver problems. With strong CYP3A inhibitors (some other medicines), it should not go over 900 mg once a day.
+Women who could become pregnant need a negative pregnancy test before starting, and again if treatment stops for more than 14 days.
+
+=== nystatin.side_effects.0
+Nystatin is usually well tolerated, even when used for a long time. Irritation in the mouth and allergy-type sensitivity have been reported. Other effects include diarrhea (with 1 case of bloody diarrhea), nausea, vomiting and stomach upset.
+A skin rash, including hives, has been reported rarely. Stevens-Johnson syndrome, a severe skin reaction, has been reported very rarely. A fast heartbeat, tight airways (bronchospasm), a swollen face and muscle pain have also been reported.
+
+=== sofosbuvir.side_effects.2
+When Sofosbuvir was used with ribavirin, the most common side effects, seen in at least 20% of people, were tiredness and headache. When it was used with peginterferon alfa and ribavirin, the most common ones (at least 20%) were tiredness, headache, nausea, trouble sleeping and anemia (low red blood cells).
+
+=== artemether_lumefantrine.uses.0
+Artemether + Lumefantrine treats sudden, uncomplicated malaria caused by Plasmodium falciparum (P. falciparum), a type of malaria parasite. It is for patients 2 months of age and older who weigh 5 kg or more. It has been shown to work in areas where chloroquine resistance has been reported.
+It is not approved for severe or complicated malaria. It is not approved to prevent malaria. It combines artemether and lumefantrine, which are both malaria medicines.
+
+=== tenofovir_lamivudine.uses.0
+Tenofovir + Lamivudine is used with other HIV medicines to treat HIV infection (human immunodeficiency virus type 1). It is for adults and children who weigh at least 35 kg. It combines 2 medicines, lamivudine and tenofovir disoproxil fumarate, which both belong to the same group of HIV medicines.
+
+=== mebendazole.warnings.0
+Fits (convulsions) have been reported in babies under 1 year of age who took Mebendazole.
+At higher doses, or when used for longer than recommended, a large drop in white blood cells (neutropenia and agranulocytosis) has been reported with Mebendazole. In these cases, the doctor should check blood counts.
+Avoid taking Mebendazole together with metronidazole. Severe skin reactions (Stevens-Johnson syndrome and toxic epidermal necrolysis) have been reported when they are taken together.
+
+=== amoxicillin_clavulanic_acid.warnings.0
+Serious allergic reactions, sometimes deadly, have been reported with beta-lactam antibiotics, including Amoxicillin + Clavulanic acid. They are more likely in people who have had an allergy to penicillin or to many other things. If an allergic reaction happens, the medicine should be stopped and the reaction treated. It should also be stopped if a rash keeps spreading.
+It should be stopped if there are signs of hepatitis (swelling of the liver). The doctor may check liver tests in people with liver problems, and should check anyone who gets diarrhea.
+People with mononucleosis (glandular fever) who take this medicine get a skin rash, so they should avoid it.
+
+=== medroxyprogesterone.pregnancy.0
+Medroxyprogesterone should not be used during pregnancy. In babies whose mothers took it in the first trimester (early pregnancy), there may be a higher risk of some problems of the genitals. These are the urine opening being in the wrong place on the penis (hypospadias), an enlarged clitoris and joined labia. But it has not been clearly shown that Medroxyprogesterone causes these problems.
+
+=== mefenamic_acid.pregnancy.0
+NSAIDs, including Mefenamic acid, can harm an unborn baby. They can make a blood vessel near the baby's heart (the ductus arteriosus) close too early. They can also harm the baby's kidneys, which can lead to too little fluid around the baby (oligohydramnios) and sometimes kidney problems in the newborn.
+Because of these risks, the dose and length of use of Mefenamic acid should be limited between about 20 and 30 weeks of pregnancy. It should be avoided from about 30 weeks of pregnancy onward. Data on other risks in the first and second trimesters are not clear.
+
+=== amitriptyline.children.0
+There is little experience with Amitriptyline in children, so it is not recommended for patients under 12 years of age. Its safety and how well it works have not been shown in children. Anyone thinking of giving it to a child or teenager must weigh the possible risks against the medical need.
+
+=== chloroquine.overdose.0
+Chloroquine is taken up by the body very fast and completely. Too much Chloroquine can be deadly. As little as 1 g may be deadly for a child. Signs of poisoning can start within minutes.
+Signs of overdose may include nausea, vomiting, headache, drowsiness, vision problems, collapse of the heart and blood circulation, fits (convulsions) and low potassium. Serious heart rhythm problems may follow, and then sudden breathing and heart arrest, which can be deadly. Get medical help right away, because these effects can appear soon after the overdose.
+
+=== nystatin.overdose.0
+Taking Nystatin by mouth in doses above 5 million units a day has caused nausea and stomach upset. No serious poisoning effects or new infections (superinfections) have been reported.
