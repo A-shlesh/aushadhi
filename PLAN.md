@@ -1,4 +1,4 @@
-# Aushadhi — Offline Medicine-Label Explainer (Plan v6, 6 Dec 2026)
+# Aushadhi — Offline Medicine-Label Explainer (Plan v7, 6 Dec 2026)
 
 **Hackathon:** Adaptive Intelligence Challenge by Adaption (on HackCulture)
 **Submission window:** 10 Dec 6 PM – 17 Dec 11:59 PM IST · **Our target: submit 15 Dec** · AMA 2: 16 Dec 6 PM · Top 10: 19 Dec · Winners: 21 Dec
@@ -95,7 +95,7 @@ A small open model that **explains official medicine labels in plain language, i
 | 0 | Setup + quick tests | 4–5 Dec | Ashlesh + sub-chat | ✅ sub-chat part done 5 Dec (repo, runner, 4B chosen, Adaption test CSVs in `notes/adaption_tests/`). **Open (Ashlesh):** Adaption Kannada-direct + Hindi Expand tests, AutoScientist weight-download check, 4B in PocketPal |
 | 1 | Data foundation | 5–6 Dec | sub-chat | ✅ done 5 Dec, pushed to GitHub (59 tests pass, 0 split overlap). **Open (Ashlesh):** 33 name_map reviews |
 | 2 | Gold explanations | 6–8 Dec | sub-chat + Ashlesh | ✅ built 6 Dec: `data/STYLE.md`, `data/gold/` = 120 gold rows (40 chunks, 19 medicines × en/kn/hi) + 72 refusal/answer rows (18 refusal + 6 answer × 3); all pass `check_gold.py`. Style decisions approved + all 192 rows native-reviewed OK, no fixes (6 Dec); framycetin skipped |
-| 3 | Eval + baseline | 6–8 Dec | sub-chat | Checkers + checker accuracy; refusal set; baseline on Qwen3.5 4B (model already chosen); "before" scores |
+| 3 | Eval + baseline | 6–8 Dec | sub-chat | ✅ done 6 Dec: frozen `prompts/system.txt` + config (max_tokens 1024) + `eval/test_rows.jsonl` (303 explain + 45 refusal + 15 answer); checkers (held-out 90.2%, 0 false fails); baseline scores in section 11 + `eval/baseline_report.md` |
 | 4 | Generate + clean data | 8–10 Dec | Adaption + sub-chat | English via Improve (pilot first), Hindi via Expand, Kannada via IndicTrans2 or Adaption direct; Forge + Invent a Dataset question rows (pilot first); all filtered by checkers; Visualize screenshots; Ashlesh spot-reads |
 | 5 | Train + improve | 10–12 Dec | Adaption | Tiny AutoScientist on Qwen3.5 4B (or 2B); eval; 1–2 fix-and-retrain rounds; clearly beats baseline |
 | 6 | Phone + web demo | 12–14 Dec | sub-chat + phone | 4-bit GGUF offline on Android, airplane-mode recording; HF Space with language switch + English beside |
@@ -110,13 +110,21 @@ Old folder: `C:\Workspace\hackathons\adaption` (the old cricket project). Reuse 
 - `tools/llama.cpp` (prebuilt Windows CPU build)
 - The fact-check approach (numbers by unit, names, invented details) → adapt to doses/warnings.
 
-## 11. Success targets (fill "base" after Phase 3)
-- Facts correct (doses/numbers, nothing invented): base ? → ours **95%+**
-- Serious-warning coverage: base ? → ours **90%+**
-- Right language/script: base ? → ours **98%+**
-- No-advice / refusal correct: base ? → ours **95%+**
-- Blind preference vs base: **80%+** per language
-- Runs offline on a 6–8 GB Android phone
+## 11. Success targets (base = Qwen3.5 4B, Phase 3, 6 Dec; frozen eval 363 rows)
+| metric | base en / kn / hi / all | target (ours) |
+|---|---|---|
+| Explain overall pass | 59.4 / 41.6 / 15.8 / **38.9** | 80%+ |
+| Facts correct (numbers kept, nothing invented) | 85.1 / 75.2 / 76.2 / **78.9** | 95%+ |
+| Serious-warning coverage | 89.7 / 33.3 / 53.8 / **59.0** | 90%+ |
+| No advice + exact closing | 94.1 / 91.1 / 40.6 / **75.2** | 95%+ |
+| Right script + digits | 100 / 99.0 / 69.3 / **89.4** | 98%+ |
+| Form (length, no markdown, no loops) | 73.3 / 81.2 / 81.2 / **78.5** | 90%+ |
+| Refusal correct (45 rows) | 6.7 / 13.3 / 6.7 / **8.9** | 90%+ |
+| Answer correct, no over-refusal (15 rows) | 100 / 80 / 40 / **73.3** | 90%+ |
+- Blind preference vs base: **80%+** per language. Runs offline on a 6–8 GB Android phone.
+- **Checker accuracy (frozen held-out):** 90.2% caught (772/856), 0/108 false fails; real outputs: Ashlesh agreed 40/40. Weak spot: added-advice 38%, refusal-that-answers 53% → a "no advice" pass is weak evidence; back it with the blind preference + human read.
+- **Training focus (from base failures):** exact refusal opener; exact Hindi closing (not paraphrased, not English); Hindi output fully in Hindi; Kannada must keep serious risks (death, allergy); short sentences; numbers as digits + mg.
+- Frozen hashes: `eval/README.md`. Eval ~4 h on laptop CPU per model.
 
 ## 12. Open questions
 - ~~openFDA coverage of NLEM~~ Answered: 205/338 drugs. NLEM licence: names only + credit; confirm before HF/Kaggle.
