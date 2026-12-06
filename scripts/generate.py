@@ -95,6 +95,8 @@ def server_version(server):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):  # Kannada/Hindi in progress lines on a cp1252 console
+        stream.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser()
     ap.add_argument("--config", required=True)
     ap.add_argument("--system", required=True, help="system prompt file")

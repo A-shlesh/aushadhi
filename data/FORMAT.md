@@ -1,4 +1,4 @@
-# Data format (input format is a DRAFT, frozen in Phase 3)
+# Data format (input format FROZEN in Phase 3, 6 Dec 2026)
 
 ## Section rows: `data/inputs/sections_all.jsonl`
 
@@ -86,10 +86,19 @@ By medicine, never by section. Medicines that share a US name or label are one g
 `data/test_sections.jsonl` and `data/seed_sections.jsonl` hold the first chunk of each section of those
 medicines; `data/inputs/train_pool.jsonl` holds every chunk of the train medicines.
 
-## User message (DRAFT)
+## User message and system prompt (FROZEN, Phase 3)
 
-Each training/eval row is one chat turn: a **system prompt** (instructions, written in Phase 3) and a **user
-message** built by code from a section row. The user message holds data only, no instructions:
+Each training/eval/app row is one chat turn: the **system prompt** `prompts/system.txt` and a **user message** built
+by code from a section row. Both files are frozen; do not edit them (their sha256 is recorded in `eval/README.md` and
+in every prediction `.meta.json`):
+
+| file | sha256 |
+|---|---|
+| `prompts/system.txt` | `58204e2000dfc6328db2950d436b278d3b7428499193980e7195398684897fad` |
+| `scripts/user_message.py` | `6e83d61730200288c8df306ce70c534bec2316f0908def1c8e1a1a611475e78a` |
+
+The system prompt states the STYLE.md rules as rules plus the exact closing and refusal sentences; it holds no
+example explanations, no gold text and no word lists. The user message holds data only, no instructions:
 
 ```
 Language: <English | Kannada | Hindi>
