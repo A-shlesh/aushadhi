@@ -62,5 +62,6 @@ the checkers were not changed after it.
 * **Script:** Latin words that are also label words are allowed in runs of at most 2 (drug-class names such as
   "ACE inhibitor"); a short English phrase made of label words can pass.
 * Gold rows are short, clean and in-style; real model outputs fail in messier ways. The real-output review
-  (`notes/review/checker_real.csv`, about 40 baseline outputs marked agree/disagree by the native reviewer) checks
-  that.
+  (`notes/review/checker_real.csv`, 40 baseline outputs marked agree/disagree by the native reviewer) checks
+  that. Result: the reviewer agreed with all 40 verdicts (en 14/14, kn 13/13, hi 13/13; checker pass 17/17, fail
+  23/23). The sample has few advice-style outputs, so it does not test the weak advice patterns much.
