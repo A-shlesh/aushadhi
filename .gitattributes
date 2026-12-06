@@ -1,0 +1,5 @@
+# frozen files: keep LF so their sha256 does not change on checkout
+prompts/*.txt text eol=lf
+eval/*.jsonl text eol=lf
+eval/src/* text eol=lf
+scripts/user_message.py text eol=lf
