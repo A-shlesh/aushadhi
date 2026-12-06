@@ -123,8 +123,18 @@ def match_rows(name, secs, gold):
     by_prompt = {norm(full_prompt(secs[c], in_lang)): c for c in CHUNKS}
     by_user = {norm(user_message(secs[c], in_lang)): c for c in CHUNKS}
     by_user_tgt = {norm(user_message(secs[c], lang)): c for c in CHUNKS}
+    by_med_sec = {(user_message(secs[c], in_lang).split("\n")[1], secs[c]["section_title"]): c for c in CHUNKS}
     out = []
     for r in rows:
+        tl = (r.get("target_language") or "").strip().lower()
+        if tl == "original":  # Expand keeps the source rows: only check they are unchanged
+            p = norm(r.get("prompt"))
+            c = by_prompt.get(p)
+            out.append({"chunk": None, "original": True, "lang": in_lang, "prompt_changed": c is None,
+                        "orig_completion_same": c is not None and norm(r.get("completion")) ==
+                        norm(gold[(c, "en")]["completion"]), "prompt_col": "prompt", "out_col": None,
+                        "output": "", "columns": list(r.keys())})
+            continue
         pcols = [k for k in r if "prompt" in k.lower()]
         chunk, changed, pcol = None, True, None
         for k in pcols:
@@ -141,6 +151,24 @@ def match_rows(name, secs, gold):
                         break
                 if chunk:
                     break
+        if chunk is None:  # system prompt translated: find the chunk by the Medicine + Section lines
+            for k in pcols:
+                med = re.search(r"(?m)^Medicine: .*$", r[k] or "")
+                sec = re.search(r"(?m)^Section: (.*)$", r[k] or "")
+                if med and sec and (med.group(0).strip(), sec.group(1).strip()) in by_med_sec:
+                    chunk, pcol = by_med_sec[(med.group(0).strip(), sec.group(1).strip())], k
+                    break
+        if chunk is None:  # user message translated too: find the chunk by its Latin medicine name in the output
+            hits = [c for c in CHUNKS if secs[c]["name_in"].split(" (")[0].lower() in
+                    " ".join(r.get(k) or "" for k in r).lower()]
+            sec_hint = {c for c in hits if secs[c]["section_title"] in " ".join(r.get(k) or "" for k in r)}
+            hits = sorted(sec_hint) or hits
+            if len(hits) == 1:
+                chunk, pcol = hits[0], (pcols[0] if pcols else None)
+            elif hits:  # same medicine, several chunks: leave for elimination below
+                r["_cands"] = hits
+        user_intact = bool(chunk) and norm(user_message(secs[chunk], in_lang)) in norm(r.get(pcol) or "")
+        system_kept = bool(chunk) and norm(r.get(pcol) or "").startswith(norm(system_text()))
         cand = [k for k in pick_output(r, lang) if (r.get(k) or "").strip()]
         outc = None
         script = re.compile(r"[ಀ-೿]") if lang == "kn" else re.compile(r"[ऀ-ॿ]")
@@ -149,8 +177,15 @@ def match_rows(name, secs, gold):
                 outc = k
                 break
         out.append({"chunk": chunk, "lang": lang, "prompt_changed": changed, "prompt_col": pcol,
+                    "user_msg_intact": user_intact, "system_kept": system_kept,
                     "out_col": outc, "output": (r.get(outc) or "").replace("\r\n", "\n").strip() if outc else "",
                     "columns": list(r.keys())})
+    # elimination: one unmatched translated row and one unused chunk -> pair them (flagged)
+    left = [x for x in out if not x["chunk"] and not x.get("original")]
+    unused = [c for c in CHUNKS if c not in {x["chunk"] for x in out}]
+    if len(left) == 1 and len(unused) == 1 and left[0]["out_col"]:
+        left[0]["chunk"], left[0]["by_elimination"] = unused[0], True
+        print(f"   (matched {unused[0]} by elimination; check by eye)")
     return out
 
 
@@ -192,17 +227,25 @@ def score(write=True):
             if not x["chunk"]:
                 continue
             res.append({"chunk": x["chunk"], "output": x["output"], "check": score_one(x["chunk"], lang, x["output"], secs),
-                        "extra": extras(x["output"], lang), "prompt_changed": x["prompt_changed"]})
+                        "extra": extras(x["output"], lang), "prompt_changed": x["prompt_changed"], "by_elimination": x.get("by_elimination", False)})
         for c in sorted({r["chunk"] for r in res}):
             g = gold[(c, lang)]["completion"]
             gres.append({"chunk": c, "output": g, "check": score_one(c, lang, g, secs), "extra": extras(g, lang)})
-        report[name] = {"export_rows": len(m), "matched": len(res), "unmatched": sum(1 for x in m if not x["chunk"]),
-                        "prompts_changed": sum(x["prompt_changed"] for x in m),
+        report[name] = {"export_rows": len(m), "matched": len(res), "unmatched": sum(1 for x in m if not x["chunk"] and not x.get("original")),
+                        "prompts_changed": sum(x["prompt_changed"] for x in m if not x.get("original")),
+                        "original_rows": sum(1 for x in m if x.get("original")),
+                        "original_rows_unchanged": sum(1 for x in m if x.get("original") and not x["prompt_changed"]
+                                                       and x["orig_completion_same"]),
+                        "user_msg_intact": sum(1 for x in m if x.get("user_msg_intact")),
+                        "system_prompt_kept": sum(1 for x in m if x.get("system_kept")),
                         "no_output_col": sum(1 for x in m if not x["out_col"]),
                         "columns": m[0]["columns"] if m else [], "out_col": Counter(x["out_col"] for x in m),
                         "adaption": summarize(res), "gold": summarize(gres), "rows": res,
                         "gold_rows": {r["chunk"]: r for r in gres}}
-        print(f"\n== {name}: {len(m)} export rows, {len(res)} matched, prompts changed {report[name]['prompts_changed']}, "
+        print(f"\n== {name}: {len(m)} export rows, {len(res)} matched, " + ", ".join(
+            f"{k} {report[name][k]}" for k in ("unmatched", "prompts_changed", "original_rows",
+                                               "original_rows_unchanged", "user_msg_intact", "system_prompt_kept"))
+              + ", "
               f"output col {dict(report[name]['out_col'])}")
         print(f"   columns: {report[name]['columns']}")
         for who in ("adaption", "gold"):
@@ -227,7 +270,8 @@ def sheet():
     L = [f"<!doctype html><meta charset='utf-8'><title>Adaption language test</title><style>{css}</style>",
          "<h1>Adaption language test: side by side</h1>",
          "<p>Score each Adaption row 1-5 for naturalness (5 = reads like our gold / a pharmacist; 1 = unusable). "
-         "Send back: run, row number, score (e.g. <code>kn 1 4</code>).</p>"]
+         "Pick a score in the last column, then press <b>Copy my scores</b> at the bottom and paste them in the chat. "
+         "Checker notes: Hindi '24 घंटों' and 'HIV-1 / type 1' fails are checker false fails (frozen checker).</p>"]
     for name, rep in report.items():
         lang = FILES[name][2]
         L.append(f"<h2>{name} ({rep['matched']} rows)</h2><p>Adaption: {html.escape(str(rep['adaption']))}<br>"
@@ -245,9 +289,14 @@ def sheet():
             L.append(f"<tr><td class='n'>{i}</td><td class='lab'><b>{html.escape(sec['name_in'])} · "
                      f"{html.escape(sec['section_title'])}</b>\n{html.escape(sec['text'])}</td>"
                      f"<td>{html.escape(g['output'])}{verdict(g)}</td>"
-                     f"<td>{html.escape(r['output'])}{verdict(r)}<small>{r['extra']['words']} words</small></td>"
-                     f"<td></td></tr>")
+                     f"<td>{html.escape(r['output'])}{verdict(r)}<small>{r['extra']['words']} words{' · matched by elimination' if r.get('by_elimination') else ''}</small></td>"
+                     f"<td><select data-k='{name} {i}'><option></option>" + "".join(f"<option>{v}</option>" for v in range(1, 6))
+                     + "</select></td></tr>")
         L.append("</table>")
+    L.append("<h2>Done?</h2><button onclick=\"const t=[...document.querySelectorAll('select')].map(s=>s.dataset.k+' '+"
+             "(s.value||'-')).join('\n');document.getElementById('o').value=t;navigator.clipboard&&"
+             "navigator.clipboard.writeText(t)\">Copy my scores</button><br><textarea id='o' rows='12' cols='40'>"
+             "</textarea><p>Paste the copied scores back into the chat.</p>")
     os.makedirs(REVIEW, exist_ok=True)
     p = os.path.join(REVIEW, "lang_test.html")
     with open(p, "w", encoding="utf-8") as f:
