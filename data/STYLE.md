@@ -4,7 +4,7 @@ Rules for every explanation the model writes: gold rows (Phase 2), generated tra
 output (eval). `scripts/check_gold.py` checks the rules marked **[checked]**. Rules only; this file holds no example
 explanations, and none of it goes into the system prompt as examples.
 
-## Decisions for Ashlesh (judgement calls, my choice in bold)
+## Decisions (judgement calls, approved by Ashlesh on 6 Dec 2026)
 1. **Medicine names in Kannada/Hindi: native script first, Latin name in brackets on first mention, native script
    after that.** E.g. the pattern `<name in Kannada script> (<Latin name>)`. Why: the strip and the box print the
    Latin name, so the reader can match it; the sentence still reads naturally in their script. Other medicines named
