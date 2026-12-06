@@ -1,4 +1,4 @@
-# Aushadhi — Offline Medicine-Label Explainer (Plan v7, 6 Dec 2026)
+# Aushadhi — Offline Medicine-Label Explainer (Plan v8, 6 Dec 2026)
 
 **Hackathon:** Adaptive Intelligence Challenge by Adaption (on HackCulture)
 **Submission window:** 10 Dec 6 PM – 17 Dec 11:59 PM IST · **Our target: submit 15 Dec** · AMA 2: 16 Dec 6 PM · Top 10: 19 Dec · Winners: 21 Dec
@@ -61,6 +61,8 @@ A small open model that **explains official medicine labels in plain language, i
 - Local runtime: `bartowski/Qwen_Qwen3.5-4B-GGUF` Q4_K_M (no official Qwen GGUF), llama.cpp b12843 Windows CPU, thinking off via `--jinja` + `chat_template_kwargs {"enable_thinking": false}`.
 - Known base weaknesses (our improvement room): Kannada loops/repetition, Kannada digits despite instruction, wrong Kannada words; Hindi drops some limits.
 - Phone: 4-bit GGUF (4B ≈ 2.5 GB, 2B ≈ 1.3 GB) in an offline Android app (e.g. PocketPal) on a 6–8 GB phone; note tokens/sec. 4B used ~4.4 GB at ctx 4096 on the laptop → phone may need ctx 2048 (chunks ≤1,200 chars keep this fine). **Check base 4B GGUF loads in PocketPal early (Phase 0).**
+- **AutoScientist output (test run 6 Dec):** a PEFT **LoRA adapter** (safetensors, ~170 MB, r 32, base `togethercomputer/Qwen3.5-4B`), downloadable; HF + Kaggle push offered. Path to phone: merge into `Qwen/Qwen3.5-4B` → `convert_hf_to_gguf.py` → Q4_K_M → same eval → PocketPal. **Untested: dry run with the test adapter before 10 Dec.** Check `togethercomputer/Qwen3.5-4B` = `Qwen/Qwen3.5-4B`.
+- **Prompt placement:** AutoScientist has no system field; the test run put `prompts/system.txt` at the start of the user prompt. Train and run the trained model the same way it was trained (document it); try a Multi-turn mapping with a system message in Phase 4 first.
 - Optional reference: a big "All sizes" model (e.g. Gemma 4 31B) prompted, not trained, to say "our 4B phone model gets close to a 31B server model". Only if cheap.
 
 ## 7. Evaluation (how we prove improvement)
@@ -78,7 +80,8 @@ A small open model that **explains official medicine labels in plain language, i
 - **Report:** before/after table per language + overall, side-by-side examples with English, in README + model card + demo.
 
 ## 8. Adaption usage plan + lessons from the last project
-- 1 credit ≈ 20 rows for data work. Credits: most of 1,250 left. Keep plenty for AutoScientist; note each run's cost.
+- 1 credit ≈ 20 rows for data work (the Adaptive Data step before AutoScientist cost ~1 credit per 100 rows). Credits: ~1,235 left after 6 Dec. **AutoScientist training + eval: 0 credits with the "AdaptYourWorld" voucher (one month; check end date). Augmentation is NOT covered.**
+- **AutoScientist rules (from the test run):** needs **≥ 1,000 training rows**; every dataset must first pass Adaptive Data, which **always rewrites completions** (into `enhanced_completion`) → in AutoScientist pick **Original prompt + original Completion**; turn off Deduplication/House Special recipes; **augmentation sliders to 0** (default adds ~9,900 rows/~200 credits; its rows are ~400 words and made the test model lose to base 39 vs 61 on its own judge); check the total before Start. ~3 h per run → max 2–3 runs/day. Its own win rate is a side signal; our frozen eval is the measure.
 - **Evolve the completion only, never the prompt** (Adaption rewrote our prompts last time). Skip Prompt Rephrase / Metadata Injection.
 - **Never list words as "common words"** in instructions; Adaption treats lists as mandatory.
 - **Never put the baseline prompt's examples into training data**; small models copy examples onto unrelated inputs. Likewise never put STYLE.md example text or gold rows into any system prompt; the closing and refusal lines may be stated as exact strings.
@@ -92,12 +95,13 @@ A small open model that **explains official medicine labels in plain language, i
 
 | # | Phase | Dates | Where | Done when |
 |---|---|---|---|---|
-| 0 | Setup + quick tests | 4–5 Dec | Ashlesh + sub-chat | ✅ sub-chat part done 5 Dec (repo, runner, 4B chosen, Adaption test CSVs in `notes/adaption_tests/`). **Open (Ashlesh):** Adaption Kannada-direct + Hindi Expand tests, AutoScientist weight-download check, 4B in PocketPal |
+| 0 | Setup + quick tests | 4–5 Dec | Ashlesh + sub-chat | ✅ sub-chat part done 5 Dec (repo, runner, 4B chosen, Adaption test CSVs in `notes/adaption_tests/`). **Open (Ashlesh):** Adaption Kannada-direct + Hindi Expand tests, 4B in PocketPal. AutoScientist test run done 6 Dec (weights downloadable as LoRA) |
 | 1 | Data foundation | 5–6 Dec | sub-chat | ✅ done 5 Dec, pushed to GitHub (59 tests pass, 0 split overlap). **Open (Ashlesh):** 33 name_map reviews |
 | 2 | Gold explanations | 6–8 Dec | sub-chat + Ashlesh | ✅ built 6 Dec: `data/STYLE.md`, `data/gold/` = 120 gold rows (40 chunks, 19 medicines × en/kn/hi) + 72 refusal/answer rows (18 refusal + 6 answer × 3); all pass `check_gold.py`. Style decisions approved + all 192 rows native-reviewed OK, no fixes (6 Dec); framycetin skipped |
 | 3 | Eval + baseline | 6–8 Dec | sub-chat | ✅ done 6 Dec: frozen `prompts/system.txt` + config (max_tokens 1024) + `eval/test_rows.jsonl` (303 explain + 45 refusal + 15 answer); checkers (held-out 90.2%, 0 false fails); baseline scores in section 11 + `eval/baseline_report.md` |
 | 4 | Generate + clean data | 8–10 Dec | Adaption + sub-chat | English via Improve (pilot first), Hindi via Expand, Kannada via IndicTrans2 or Adaption direct; Forge + Invent a Dataset question rows (pilot first); all filtered by checkers; Visualize screenshots; Ashlesh spot-reads |
-| 5 | Train + improve | 10–12 Dec | Adaption | Tiny AutoScientist on Qwen3.5 4B (or 2B); eval; 1–2 fix-and-retrain rounds; clearly beats baseline |
+| 5 | Train + improve | 10–12 Dec | Adaption | Tiny AutoScientist on Qwen3.5 4B, ≥1,000 rows, original completions, no augmentation; ~3 h train + ~1 h merge/GGUF + ~4 h eval per round; 1–2 fix-and-retrain rounds; clearly beats baseline |
+| 6a | Merge + GGUF dry run | 7–9 Dec | sub-chat | Test adapter merged → Q4_K_M GGUF → runs in llama-server and PocketPal; scripted so Phase 5 reuses it |
 | 6 | Phone + web demo | 12–14 Dec | sub-chat + phone | 4-bit GGUF offline on Android, airplane-mode recording; HF Space with language switch + English beside |
 | 7 | Release + submit | 14–15 Dec | sub-chat + Ashlesh | HF + Kaggle model + dataset with cards; README; eval report; one HackCulture submission (no edits after!) |
 
@@ -129,8 +133,8 @@ Old folder: `C:\Workspace\hackathons\adaption` (the old cricket project). Reuse 
 ## 12. Open questions
 - ~~openFDA coverage of NLEM~~ Answered: 205/338 drugs. NLEM licence: names only + credit; confirm before HF/Kaggle.
 - Code licence for the repo (none yet; pick before release).
-- Does AutoScientist take chat-format (system/user/assistant) data? Cost of one Tiny run?
+- ~~Chat format? Cost?~~ Answered: single/multi-turn prompt + completion columns (chat internally, no system field); training 0 credits with voucher + ~1 credit/100 rows for Adaptive Data.
 - ~~Qwen3.5 GGUF availability + llama.cpp support on Windows CPU.~~ Answered: works (bartowski Q4_K_M, llama.cpp b12843).
-- **Can we download AutoScientist's trained weights (full or adapter) to make a GGUF?** Needed for the phone demo.
+- ~~Download weights?~~ Answered: yes, LoRA adapter. Open: merge + GGUF on Qwen3.5 (hybrid/multimodal) on our laptop (Phase 6a).
 - Kannada: IndicTrans2 vs Adaption direct, which reads more naturally?
 - One model for all 3 languages (language tag in the input) — confirm it fits the 4B budget.
