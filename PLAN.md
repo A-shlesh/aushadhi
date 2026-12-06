@@ -1,4 +1,4 @@
-# Aushadhi — Offline Medicine-Label Explainer (Plan v4, 6 Dec 2026)
+# Aushadhi — Offline Medicine-Label Explainer (Plan v5, 6 Dec 2026)
 
 **Hackathon:** Adaptive Intelligence Challenge by Adaption (on HackCulture)
 **Submission window:** 10 Dec 6 PM – 17 Dec 11:59 PM IST · **Our target: submit 15 Dec** · AMA 2: 16 Dec 6 PM · Top 10: 19 Dec · Winners: 21 Dec
@@ -93,7 +93,7 @@ A small open model that **explains official medicine labels in plain language, i
 |---|---|---|---|---|
 | 0 | Setup + quick tests | 4–5 Dec | Ashlesh + sub-chat | ✅ sub-chat part done 5 Dec (repo, runner, 4B chosen, Adaption test CSVs in `notes/adaption_tests/`). **Open (Ashlesh):** Adaption Kannada-direct + Hindi Expand tests, AutoScientist weight-download check, 4B in PocketPal |
 | 1 | Data foundation | 5–6 Dec | sub-chat | ✅ done 5 Dec, pushed to GitHub (59 tests pass, 0 split overlap). **Open (Ashlesh):** 33 name_map reviews |
-| 2 | Gold explanations | 6–8 Dec | sub-chat + Ashlesh | ✅ built 6 Dec: `data/STYLE.md`, `data/gold/` = 120 gold rows (40 chunks, 19 medicines × en/kn/hi) + 72 refusal/answer rows (18 refusal + 6 answer × 3); all pass `check_gold.py`. **Open (Ashlesh):** OK the 4 style decisions; review `notes/review/gold_review.csv`, hand back to the Phase 2 chat |
+| 2 | Gold explanations | 6–8 Dec | sub-chat + Ashlesh | ✅ built 6 Dec: `data/STYLE.md`, `data/gold/` = 120 gold rows (40 chunks, 19 medicines × en/kn/hi) + 72 refusal/answer rows (18 refusal + 6 answer × 3); all pass `check_gold.py`. Style decisions approved + all 192 rows native-reviewed OK, no fixes (6 Dec); framycetin skipped |
 | 3 | Eval + baseline | 6–8 Dec | sub-chat | Checkers + checker accuracy; refusal set; baseline on Qwen3.5 4B (model already chosen); "before" scores |
 | 4 | Generate + clean data | 8–10 Dec | Adaption + sub-chat | English via Improve (pilot first), Hindi via Expand, Kannada via IndicTrans2; filtered; Visualize screenshots; Ashlesh spot-reads |
 | 5 | Train + improve | 10–12 Dec | Adaption | Tiny AutoScientist on Qwen3.5 4B (or 2B); eval; 1–2 fix-and-retrain rounds; clearly beats baseline |
