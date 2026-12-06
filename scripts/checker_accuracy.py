@@ -125,6 +125,67 @@ def table(res):
     return "\n".join(L)
 
 
+MD_HEAD = """# Checker accuracy (Phase 3)
+
+How accurate are the rule checkers (`scripts/checkers.py`) themselves? Built by `scripts/checker_accuracy.py`.
+
+* **Good lines:** the 192 native-reviewed gold rows (`data/gold`: 120 explanations + 54 refusal + 18 answer rows,
+  19 seed medicines). Every one should pass; a fail is a false fail.
+* **Broken lines:** the same rows with one error injected by code (`scripts/inject_errors.py`), 13 error types.
+  "Caught" = the metric meant to catch that error fails (not just any metric).
+* **Dev / held-out:** gold medicines split 50/50 by a seeded shuffle; the text pools used for injected sentences
+  (advice, English sentences, verdicts, paraphrased refusals and closings, `eval/src/inject_pools.json`, written
+  without access to the checker code) are split in half by seed too, so held-out errors use wording the checkers were
+  never tuned on. Checkers were tuned on dev only. **The held-out number is the one we report.**
+* **Caveat on the false-fail number:** the first, untuned checker pass was run on all 192 gold rows before the split
+  was fixed (150/192 passed; the fails were checker bugs: unit boundaries, abbreviation plurals, doctor-credited dose
+  changes, label words in Latin), and two later pattern changes were checked against all gold rows too. So the
+  held-out *false-fail* rate is not blind. The held-out *catch* rates are: the held-out text pools were never viewed
+  during tuning.
+* Held-out medicines: {held}
+* Checkers sha256 at the held-out run: `{sha}` ({date}). Held-out runs are logged in `notes/phase3/heldout_runs.log`.
+
+## Results
+
+{table}
+
+{ff_note}
+
+## Limits (what the checkers cannot see)
+* **Advice, verdicts and paraphrased refusals are matched by word patterns.** A new way of phrasing advice in
+  Kannada or Hindi can slip through (see the held-out catch rate for `added_advice` / `refusal_answers` /
+  `answer_refuses`). Sentences that credit the doctor ("your doctor may raise the dose") or say "I can't say whether"
+  are allowed, so advice wrapped in such a sentence is missed.
+* **Serious-warning coverage checks that each risk is *named*** (concept lexicon in code: death, bleeding, allergy,
+  pregnancy/unborn baby, liver, kidney, suicide, breathing, coma, seizures, addiction/misuse, overdose, blood cells,
+  heart, stroke, skin, infection, alcohol, MAOI, low blood sugar, newborn withdrawal, "must not use"), not that the
+  sentence about it is correct ("may cause death" vs "does not cause death" both pass). Risks outside the lexicon are
+  not checked. `dropped_serious` injection uses the same lexicon to find the sentences to drop, so its catch rate is
+  an upper bound.
+* **Facts:** numbers and units are checked; the meaning around them is not (a number moved to the wrong sentence
+  passes). Number words are matched as whole words, so Kannada number words with case endings are not read.
+* **Script:** Latin words that are also label words are allowed in runs of at most 2 (drug-class names such as
+  "ACE inhibitor"); a short English phrase made of label words can pass.
+* Gold rows are short, clean and in-style; real model outputs fail in messier ways. The real-output review
+  (`notes/review/checker_real.csv`, about 40 baseline outputs marked agree/disagree by the native reviewer) checks
+  that.
+"""
+
+
+def write_md(all_res):
+    held = all_res.get("heldout", {})
+    ff = []
+    for sp in ("dev", "heldout"):
+        if sp in all_res and all_res[sp]["good_fail_rows"]:
+            ff.append(f"False fails ({sp}): " + "; ".join(f"`{rid}` ({', '.join(rs)})"
+                                                         for rid, rs in all_res[sp]["good_fail_rows"]))
+    md = MD_HEAD.format(held=", ".join(held.get("medicines", [])) or "–", sha=held.get("checkers_sha256", "–"),
+                        date=held.get("date", "–"), table=table(all_res),
+                        ff_note="\n".join(ff) or "No gold row fails any metric in either split.")
+    with open(os.path.join(ROOT, "eval", "checker_accuracy.md"), "w", encoding="utf-8", newline="\n") as f:
+        f.write(md)
+
+
 def main():
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
@@ -153,6 +214,8 @@ def main():
     show = dict(all_res)
     show[a.split] = res
     print(table(show))
+    if a.write:
+        write_md(all_res)
 
 
 if __name__ == "__main__":
