@@ -10,7 +10,7 @@ Everything here is built by code and frozen. **These rows never go into training
 | `src/inject_pools.json` | text pools for the checker-accuracy error injection (not eval rows) |
 | `predictions/<name>.jsonl` + `.meta.json` | model outputs + run settings (`scripts/generate.py`) |
 | `results/<name>.json`, `results/<name>.rows.jsonl` | scores (`scripts/run_eval.py`) |
-| `<name>_report.md` | per-language report |
+| `<name>_report.md` | per-language report (the base run's is renamed `baseline_report.md`) |
 | `checker_accuracy.md` | how accurate the checkers are (`scripts/checker_accuracy.py`) |
 | `smoke/` | Phase 0 smoke test (not the baseline) |
 

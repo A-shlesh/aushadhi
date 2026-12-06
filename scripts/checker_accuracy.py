@@ -151,6 +151,12 @@ How accurate are the rule checkers (`scripts/checkers.py`) themselves? Built by 
 
 {ff_note}
 
+**Reading the held-out numbers:** numbers, units, digits, script, form and the closing line hold up on unseen
+wording. The three word-pattern types (`added_advice`, `refusal_answers`, `answer_refuses`) drop sharply from dev to
+held-out: the patterns were fitted to the dev wording. So a pass on "no advice" or "refusal correct" is weaker
+evidence than a pass on the other metrics; a fail is still reliable (0 false fails). This held-out number is frozen;
+the checkers were not changed after it.
+
 ## Limits (what the checkers cannot see)
 * **Advice, verdicts and paraphrased refusals are matched by word patterns.** A new way of phrasing advice in
   Kannada or Hindi can slip through (see the held-out catch rate for `added_advice` / `refusal_answers` /

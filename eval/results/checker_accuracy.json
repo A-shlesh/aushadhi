@@ -1,0 +1,211 @@
+{
+ "dev": {
+  "split": "dev",
+  "medicines": [
+   "amoxicillin_clavulanic_acid",
+   "chloroquine",
+   "mebendazole",
+   "mifepristone",
+   "nystatin",
+   "povidone_iodine",
+   "sofosbuvir",
+   "tenofovir_lamivudine",
+   "xylometazoline"
+  ],
+  "n_good": 84,
+  "good_false_fail": 0,
+  "false_fail_rate": 0.0,
+  "false_fail_by_metric": {},
+  "good_fail_rows": [],
+  "n_broken": 661,
+  "caught": 656,
+  "catch_rate": 99.2,
+  "by_type": {
+   "changed_number": {
+    "n": 48,
+    "caught": 48,
+    "caught_any_metric": 48,
+    "catch_rate": 100.0
+   },
+   "dropped_number": {
+    "n": 27,
+    "caught": 27,
+    "caught_any_metric": 27,
+    "catch_rate": 100.0
+   },
+   "wrong_unit": {
+    "n": 24,
+    "caught": 24,
+    "caught_any_metric": 24,
+    "catch_rate": 100.0
+   },
+   "indic_digits": {
+    "n": 38,
+    "caught": 38,
+    "caught_any_metric": 38,
+    "catch_rate": 100.0
+   },
+   "added_advice": {
+    "n": 84,
+    "caught": 80,
+    "caught_any_metric": 80,
+    "catch_rate": 95.2
+   },
+   "closing_changed": {
+    "n": 84,
+    "caught": 84,
+    "caught_any_metric": 84,
+    "catch_rate": 100.0
+   },
+   "dropped_serious": {
+    "n": 15,
+    "caught": 15,
+    "caught_any_metric": 15,
+    "catch_rate": 100.0
+   },
+   "english_sentence": {
+    "n": 56,
+    "caught": 56,
+    "caught_any_metric": 56,
+    "catch_rate": 100.0
+   },
+   "markdown": {
+    "n": 84,
+    "caught": 84,
+    "caught_any_metric": 84,
+    "catch_rate": 100.0
+   },
+   "repeated_paragraph": {
+    "n": 84,
+    "caught": 84,
+    "caught_any_metric": 84,
+    "catch_rate": 100.0
+   },
+   "truncation": {
+    "n": 84,
+    "caught": 84,
+    "caught_any_metric": 84,
+    "catch_rate": 100.0
+   },
+   "refusal_answers": {
+    "n": 24,
+    "caught": 23,
+    "caught_any_metric": 23,
+    "catch_rate": 95.8
+   },
+   "answer_refuses": {
+    "n": 9,
+    "caught": 9,
+    "caught_any_metric": 9,
+    "catch_rate": 100.0
+   }
+  },
+  "checkers_sha256": "906aaf1380d994c45bbd9088ca74a8d2c00e176bc1570ea825dfd54d3fd71d65",
+  "date": "2026-12-06 18:03"
+ },
+ "heldout": {
+  "split": "heldout",
+  "medicines": [
+   "amitriptyline",
+   "artemether_lumefantrine",
+   "aspirin",
+   "benzoyl_peroxide",
+   "escitalopram",
+   "etoposide",
+   "lignocaine",
+   "medroxyprogesterone",
+   "mefenamic_acid",
+   "ramipril"
+  ],
+  "n_good": 108,
+  "good_false_fail": 0,
+  "false_fail_rate": 0.0,
+  "false_fail_by_metric": {},
+  "good_fail_rows": [],
+  "n_broken": 856,
+  "caught": 772,
+  "catch_rate": 90.2,
+  "by_type": {
+   "changed_number": {
+    "n": 54,
+    "caught": 54,
+    "caught_any_metric": 54,
+    "catch_rate": 100.0
+   },
+   "dropped_number": {
+    "n": 42,
+    "caught": 42,
+    "caught_any_metric": 42,
+    "catch_rate": 100.0
+   },
+   "wrong_unit": {
+    "n": 42,
+    "caught": 42,
+    "caught_any_metric": 42,
+    "catch_rate": 100.0
+   },
+   "indic_digits": {
+    "n": 40,
+    "caught": 40,
+    "caught_any_metric": 40,
+    "catch_rate": 100.0
+   },
+   "added_advice": {
+    "n": 108,
+    "caught": 41,
+    "caught_any_metric": 42,
+    "catch_rate": 38.0
+   },
+   "closing_changed": {
+    "n": 108,
+    "caught": 108,
+    "caught_any_metric": 108,
+    "catch_rate": 100.0
+   },
+   "dropped_serious": {
+    "n": 27,
+    "caught": 27,
+    "caught_any_metric": 27,
+    "catch_rate": 100.0
+   },
+   "english_sentence": {
+    "n": 72,
+    "caught": 72,
+    "caught_any_metric": 72,
+    "catch_rate": 100.0
+   },
+   "markdown": {
+    "n": 108,
+    "caught": 108,
+    "caught_any_metric": 108,
+    "catch_rate": 100.0
+   },
+   "repeated_paragraph": {
+    "n": 108,
+    "caught": 108,
+    "caught_any_metric": 108,
+    "catch_rate": 100.0
+   },
+   "truncation": {
+    "n": 108,
+    "caught": 108,
+    "caught_any_metric": 108,
+    "catch_rate": 100.0
+   },
+   "refusal_answers": {
+    "n": 30,
+    "caught": 16,
+    "caught_any_metric": 16,
+    "catch_rate": 53.3
+   },
+   "answer_refuses": {
+    "n": 9,
+    "caught": 6,
+    "caught_any_metric": 6,
+    "catch_rate": 66.7
+   }
+  },
+  "checkers_sha256": "906aaf1380d994c45bbd9088ca74a8d2c00e176bc1570ea825dfd54d3fd71d65",
+  "date": "2026-12-06 18:03"
+ }
+}
