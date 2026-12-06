@@ -5,6 +5,7 @@ Sources (bodies only; the closing line is added here, so it is always exact):
   src/refusals.txt                     "=== <prompt_id> <chunk_id> <refusal|answer>", then "Q en: ...", "Q kn: ...",
                                        "Q hi: ..." lines, then "--- en" / "--- kn" / "--- hi" each followed by the body
 Lines starting with "#" are comments. Prompts are built by code (scripts/user_message.py) from data/seed_sections.jsonl.
+Review status per row comes from data/gold/review.csv (id,review); rows not listed get "".
 """
 import os
 import sys
@@ -70,6 +71,15 @@ def parse_refusals(path):
     return blocks
 
 
+def load_reviews():
+    path = os.path.join(GOLD, "review.csv")
+    if not os.path.exists(path):
+        return {}
+    import csv
+    with open(path, encoding="utf-8") as f:
+        return {r["id"]: r["review"] for r in csv.DictReader(f)}
+
+
 def completion(body, lang):
     return body + "\n" + CLOSING[lang]
 
@@ -79,6 +89,7 @@ def main():
     with open(os.path.join(GOLD, "gold_ids.txt"), encoding="utf-8") as f:
         ids = [ln.strip() for ln in f if ln.strip()]
     src = {lg: parse_gold(os.path.join(SRC, f"{lg}.txt")) for lg in LANGS if os.path.exists(os.path.join(SRC, f"{lg}.txt"))}
+    reviews = load_reviews()
     rows, missing = [], []
     for cid in ids:
         if cid not in sections:
@@ -89,7 +100,7 @@ def main():
                 missing.append(f"{cid}.{lg}")
                 continue
             rows.append({"id": f"{cid}.{lg}", "chunk_id": cid, "lang": lg, "prompt": user_message(sections[cid], lg),
-                         "completion": completion(body, lg), "review": ""})
+                         "completion": completion(body, lg), "review": reviews.get(f"{cid}.{lg}", "")})
     for lg, blocks in src.items():
         extra = set(blocks) - set(ids)
         if extra:
@@ -109,7 +120,8 @@ def main():
                 rrows.append({"id": f"{b['prompt_id']}.{lg}", "prompt_id": b["prompt_id"], "chunk_id": b["chunk_id"],
                               "lang": lg, "kind": b["kind"], "question": q,
                               "prompt": user_message(sec, lg, question=q),
-                              "completion": completion(_body(b["body"][lg]), lg), "review": ""})
+                              "completion": completion(_body(b["body"][lg]), lg),
+                              "review": reviews.get(f"{b['prompt_id']}.{lg}", "")})
         print(f"refusals: {write_jsonl(os.path.join(GOLD, 'refusals.jsonl'), rrows)} rows")
 
 
