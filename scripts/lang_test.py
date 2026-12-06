@@ -165,8 +165,15 @@ def match_rows(name, secs, gold):
             hits = sorted(sec_hint) or hits
             if len(hits) == 1:
                 chunk, pcol = hits[0], (pcols[0] if pcols else None)
-            elif hits:  # same medicine, several chunks: leave for elimination below
-                r["_cands"] = hits
+            elif hits:  # same medicine, several chunks: pick the one whose English gold has the same numbers
+                got = set(re.findall(r"\d+(?:\.\d+)?", " ".join(r.get(k) or "" for k in pick_output(r, lang))))
+                sim = {c: len(got & set(re.findall(r"\d+(?:\.\d+)?", gold[(c, "en")]["completion"])))
+                       / max(1, len(got | set(re.findall(r"\d+(?:\.\d+)?", gold[(c, "en")]["completion"]))))
+                       for c in hits}
+                best = sorted(sim, key=sim.get, reverse=True)
+                if sim[best[0]] > 0 and (len(best) == 1 or sim[best[0]] > sim[best[1]]):
+                    chunk, pcol = best[0], (pcols[0] if pcols else None)
+                    r["_by_numbers"] = True
         user_intact = bool(chunk) and norm(user_message(secs[chunk], in_lang)) in norm(r.get(pcol) or "")
         system_kept = bool(chunk) and norm(r.get(pcol) or "").startswith(norm(system_text()))
         cand = [k for k in pick_output(r, lang) if (r.get(k) or "").strip()]
@@ -178,14 +185,25 @@ def match_rows(name, secs, gold):
                 break
         out.append({"chunk": chunk, "lang": lang, "prompt_changed": changed, "prompt_col": pcol,
                     "user_msg_intact": user_intact, "system_kept": system_kept,
+                    "by_elimination": bool(r.get("_by_numbers")),
                     "out_col": outc, "output": (r.get(outc) or "").replace("\r\n", "\n").strip() if outc else "",
                     "columns": list(r.keys())})
     # elimination: one unmatched translated row and one unused chunk -> pair them (flagged)
     left = [x for x in out if not x["chunk"] and not x.get("original")]
     unused = [c for c in CHUNKS if c not in {x["chunk"] for x in out}]
-    if len(left) == 1 and len(unused) == 1 and left[0]["out_col"]:
-        left[0]["chunk"], left[0]["by_elimination"] = unused[0], True
-        print(f"   (matched {unused[0]} by elimination; check by eye)")
+    def nums(t):
+        return set(re.findall(r"\d+(?:\.\d+)?", t))
+    for x in left:  # several left: pair each with the unused chunk whose English gold has the most similar numbers
+        if not x["out_col"] or not unused:
+            continue
+        got = nums(x["output"])
+        sim = {c: len(got & nums(gold[(c, "en")]["completion"])) / max(1, len(got | nums(gold[(c, "en")]["completion"])))
+               for c in unused}
+        best = sorted(sim, key=sim.get, reverse=True)
+        if len(best) == 1 or sim[best[0]] > sim[best[1]]:
+            x["chunk"], x["by_elimination"] = best[0], True
+            unused.remove(best[0])
+            print(f"   (matched {best[0]} by elimination/numbers; check by eye)")
     return out
 
 
