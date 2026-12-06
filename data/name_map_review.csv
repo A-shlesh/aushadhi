@@ -1,0 +1,34 @@
+medicine_id,name_in,name_us,verdict,note,checked
+mesalazine,Mesalazine (5-ASA),mesalamine,correct,standard INN/USAN or salt equivalent,2026-12-06
+aspirin,Aspirin (Acetylsalicylic acid),aspirin,correct,standard INN/USAN or salt equivalent,2026-12-06
+all_trans_retinoic_acid,All-trans retinoic acid (ATRA),tretinoin,ok-with-note,"same molecule; picked label is the oral capsule (APL), not topical",2026-12-06
+amoxicillin_clavulanic_acid,Amoxicillin + Clavulanic acid,amoxicillin and clavulanate potassium,correct,standard INN/USAN or salt equivalent,2026-12-06
+betamethasone_48,Betamethasone (topical),betamethasone valerate,correct,standard INN/USAN or salt equivalent,2026-12-06
+calcium_folinate,Calcium folinate (Leucovorin),leucovorin calcium,correct,standard INN/USAN or salt equivalent,2026-12-06
+carboxymethyl_cellulose,Carboxymethyl cellulose,carboxymethylcellulose sodium,ok-with-note,same moiety; US label is an OTC lubricant eye drop,2026-12-06
+clofazimine,Clofazimine,clofazimine,ok-with-note,"same molecule; US supply limited, but a Lamprene label exists and was used",2026-12-06
+co_trimoxazole,Co-trimoxazole,sulfamethoxazole and trimethoprim,correct,standard INN/USAN or salt equivalent,2026-12-06
+ciclosporin,Ciclosporin (Cyclosporine),cyclosporine,correct,standard INN/USAN or salt equivalent,2026-12-06
+ethinylestradiol_levonorgestrel,Ethinylestradiol + Levonorgestrel,levonorgestrel and ethinyl estradiol,correct,standard INN/USAN or salt equivalent,2026-12-06
+ferrous_salts,Ferrous salts,ferrous sulfate,ok-with-note,normal salt; US label is OTC supplement style,2026-12-06
+framycetin,Framycetin,neomycin sulfate,ok-with-note,"framycetin = neomycin B; neomycin sulfate is B+C mix, close stand-in only",2026-12-06
+ispaghula,Ispaghula (Psyllium),psyllium husk,ok-with-note,same plant source; US label is OTC bulk laxative,2026-12-06
+levodopa_carbidopa,Levodopa + Carbidopa,carbidopa and levodopa,correct,standard INN/USAN or salt equivalent,2026-12-06
+lignocaine,Lignocaine (Lidocaine),lidocaine,correct,standard INN/USAN or salt equivalent,2026-12-06
+methylergometrine,Methylergometrine,methylergonovine maleate,correct,standard INN/USAN or salt equivalent,2026-12-06
+gentian_violet,Gentian violet (Methylrosanilinium),gentian violet,ok-with-note,same dye; US label is OTC 1% topical antiseptic,2026-12-06
+nicotine_replacement_therapy,Nicotine replacement therapy,nicotine,ok-with-note,same molecule; picked label is oral OTC (gum/lozenge type),2026-12-06
+norethisterone,Norethisterone,norethindrone,correct,standard INN/USAN or salt equivalent,2026-12-06
+paracetamol,Paracetamol,acetaminophen,correct,standard INN/USAN or salt equivalent,2026-12-06
+phenobarbitone,Phenobarbitone (Phenobarbital),phenobarbital,correct,standard INN/USAN or salt equivalent,2026-12-06
+phenoxymethyl_penicillin,Phenoxymethyl penicillin,penicillin v potassium,correct,standard INN/USAN or salt equivalent,2026-12-06
+phytomenadione,Phytomenadione (Vitamin K1),phytonadione,correct,standard INN/USAN or salt equivalent,2026-12-06
+proparacaine,Proparacaine,proparacaine hydrochloride,correct,standard INN/USAN or salt equivalent,2026-12-06
+rifampicin,Rifampicin,rifampin,correct,standard INN/USAN or salt equivalent,2026-12-06
+salbutamol,Salbutamol,albuterol sulfate,correct,standard INN/USAN or salt equivalent,2026-12-06
+sodium_valproate,Sodium valproate,valproic acid,ok-with-note,same active moiety (valproate); US valproic acid capsules vs Indian tablets,2026-12-06
+tenofovir_lamivudine,Tenofovir + Lamivudine,lamivudine and tenofovir disoproxil fumarate,correct,standard INN/USAN or salt equivalent,2026-12-06
+tenofovir_lamivudine_efavirenz,Tenofovir + Lamivudine + Efavirenz,"efavirenz, lamivudine and tenofovir disoproxil fumarate",correct,standard INN/USAN or salt equivalent,2026-12-06
+trihexyphenidyl,Trihexyphenidyl,trihexyphenidyl hydrochloride,correct,standard INN/USAN or salt equivalent,2026-12-06
+xylometazoline,Xylometazoline,xylometazoline hydrochloride,ok-with-note,same moiety; US single-ingredient labels are few (OTC nasal used),2026-12-06
+zidovudine_lamivudine,Zidovudine + Lamivudine,lamivudine and zidovudine,correct,standard INN/USAN or salt equivalent,2026-12-06
