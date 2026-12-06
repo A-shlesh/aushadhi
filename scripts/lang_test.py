@@ -37,7 +37,8 @@ CHUNKS = [
 ]
 FILES = {"kn_direct": ("kn_direct_20.csv", "kn_direct_export.csv", "kn"),
          "hi_expand": ("hi_expand_20.csv", "hi_expand_export.csv", "hi"),
-         "kn_expand": ("hi_expand_20.csv", "kn_expand_export.csv", "kn")}
+         "kn_expand": ("hi_expand_20.csv", "kn_expand_export.csv", "kn"),
+         "hi_direct": ("hi_direct_20.csv", "hi_direct_export.csv", "hi")}
 
 
 def system_text():
@@ -70,7 +71,8 @@ def build():
     os.makedirs(OUT, exist_ok=True)
     kn = [[full_prompt(secs[c], "kn")] for c in CHUNKS]
     hi = [[full_prompt(secs[c], "en"), gold[(c, "en")]["completion"]] for c in CHUNKS]
-    for name, header, rows in (("kn_direct_20.csv", ["prompt"], kn),
+    hid = [[full_prompt(secs[c], "hi")] for c in CHUNKS]
+    for name, header, rows in (("kn_direct_20.csv", ["prompt"], kn), ("hi_direct_20.csv", ["prompt"], hid),
                                ("hi_expand_20.csv", ["prompt", "completion"], hi)):
         p = os.path.join(OUT, name)
         with open(p, "w", encoding="utf-8", newline="") as f:
@@ -119,7 +121,7 @@ def match_rows(name, secs, gold):
     if not path:
         return None
     rows = read_export(path)
-    in_lang = "kn" if name == "kn_direct" else "en"
+    in_lang = {"kn_direct": "kn", "hi_direct": "hi"}.get(name, "en")
     by_prompt = {norm(full_prompt(secs[c], in_lang)): c for c in CHUNKS}
     by_user = {norm(user_message(secs[c], in_lang)): c for c in CHUNKS}
     by_user_tgt = {norm(user_message(secs[c], lang)): c for c in CHUNKS}
