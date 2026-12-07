@@ -105,6 +105,9 @@ def main():
     ap.add_argument("--out-dir", default=PRED_DIR)
     ap.add_argument("--url", help="use an already running llama-server (e.g. http://127.0.0.1:8089)")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--placement", choices=["system", "user"], default="system",
+                    help="system: system prompt in the system role (baseline). user: no system role, the system "
+                         "prompt + a blank line + the row prompt as one user message (how AutoScientist trained)")
     a = ap.parse_args()
 
     cfg_path = os.path.abspath(a.config)
@@ -147,8 +150,12 @@ def main():
         t_start = time.time()
         with open(out_path, "a", encoding="utf-8", newline="\n") as f:
             for i, r in enumerate(todo):
+                if a.placement == "user":
+                    messages = [{"role": "user", "content": f"{system}\n\n{r['prompt']}"}]
+                else:
+                    messages = [{"role": "system", "content": system}, {"role": "user", "content": r["prompt"]}]
                 payload = {
-                    "messages": [{"role": "system", "content": system}, {"role": "user", "content": r["prompt"]}],
+                    "messages": messages,
                     "chat_template_kwargs": tmpl,
                     "temperature": s["temperature"], "top_p": s["top_p"], "top_k": s.get("top_k", 40),
                     "min_p": s.get("min_p", 0.0), "repeat_penalty": s.get("repeat_penalty", 1.0),
@@ -192,7 +199,7 @@ def main():
         "sampling": s, "chat_template_kwargs": tmpl,
         "system_prompt_file": os.path.relpath(os.path.abspath(a.system), ROOT).replace("\\", "/"),
         "system_prompt_sha256": hashlib.sha256(system.encode("utf-8")).hexdigest(),
-        "system_prompt_tokens": n_sys,
+        "system_prompt_tokens": n_sys, "prompt_placement": a.placement,
         "rows_files": [os.path.relpath(os.path.abspath(p), ROOT).replace("\\", "/") for p in a.rows],
         "n_rows": len(recs), "ms_per_row_median": ms[len(ms) // 2] if ms else None,
         "ms_per_row_mean": int(sum(ms) / len(ms)) if ms else None,
