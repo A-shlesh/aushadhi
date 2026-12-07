@@ -1,4 +1,4 @@
-# Aushadhi — Offline Medicine-Label Explainer (Plan v9, 7 Dec 2026)
+# Aushadhi — Offline Medicine-Label Explainer (Plan v10, 7 Dec 2026)
 
 **Hackathon:** Adaptive Intelligence Challenge by Adaption (on HackCulture)
 **Submission window:** 10 Dec 6 PM – 17 Dec 11:59 PM IST · **Our target: submit 15 Dec** · AMA 2: 16 Dec 6 PM · Top 10: 19 Dec · Winners: 21 Dec
@@ -30,7 +30,7 @@ A small open model that **explains official medicine labels in plain language, i
 1. **Measurable improvement over baseline** → frozen test set, same scripts before/after, per-language before/after table (section 7).
 2. **Quality + originality of the dataset** → real public-domain labels + our checked plain-language explanations in 3 languages; fact-checked, reviewed by a native reader; documented filtering.
 3. **Real-world applicability + impact** → offline phone demo, India's essential medicines, safety boundary.
-4. **Adaptive Data, AutoScientist, Visualize** → use every tool the brief names: **Forge** (raw openFDA label documents → patient Q&A rows), **Invent a Dataset** (extra patient questions incl. unsafe ones), **Blueprint** (Improve Data Quality, English), **Expand** (Hindi), **AutoScientist** (training), **Visualize** (screenshots), **Export** to Hugging Face + Kaggle.
+4. **Adaptive Data, AutoScientist, Visualize** → use every tool the brief names: **Forge** (raw openFDA label documents → patient Q&A rows), **Invent a Dataset** (extra patient questions incl. unsafe ones), **Blueprint** (Improve Data Quality, all 3 languages), **Expand** (translating patient questions), **AutoScientist** (training), **Visualize** (screenshots), **Export** to Hugging Face + Kaggle.
 5. **Open release** → model + dataset on Hugging Face AND Kaggle, model card, dataset card, reproducible scripts, eval report.
 
 ## 4. Data
@@ -50,7 +50,8 @@ A small open model that **explains official medicine labels in plain language, i
 ## 5. Languages
 - **English:** completions written via Adaption Improve Data Quality ("I don't have completion" + Blueprint + gold examples).
 - **Kannada:** Adaption **Improve direct** from the label + a rules-only Kannada Blueprint (tested 6 Dec on 20 gold chunks: 15/20 checker pass vs gold 20/20, exact closing 20/20, naturalness 3.4/5). Beats Expand → Localize "India (Kannada)" (13/20, 3.2, one meaning flip). IndicTrans2 only as fallback.
-- **Hindi:** Expand → Translate works (11/20, 3.2/5, digits/units intact) but translates the prompt column too and leaves Latin names. Pilot **Hindi-direct** (Improve + Hindi Blueprint, 20 rows) first in Phase 4; default to direct if it ties.
+- **Hindi:** Adaption **Improve direct** + a rules-only Hindi Blueprint (tested 7 Dec: 16/20, closing exact 20/20, naturalness 3.65/5). Beats Expand → Translate (11/20, 3.2/5: translates the prompt column too, leaves Latin names).
+- **Expand's job instead:** translate *questions only* (English patient questions from Invent a Dataset → Hindi / Kannada-Localize), to get more varied native-language questions. Completions still come from Improve direct, and prompts are rebuilt by code.
 - Naturalness scores above are model scores; Ashlesh's own read: `notes/review/lang_test.html`.
 - Numbers: decide one convention per language (Western digits recommended, so doses stay unambiguous) and enforce it.
 - Ashlesh spot-reads Kannada + Hindi samples; checkers catch script mixing, dropped numbers, invented numbers.
@@ -97,11 +98,11 @@ A small open model that **explains official medicine labels in plain language, i
 
 | # | Phase | Dates | Where | Done when |
 |---|---|---|---|---|
-| 0 | Setup + quick tests | 4–5 Dec | Ashlesh + sub-chat | ✅ sub-chat part done 5 Dec (repo, runner, 4B chosen, Adaption test CSVs in `notes/adaption_tests/`). **Open (Ashlesh):** 4B in PocketPal. Done: AutoScientist test run (weights = LoRA) and Adaption language tests (3 credits), 6 Dec |
+| 0 | Setup + quick tests | 4–5 Dec | Ashlesh + sub-chat | ✅ sub-chat part done 5 Dec (repo, runner, 4B chosen, Adaption test CSVs in `notes/adaption_tests/`). **Open (Ashlesh):** 4B in PocketPal. Done: AutoScientist test run (weights = LoRA) and Adaption language tests (4 credits), 6–7 Dec |
 | 1 | Data foundation | 5–6 Dec | sub-chat | ✅ done 5 Dec, pushed to GitHub (59 tests pass, 0 split overlap). **Open (Ashlesh):** 33 name_map reviews |
 | 2 | Gold explanations | 6–8 Dec | sub-chat + Ashlesh | ✅ built 6 Dec: `data/STYLE.md`, `data/gold/` = 120 gold rows (40 chunks, 19 medicines × en/kn/hi) + 72 refusal/answer rows (18 refusal + 6 answer × 3); all pass `check_gold.py`. Style decisions approved + all 192 rows native-reviewed OK, no fixes (6 Dec); framycetin skipped |
 | 3 | Eval + baseline | 6–8 Dec | sub-chat | ✅ done 6 Dec: frozen `prompts/system.txt` + config (max_tokens 1024) + `eval/test_rows.jsonl` (303 explain + 45 refusal + 15 answer); checkers (held-out 90.2%, 0 false fails); baseline scores in section 11 + `eval/baseline_report.md` |
-| 4 | Generate + clean data | 8–10 Dec | Adaption + sub-chat | English via Improve (pilot first), Hindi via Expand, Kannada via IndicTrans2 or Adaption direct; Forge + Invent a Dataset question rows (pilot first); all filtered by checkers; Visualize screenshots; Ashlesh spot-reads |
+| 4 | Generate + clean data | 8–10 Dec | Adaption + sub-chat | English, Kannada, Hindi via Improve direct + Blueprints (pilot first); Expand for question translation; Forge + Invent a Dataset question rows (pilot first); all filtered by checkers; Visualize screenshots; Ashlesh spot-reads |
 | 5 | Train + improve | 10–12 Dec | Adaption | Tiny AutoScientist on Qwen3.5 4B, ≥1,000 rows, original completions, no augmentation; ~3 h train + ~1 h merge/GGUF + ~4 h eval per round; 1–2 fix-and-retrain rounds; clearly beats baseline |
 | 6a | Merge + GGUF dry run | 7–9 Dec | sub-chat | Test adapter merged → Q4_K_M GGUF → runs in llama-server and PocketPal; scripted so Phase 5 reuses it |
 | 6 | Phone + web demo | 12–14 Dec | sub-chat + phone | 4-bit GGUF offline on Android, airplane-mode recording; HF Space with language switch + English beside |
