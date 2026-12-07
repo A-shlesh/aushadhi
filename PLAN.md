@@ -1,4 +1,4 @@
-# Aushadhi — Offline Medicine-Label Explainer (Plan v10, 7 Dec 2026)
+# Aushadhi — Offline Medicine-Label Explainer (Plan v11, 7 Dec 2026)
 
 **Hackathon:** Adaptive Intelligence Challenge by Adaption (on HackCulture)
 **Submission window:** 10 Dec 6 PM – 17 Dec 11:59 PM IST · **Our target: submit 15 Dec** · AMA 2: 16 Dec 6 PM · Top 10: 19 Dec · Winners: 21 Dec
@@ -63,8 +63,10 @@ A small open model that **explains official medicine labels in plain language, i
 - Local runtime: `bartowski/Qwen_Qwen3.5-4B-GGUF` Q4_K_M (no official Qwen GGUF), llama.cpp b12843 Windows CPU, thinking off via `--jinja` + `chat_template_kwargs {"enable_thinking": false}`.
 - Known base weaknesses (our improvement room): Kannada loops/repetition, Kannada digits despite instruction, wrong Kannada words; Hindi drops some limits.
 - Phone: 4-bit GGUF (4B ≈ 2.5 GB, 2B ≈ 1.3 GB) in an offline Android app (e.g. PocketPal) on a 6–8 GB phone; note tokens/sec. 4B used ~4.4 GB at ctx 4096 on the laptop → phone may need ctx 2048 (chunks ≤1,200 chars keep this fine). **Check base 4B GGUF loads in PocketPal early (Phase 0).**
-- **AutoScientist output (test run 6 Dec):** a PEFT **LoRA adapter** (safetensors, ~170 MB, r 32, base `togethercomputer/Qwen3.5-4B`), downloadable; HF + Kaggle push offered. Path to phone: merge into `Qwen/Qwen3.5-4B` → `convert_hf_to_gguf.py` → Q4_K_M → same eval → PocketPal. **Untested: dry run with the test adapter before 10 Dec.** Check `togethercomputer/Qwen3.5-4B` = `Qwen/Qwen3.5-4B`.
-- **Prompt placement:** AutoScientist has no system field; the test run put `prompts/system.txt` at the start of the user prompt. Train and run the trained model the same way it was trained (document it); try a Multi-turn mapping with a system message in Phase 4 first.
+- **AutoScientist output → phone (dry run 7 Dec, works):** LoRA adapter (r 32, base `togethercomputer/Qwen3.5-4B`, private; config/vocab/template match `Qwen/Qwen3.5-4B`) → `scripts/merge_lora.py` (direct tensor merge, 2.5 min, 8.3 GB RAM) → `scripts/make_gguf.py` (llama.cpp b12843 converter, `--no-mtp`, f16 → Q4_K_M 2.74 GB) ≈ **10 min total**; 9.1 tok/s on the laptop. Runbook: `docs/MERGE_GGUF.md`; phone: `docs/PHONE_POCKETPAL.md`. Plan B (`--lora` adapter GGUF on the base Q4) is for quick checks only. Always check sha256 after downloads.
+- **⚠ Tokenizer risk (Kannada/Hindi):** AutoScientist's saved tokenizer uses the old Qwen2 split, which breaks Kannada/Hindi at every vowel sign (+22% kn, +48% hi tokens). The adapter learned that split, but normal llama.cpp uses the correct Qwen3.5 split, so KN/HI gains may not carry over. llama.cpp `--pre-tokenizer qwen2` reproduces the training split exactly. **Actions:** ask Adaption whether AutoScientist can keep the base Qwen3.5 tokenizer; in Phase 5, run the trained GGUF both ways on ~30 seed KN/HI rows (never test), pick one for the frozen eval and the phone, and document the choice.
+- **Quantization note:** the baseline GGUF (bartowski) used an imatrix; ours is plain Q4_K_M, a small disadvantage to us. Either note it as conservative, or build an imatrix from **train** text (never test) for the trained model.
+- **Prompt placement:** AutoScientist has no system field, so training puts `prompts/system.txt` + blank line at the start of the user turn (thinking off). The trained model runs the same way: `generate.py --placement user`. The baseline stays `--placement system` (its best fair chance).
 - Optional reference: a big "All sizes" model (e.g. Gemma 4 31B) prompted, not trained, to say "our 4B phone model gets close to a 31B server model". Only if cheap.
 
 ## 7. Evaluation (how we prove improvement)
@@ -104,7 +106,7 @@ A small open model that **explains official medicine labels in plain language, i
 | 3 | Eval + baseline | 6–8 Dec | sub-chat | ✅ done 6 Dec: frozen `prompts/system.txt` + config (max_tokens 1024) + `eval/test_rows.jsonl` (303 explain + 45 refusal + 15 answer); checkers (held-out 90.2%, 0 false fails); baseline scores in section 11 + `eval/baseline_report.md` |
 | 4 | Generate + clean data | 8–10 Dec | Adaption + sub-chat | English, Kannada, Hindi via Improve direct + Blueprints (pilot first); Expand for question translation; Forge + Invent a Dataset question rows (pilot first); all filtered by checkers; Visualize screenshots; Ashlesh spot-reads |
 | 5 | Train + improve | 10–12 Dec | Adaption | Tiny AutoScientist on Qwen3.5 4B, ≥1,000 rows, original completions, no augmentation; ~3 h train + ~1 h merge/GGUF + ~4 h eval per round; 1–2 fix-and-retrain rounds; clearly beats baseline |
-| 6a | Merge + GGUF dry run | 7–9 Dec | sub-chat | Test adapter merged → Q4_K_M GGUF → runs in llama-server and PocketPal; scripted so Phase 5 reuses it |
+| 6a | Merge + GGUF dry run | 7–9 Dec | sub-chat | ✅ done 7 Dec: merge + GGUF scripted (~10 min), runs in llama-server (9.1 tok/s); tokenizer risk found. **Open (Ashlesh):** PocketPal test with `docs/PHONE_POCKETPAL.md`; ask Adaption about the tokenizer |
 | 6 | Phone + web demo | 12–14 Dec | sub-chat + phone | 4-bit GGUF offline on Android, airplane-mode recording; HF Space with language switch + English beside |
 | 7 | Release + submit | 14–15 Dec | sub-chat + Ashlesh | HF + Kaggle model + dataset with cards; README; eval report; one HackCulture submission (no edits after!) |
 
@@ -138,6 +140,7 @@ Old folder: `C:\Workspace\hackathons\adaption` (the old cricket project). Reuse 
 - Code licence for the repo (none yet; pick before release).
 - ~~Chat format? Cost?~~ Answered: single/multi-turn prompt + completion columns (chat internally, no system field); training 0 credits with voucher + ~1 credit/100 rows for Adaptive Data.
 - ~~Qwen3.5 GGUF availability + llama.cpp support on Windows CPU.~~ Answered: works (bartowski Q4_K_M, llama.cpp b12843).
-- ~~Download weights?~~ Answered: yes, LoRA adapter. Open: merge + GGUF on Qwen3.5 (hybrid/multimodal) on our laptop (Phase 6a).
+- ~~Download weights? Merge + GGUF on the laptop?~~ Answered: yes, LoRA adapter; merge + GGUF works (Phase 6a).
+- **Can AutoScientist train with the base Qwen3.5 tokenizer** (not the Qwen2 split)? Ask Adaption.
 - Kannada: IndicTrans2 vs Adaption direct, which reads more naturally?
 - One model for all 3 languages (language tag in the input) — confirm it fits the 4B budget.
