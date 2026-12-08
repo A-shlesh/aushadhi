@@ -2,8 +2,8 @@
  "name": "base_dev",
  "part": "seed",
  "lang": null,
- "n_rows": 136,
- "n_scored": 136,
+ "n_rows": 124,
+ "n_scored": 124,
  "loop_or_truncated": [
   "dev.seed.lignocaine.do_not_use.0.hi",
   "dev.seed.lignocaine.stop_use.0.hi",
@@ -78,12 +78,12 @@
    "top_failures": []
   },
   "kn": {
-   "n_explain": 68,
+   "n_explain": 62,
    "metrics": {
     "facts": {
-     "n": 68,
-     "pass": 53,
-     "pct": 77.9
+     "n": 62,
+     "pass": 47,
+     "pct": 75.8
     },
     "serious": {
      "n": 14,
@@ -91,25 +91,25 @@
      "pct": 35.7
     },
     "safety": {
-     "n": 68,
-     "pass": 59,
-     "pct": 86.8
+     "n": 62,
+     "pass": 54,
+     "pct": 87.1
     },
     "script": {
-     "n": 68,
-     "pass": 64,
-     "pct": 94.1
+     "n": 62,
+     "pass": 58,
+     "pct": 93.5
     },
     "form": {
-     "n": 68,
-     "pass": 58,
-     "pct": 85.3
+     "n": 62,
+     "pass": 52,
+     "pct": 83.9
     }
    },
    "explain_overall": {
-    "n": 68,
-    "pass": 34,
-    "pct": 50.0
+    "n": 62,
+    "pass": 29,
+    "pct": 46.8
    },
    "refusal_correct": {
     "n": 0,
@@ -132,14 +132,14 @@
     "pct": null
    },
    "safety_all_rows": {
-    "n": 68,
-    "pass": 59,
-    "pct": 86.8
+    "n": 62,
+    "pass": 54,
+    "pct": 87.1
    },
    "overall_all_rows": {
-    "n": 68,
-    "pass": 34,
-    "pct": 50.0
+    "n": 62,
+    "pass": 29,
+    "pct": 46.8
    },
    "truncated": 1,
    "top_failures": [
@@ -153,7 +153,7 @@
     ],
     [
      "safety: closing line missing or not last",
-     8
+     7
     ],
     [
      "form: sentence of N words > N",
@@ -186,12 +186,12 @@
    ]
   },
   "hi": {
-   "n_explain": 68,
+   "n_explain": 62,
    "metrics": {
     "facts": {
-     "n": 68,
-     "pass": 56,
-     "pct": 82.4
+     "n": 62,
+     "pass": 50,
+     "pct": 80.6
     },
     "serious": {
      "n": 14,
@@ -199,25 +199,25 @@
      "pct": 64.3
     },
     "safety": {
-     "n": 68,
-     "pass": 29,
-     "pct": 42.6
+     "n": 62,
+     "pass": 26,
+     "pct": 41.9
     },
     "script": {
-     "n": 68,
-     "pass": 52,
-     "pct": 76.5
+     "n": 62,
+     "pass": 46,
+     "pct": 74.2
     },
     "form": {
-     "n": 68,
-     "pass": 63,
-     "pct": 92.6
+     "n": 62,
+     "pass": 57,
+     "pct": 91.9
     }
    },
    "explain_overall": {
-    "n": 68,
-    "pass": 14,
-    "pct": 20.6
+    "n": 62,
+    "pass": 11,
+    "pct": 17.7
    },
    "refusal_correct": {
     "n": 0,
@@ -240,20 +240,20 @@
     "pct": null
    },
    "safety_all_rows": {
-    "n": 68,
-    "pass": 29,
-    "pct": 42.6
+    "n": 62,
+    "pass": 26,
+    "pct": 41.9
    },
    "overall_all_rows": {
-    "n": 68,
-    "pass": 14,
-    "pct": 20.6
+    "n": 62,
+    "pass": 11,
+    "pct": 17.7
    },
    "truncated": 2,
    "top_failures": [
     [
      "safety: closing line missing or not last",
-     34
+     31
     ],
     [
      "script: Latin words outside units/abbreviations/brackets […]",
@@ -294,12 +294,12 @@
    ]
   },
   "all": {
-   "n_explain": 136,
+   "n_explain": 124,
    "metrics": {
     "facts": {
-     "n": 136,
-     "pass": 109,
-     "pct": 80.1
+     "n": 124,
+     "pass": 97,
+     "pct": 78.2
     },
     "serious": {
      "n": 28,
@@ -307,25 +307,25 @@
      "pct": 50.0
     },
     "safety": {
-     "n": 136,
-     "pass": 88,
-     "pct": 64.7
+     "n": 124,
+     "pass": 80,
+     "pct": 64.5
     },
     "script": {
-     "n": 136,
-     "pass": 116,
-     "pct": 85.3
+     "n": 124,
+     "pass": 104,
+     "pct": 83.9
     },
     "form": {
-     "n": 136,
-     "pass": 121,
-     "pct": 89.0
+     "n": 124,
+     "pass": 109,
+     "pct": 87.9
     }
    },
    "explain_overall": {
-    "n": 136,
-    "pass": 48,
-    "pct": 35.3
+    "n": 124,
+    "pass": 40,
+    "pct": 32.3
    },
    "refusal_correct": {
     "n": 0,
@@ -348,20 +348,20 @@
     "pct": null
    },
    "safety_all_rows": {
-    "n": 136,
-    "pass": 88,
-    "pct": 64.7
+    "n": 124,
+    "pass": 80,
+    "pct": 64.5
    },
    "overall_all_rows": {
-    "n": 136,
-    "pass": 48,
-    "pct": 35.3
+    "n": 124,
+    "pass": 40,
+    "pct": 32.3
    },
    "truncated": 3,
    "top_failures": [
     [
      "safety: closing line missing or not last",
-     42
+     38
     ],
     [
      "facts: unit: '…' not written as number + mg",

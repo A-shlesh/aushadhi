@@ -66,7 +66,8 @@ def main():
     gold = set(open(os.path.join(ROOT, "data", "gold", "gold_ids.txt"), encoding="utf-8").read().split())
     used = {r["chunk_id"] for r in train + val}
     seed = [s for s in read_jsonl(os.path.join(ROOT, "data", "seed_sections.jsonl"))
-            if s["id"] not in gold and s["id"] not in used and not s["flags"]]
+            if s["id"] not in gold and s["id"] not in used and not s["flags"]
+            and s["medicine_id"] != "framycetin"]  # skipped everywhere (industrial raw-material label, PLAN.md section 4)
     for s in sorted(seed, key=lambda s: s["id"]):
         assert s["medicine_id"] not in test_meds
         for lang in ("kn", "hi"):

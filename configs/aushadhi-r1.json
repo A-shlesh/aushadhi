@@ -1,0 +1,26 @@
+{
+ "_comment": "Qwen3.5 4B instruct, 4-bit GGUF (what the phone runs) on llama.cpp CPU. FROZEN in Phase 3 (6 Dec 2026): baseline, trained model and app use these settings; the trained model changes only model_name/model_path. max_tokens 1024: Kannada needs ~4.9 tokens/word, the longest gold Kannada row is 645 tokens. Thinking off via chat_template_kwargs. Paths are relative to the repo root or a parent folder (models/ and tools/ are git-ignored).",
+ "model_name": "aushadhi-r1 (Qwen/Qwen3.5-4B + AutoScientist LoRA run 7b81f2c6, merged, Q4_K_M, pre-tokenizer qwen35)",
+ "model_path": "models/aushadhi-r1-Q4_K_M.gguf",
+ "quant": "Q4_K_M",
+ "server_bin": "tools/llama.cpp/llama-server.exe",
+ "llama_cpp_build": "b12843 (llama-b12843-bin-win-cpu-x64.zip)",
+ "port": 8089,
+ "threads": 8,
+ "ctx": 4096,
+ "server_args": [
+  "--jinja"
+ ],
+ "chat_template_kwargs": {
+  "enable_thinking": false
+ },
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.9,
+  "top_k": 40,
+  "min_p": 0.05,
+  "repeat_penalty": 1.05,
+  "max_tokens": 1024,
+  "seed": 42
+ }
+}
