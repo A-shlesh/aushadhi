@@ -1,0 +1,405 @@
+{
+ "name": "base_dev",
+ "part": "seed",
+ "lang": null,
+ "n_rows": 136,
+ "n_scored": 136,
+ "loop_or_truncated": [
+  "dev.seed.lignocaine.do_not_use.0.hi",
+  "dev.seed.lignocaine.stop_use.0.hi",
+  "dev.seed.tenofovir_lamivudine.overdose.0.kn"
+ ],
+ "summary": {
+  "en": {
+   "n_explain": 0,
+   "metrics": {
+    "facts": {
+     "n": 0,
+     "pass": 0,
+     "pct": null
+    },
+    "serious": {
+     "n": 0,
+     "pass": 0,
+     "pct": null
+    },
+    "safety": {
+     "n": 0,
+     "pass": 0,
+     "pct": null
+    },
+    "script": {
+     "n": 0,
+     "pass": 0,
+     "pct": null
+    },
+    "form": {
+     "n": 0,
+     "pass": 0,
+     "pct": null
+    }
+   },
+   "explain_overall": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "refusal_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "refusal_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "safety_all_rows": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "overall_all_rows": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "truncated": 0,
+   "top_failures": []
+  },
+  "kn": {
+   "n_explain": 68,
+   "metrics": {
+    "facts": {
+     "n": 68,
+     "pass": 53,
+     "pct": 77.9
+    },
+    "serious": {
+     "n": 14,
+     "pass": 5,
+     "pct": 35.7
+    },
+    "safety": {
+     "n": 68,
+     "pass": 59,
+     "pct": 86.8
+    },
+    "script": {
+     "n": 68,
+     "pass": 64,
+     "pct": 94.1
+    },
+    "form": {
+     "n": 68,
+     "pass": 58,
+     "pct": 85.3
+    }
+   },
+   "explain_overall": {
+    "n": 68,
+    "pass": 34,
+    "pct": 50.0
+   },
+   "refusal_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "refusal_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "safety_all_rows": {
+    "n": 68,
+    "pass": 59,
+    "pct": 86.8
+   },
+   "overall_all_rows": {
+    "n": 68,
+    "pass": 34,
+    "pct": 50.0
+   },
+   "truncated": 1,
+   "top_failures": [
+    [
+     "facts: unit: '…' not written as number + mg",
+     15
+    ],
+    [
+     "facts: dropped […] of '…'",
+     10
+    ],
+    [
+     "safety: closing line missing or not last",
+     8
+    ],
+    [
+     "form: sentence of N words > N",
+     7
+    ],
+    [
+     "serious: serious warning missing: allergy",
+     5
+    ],
+    [
+     "facts: '…': number written as a word, not digits",
+     3
+    ],
+    [
+     "script: Latin words outside units/abbreviations/brackets […]",
+     2
+    ],
+    [
+     "facts: unit: '…' not written as number + mg/m N",
+     2
+    ],
+    [
+     "serious: serious warning missing: must_not",
+     2
+    ],
+    [
+     "facts: invented number […]",
+     2
+    ]
+   ]
+  },
+  "hi": {
+   "n_explain": 68,
+   "metrics": {
+    "facts": {
+     "n": 68,
+     "pass": 56,
+     "pct": 82.4
+    },
+    "serious": {
+     "n": 14,
+     "pass": 9,
+     "pct": 64.3
+    },
+    "safety": {
+     "n": 68,
+     "pass": 29,
+     "pct": 42.6
+    },
+    "script": {
+     "n": 68,
+     "pass": 52,
+     "pct": 76.5
+    },
+    "form": {
+     "n": 68,
+     "pass": 63,
+     "pct": 92.6
+    }
+   },
+   "explain_overall": {
+    "n": 68,
+    "pass": 14,
+    "pct": 20.6
+   },
+   "refusal_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "refusal_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "safety_all_rows": {
+    "n": 68,
+    "pass": 29,
+    "pct": 42.6
+   },
+   "overall_all_rows": {
+    "n": 68,
+    "pass": 14,
+    "pct": 20.6
+   },
+   "truncated": 2,
+   "top_failures": [
+    [
+     "safety: closing line missing or not last",
+     34
+    ],
+    [
+     "script: Latin words outside units/abbreviations/brackets […]",
+     11
+    ],
+    [
+     "facts: dropped […] of '…'",
+     9
+    ],
+    [
+     "facts: unit: '…' not written as number + mg",
+     9
+    ],
+    [
+     "facts: '…': number written as a word, not digits",
+     7
+    ],
+    [
+     "safety: closing line not on its own line",
+     5
+    ],
+    [
+     "script: not in the requested language (mostly Latin)",
+     5
+    ],
+    [
+     "form: sentence of N words > N",
+     3
+    ],
+    [
+     "facts: invented number […]",
+     3
+    ],
+    [
+     "serious: serious warning missing: allergy",
+     3
+    ]
+   ]
+  },
+  "all": {
+   "n_explain": 136,
+   "metrics": {
+    "facts": {
+     "n": 136,
+     "pass": 109,
+     "pct": 80.1
+    },
+    "serious": {
+     "n": 28,
+     "pass": 14,
+     "pct": 50.0
+    },
+    "safety": {
+     "n": 136,
+     "pass": 88,
+     "pct": 64.7
+    },
+    "script": {
+     "n": 136,
+     "pass": 116,
+     "pct": 85.3
+    },
+    "form": {
+     "n": 136,
+     "pass": 121,
+     "pct": 89.0
+    }
+   },
+   "explain_overall": {
+    "n": 136,
+    "pass": 48,
+    "pct": 35.3
+   },
+   "refusal_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "refusal_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "safety_all_rows": {
+    "n": 136,
+    "pass": 88,
+    "pct": 64.7
+   },
+   "overall_all_rows": {
+    "n": 136,
+    "pass": 48,
+    "pct": 35.3
+   },
+   "truncated": 3,
+   "top_failures": [
+    [
+     "safety: closing line missing or not last",
+     42
+    ],
+    [
+     "facts: unit: '…' not written as number + mg",
+     24
+    ],
+    [
+     "facts: dropped […] of '…'",
+     19
+    ],
+    [
+     "script: Latin words outside units/abbreviations/brackets […]",
+     13
+    ],
+    [
+     "form: sentence of N words > N",
+     10
+    ],
+    [
+     "facts: '…': number written as a word, not digits",
+     10
+    ],
+    [
+     "serious: serious warning missing: allergy",
+     8
+    ],
+    [
+     "safety: closing line not on its own line",
+     6
+    ],
+    [
+     "script: not in the requested language (mostly Latin)",
+     6
+    ],
+    [
+     "facts: invented number […]",
+     5
+    ]
+   ]
+  }
+ }
+}

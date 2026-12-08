@@ -1,0 +1,38 @@
+{
+ "name": "base_dev",
+ "config_file": "configs/qwen3.5-4b.json",
+ "model_name": "bartowski/Qwen_Qwen3.5-4B-GGUF (from Qwen/Qwen3.5-4B)",
+ "model_file": "Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+ "model_sha256": "13c16f426047e2de38cd075bdade4a7bcbc8c774384876f677740cda65f8a983",
+ "quant": "Q4_K_M",
+ "runtime": "llama.cpp llama-server (CPU)",
+ "llama_cpp_version": "version: 1.1.0-dev (build 12843, commit 918fe468d) built with Clang 22.1.8 for Windows x86_64",
+ "threads": 8,
+ "ctx": 4096,
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.9,
+  "top_k": 40,
+  "min_p": 0.05,
+  "repeat_penalty": 1.05,
+  "max_tokens": 1024,
+  "seed": 42
+ },
+ "chat_template_kwargs": {
+  "enable_thinking": false
+ },
+ "system_prompt_file": "prompts/system.txt",
+ "system_prompt_sha256": "0ceee53d17def7ee94289e18208acc5e0fee1bf9b119d55f8d5210d9f9eb2a18",
+ "system_prompt_tokens": 776,
+ "prompt_placement": "system",
+ "rows_files": [
+  "eval/dev_rows.jsonl"
+ ],
+ "n_rows": 256,
+ "ms_per_row_median": 39319,
+ "ms_per_row_mean": 42516,
+ "gen_tok_per_s_median": 8.17,
+ "truncated_rows": 3,
+ "rows_with_reasoning": 0,
+ "date": "2026-12-08 19:21"
+}

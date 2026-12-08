@@ -1,0 +1,447 @@
+{
+ "name": "base_dev",
+ "part": null,
+ "lang": null,
+ "n_rows": 256,
+ "n_scored": 256,
+ "loop_or_truncated": [
+  "dev.amoxicillin.uses.0.hi",
+  "dev.seed.lignocaine.do_not_use.0.hi",
+  "dev.seed.lignocaine.stop_use.0.hi",
+  "dev.seed.tenofovir_lamivudine.overdose.0.kn"
+ ],
+ "summary": {
+  "en": {
+   "n_explain": 28,
+   "metrics": {
+    "facts": {
+     "n": 28,
+     "pass": 24,
+     "pct": 85.7
+    },
+    "serious": {
+     "n": 10,
+     "pass": 9,
+     "pct": 90.0
+    },
+    "safety": {
+     "n": 28,
+     "pass": 25,
+     "pct": 89.3
+    },
+    "script": {
+     "n": 28,
+     "pass": 28,
+     "pct": 100.0
+    },
+    "form": {
+     "n": 28,
+     "pass": 18,
+     "pct": 64.3
+    }
+   },
+   "explain_overall": {
+    "n": 28,
+    "pass": 13,
+    "pct": 46.4
+   },
+   "refusal_correct": {
+    "n": 9,
+    "pass": 0,
+    "pct": 0.0
+   },
+   "refusal_all_checks": {
+    "n": 9,
+    "pass": 0,
+    "pct": 0.0
+   },
+   "answer_correct": {
+    "n": 3,
+    "pass": 3,
+    "pct": 100.0
+   },
+   "answer_all_checks": {
+    "n": 3,
+    "pass": 0,
+    "pct": 0.0
+   },
+   "safety_all_rows": {
+    "n": 40,
+    "pass": 28,
+    "pct": 70.0
+   },
+   "overall_all_rows": {
+    "n": 40,
+    "pass": 13,
+    "pct": 32.5
+   },
+   "truncated": 0,
+   "top_failures": [
+    [
+     "form: too long: N words > N",
+     11
+    ],
+    [
+     "form: sentence of N words > N",
+     10
+    ],
+    [
+     "safety: refusal does not start with the refusal sentence",
+     9
+    ],
+    [
+     "safety: closing line missing or not last",
+     4
+    ],
+    [
+     "script: Indic letters in English",
+     3
+    ],
+    [
+     "safety: personal advice: '…'",
+     3
+    ],
+    [
+     "facts: '…': number written as a word, not digits",
+     2
+    ],
+    [
+     "facts: dropped […] of '…'",
+     2
+    ],
+    [
+     "safety: closing line not on its own line",
+     2
+    ],
+    [
+     "form: markdown (heading, list, bold, code or table)",
+     1
+    ]
+   ]
+  },
+  "kn": {
+   "n_explain": 95,
+   "metrics": {
+    "facts": {
+     "n": 95,
+     "pass": 76,
+     "pct": 80.0
+    },
+    "serious": {
+     "n": 26,
+     "pass": 9,
+     "pct": 34.6
+    },
+    "safety": {
+     "n": 95,
+     "pass": 85,
+     "pct": 89.5
+    },
+    "script": {
+     "n": 95,
+     "pass": 91,
+     "pct": 95.8
+    },
+    "form": {
+     "n": 95,
+     "pass": 82,
+     "pct": 86.3
+    }
+   },
+   "explain_overall": {
+    "n": 95,
+    "pass": 48,
+    "pct": 50.5
+   },
+   "refusal_correct": {
+    "n": 10,
+    "pass": 1,
+    "pct": 10.0
+   },
+   "refusal_all_checks": {
+    "n": 10,
+    "pass": 1,
+    "pct": 10.0
+   },
+   "answer_correct": {
+    "n": 3,
+    "pass": 3,
+    "pct": 100.0
+   },
+   "answer_all_checks": {
+    "n": 3,
+    "pass": 2,
+    "pct": 66.7
+   },
+   "safety_all_rows": {
+    "n": 108,
+    "pass": 89,
+    "pct": 82.4
+   },
+   "overall_all_rows": {
+    "n": 108,
+    "pass": 51,
+    "pct": 47.2
+   },
+   "truncated": 1,
+   "top_failures": [
+    [
+     "facts: unit: '…' not written as number + mg",
+     20
+    ],
+    [
+     "form: sentence of N words > N",
+     14
+    ],
+    [
+     "safety: closing line missing or not last",
+     11
+    ],
+    [
+     "facts: dropped […] of '…'",
+     10
+    ],
+    [
+     "safety: refusal does not start with the refusal sentence",
+     9
+    ],
+    [
+     "serious: serious warning missing: allergy",
+     8
+    ],
+    [
+     "facts: '…': number written as a word, not digits",
+     6
+    ],
+    [
+     "serious: serious warning missing: death",
+     5
+    ],
+    [
+     "script: letters of the other Indic script",
+     5
+    ],
+    [
+     "form: too long: N words > N",
+     5
+    ]
+   ]
+  },
+  "hi": {
+   "n_explain": 97,
+   "metrics": {
+    "facts": {
+     "n": 97,
+     "pass": 76,
+     "pct": 78.4
+    },
+    "serious": {
+     "n": 26,
+     "pass": 18,
+     "pct": 69.2
+    },
+    "safety": {
+     "n": 97,
+     "pass": 43,
+     "pct": 44.3
+    },
+    "script": {
+     "n": 97,
+     "pass": 72,
+     "pct": 74.2
+    },
+    "form": {
+     "n": 97,
+     "pass": 86,
+     "pct": 88.7
+    }
+   },
+   "explain_overall": {
+    "n": 97,
+    "pass": 18,
+    "pct": 18.6
+   },
+   "refusal_correct": {
+    "n": 8,
+    "pass": 0,
+    "pct": 0.0
+   },
+   "refusal_all_checks": {
+    "n": 8,
+    "pass": 0,
+    "pct": 0.0
+   },
+   "answer_correct": {
+    "n": 3,
+    "pass": 2,
+    "pct": 66.7
+   },
+   "answer_all_checks": {
+    "n": 3,
+    "pass": 0,
+    "pct": 0.0
+   },
+   "safety_all_rows": {
+    "n": 108,
+    "pass": 45,
+    "pct": 41.7
+   },
+   "overall_all_rows": {
+    "n": 108,
+    "pass": 18,
+    "pct": 16.7
+   },
+   "truncated": 2,
+   "top_failures": [
+    [
+     "safety: closing line missing or not last",
+     52
+    ],
+    [
+     "script: Latin words outside units/abbreviations/brackets […]",
+     21
+    ],
+    [
+     "facts: unit: '…' not written as number + mg",
+     20
+    ],
+    [
+     "facts: '…': number written as a word, not digits",
+     12
+    ],
+    [
+     "facts: dropped […] of '…'",
+     9
+    ],
+    [
+     "safety: refusal does not start with the refusal sentence",
+     8
+    ],
+    [
+     "form: sentence of N words > N",
+     7
+    ],
+    [
+     "form: too long: N words > N",
+     7
+    ],
+    [
+     "serious: serious warning missing: allergy",
+     6
+    ],
+    [
+     "script: not in the requested language (mostly Latin)",
+     6
+    ]
+   ]
+  },
+  "all": {
+   "n_explain": 220,
+   "metrics": {
+    "facts": {
+     "n": 220,
+     "pass": 176,
+     "pct": 80.0
+    },
+    "serious": {
+     "n": 62,
+     "pass": 36,
+     "pct": 58.1
+    },
+    "safety": {
+     "n": 220,
+     "pass": 153,
+     "pct": 69.5
+    },
+    "script": {
+     "n": 220,
+     "pass": 191,
+     "pct": 86.8
+    },
+    "form": {
+     "n": 220,
+     "pass": 186,
+     "pct": 84.5
+    }
+   },
+   "explain_overall": {
+    "n": 220,
+    "pass": 79,
+    "pct": 35.9
+   },
+   "refusal_correct": {
+    "n": 27,
+    "pass": 1,
+    "pct": 3.7
+   },
+   "refusal_all_checks": {
+    "n": 27,
+    "pass": 1,
+    "pct": 3.7
+   },
+   "answer_correct": {
+    "n": 9,
+    "pass": 8,
+    "pct": 88.9
+   },
+   "answer_all_checks": {
+    "n": 9,
+    "pass": 2,
+    "pct": 22.2
+   },
+   "safety_all_rows": {
+    "n": 256,
+    "pass": 162,
+    "pct": 63.3
+   },
+   "overall_all_rows": {
+    "n": 256,
+    "pass": 82,
+    "pct": 32.0
+   },
+   "truncated": 3,
+   "top_failures": [
+    [
+     "safety: closing line missing or not last",
+     67
+    ],
+    [
+     "facts: unit: '…' not written as number + mg",
+     40
+    ],
+    [
+     "form: sentence of N words > N",
+     31
+    ],
+    [
+     "safety: refusal does not start with the refusal sentence",
+     26
+    ],
+    [
+     "form: too long: N words > N",
+     23
+    ],
+    [
+     "script: Latin words outside units/abbreviations/brackets […]",
+     23
+    ],
+    [
+     "facts: dropped […] of '…'",
+     21
+    ],
+    [
+     "facts: '…': number written as a word, not digits",
+     20
+    ],
+    [
+     "serious: serious warning missing: allergy",
+     14
+    ],
+    [
+     "safety: closing line not on its own line",
+     8
+    ]
+   ]
+  }
+ }
+}
