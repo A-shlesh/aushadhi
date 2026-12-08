@@ -114,6 +114,30 @@ def spot_fixes(rows):
     return rows
 
 
+def test_text_keys():
+    """Label text of the frozen test chunks (first 200 chars), to keep word-for-word test text out of training."""
+    return [norm(t["text"])[:200] for t in read_jsonl(os.path.join(ROOT, "data", "test_sections.jsonl"))]
+
+
+def label_text(prompt):
+    return prompt.split("Label text:\n", 1)[-1]
+
+
+def overlaps_test(row, keys, full_tests):
+    """True if the row's label text contains a test chunk's opening text, or is itself (60+ chars) inside a test
+    chunk. Catches one-line OTC/Rx boilerplate shared across labels ("If pregnant or breast-feeding, ...")."""
+    lt = norm(label_text(row["prompt"]))
+    return any(k in lt for k in keys) or (len(lt) >= 60 and any(lt in t for t in full_tests))
+
+
+def drop_test_overlap(rows):
+    keys = test_text_keys()
+    full_tests = [norm(t["text"]) for t in read_jsonl(os.path.join(ROOT, "data", "test_sections.jsonl"))]
+    out = [r for r in rows if not overlaps_test(r, keys, full_tests)]
+    print("rows whose label text also appears in a test chunk dropped:", len(rows) - len(out))
+    return out
+
+
 def cap_refusals(rows, rng):
     ref = [r for r in rows if r["kind"] == "refusal" and r["source"] != "gold"]
     if len(ref) <= REFUSAL_CAP:
@@ -175,6 +199,9 @@ def checks(rows, val_meds):
     res["eval prompt overlap"] = sum(norm(r["prompt"]) in eval_prompts for r in rows)
     res["eval question overlap"] = sum(norm(r["question"]) in eval_q for r in rows if r["question"])
     res["gold chunk reused by non-gold row"] = sum(r["chunk_id"] in gold_chunks for r in rows if r["source"] != "gold")
+    keys = test_text_keys()
+    full_tests = [norm(t["text"]) for t in read_jsonl(os.path.join(ROOT, "data", "test_sections.jsonl"))]
+    res["test chunk label text in prompt"] = sum(overlaps_test(r, keys, full_tests) for r in rows)
     res["duplicate prompts"] = len(rows) - len({norm(r["prompt"]) for r in rows})
     res["val medicine also in train"] = len(val_meds & {r["medicine"] for r in rows if r["medicine"] not in val_meds})
     res["bad text (empty or U+FFFD)"] = sum(not r["completion"].strip() or "�" in (r["completion"] + r["prompt"])
@@ -225,6 +252,7 @@ def main():
     rows, c = cap_refusals(rows, rng)
     print("refusal rows sampled out:", c)
     val_meds = split_val(rows, rng)
+    rows = drop_test_overlap(rows)  # after the val split, so the split and refusal sample stay as they were
     checks(rows, val_meds)
     train = [r for r in rows if r["medicine"] not in val_meds]
     val = [r for r in rows if r["medicine"] in val_meds]

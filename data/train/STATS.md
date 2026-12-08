@@ -4,8 +4,8 @@ Built by `scripts/assemble_train.py` (seeded; every check is an assert). Files:
 
 | File | Rows | What |
 |---|---|---|
-| `train.jsonl` | 4,088 | id, source, lang, section, kind, medicine, chunk_id, question, prompt (user message), completion |
-| `val.jsonl` | 234 | same; 10 whole train medicines held out |
+| `train.jsonl` | 4,011 | id, source, lang, section, kind, medicine, chunk_id, question, prompt (user message), completion |
+| `val.jsonl` | 224 | same; 10 whole train medicines held out |
 | `train.csv` / `val.csv` | same | `prompt, completion` for AutoScientist; prompt = `prompts/system.txt` + blank line + user message. Git-ignored (22 MB); rebuild with the script |
 | `spot_fixes.jsonl` | 10 | drops / text fixes from the final spot-read |
 
@@ -15,23 +15,27 @@ or Hindi. It only restates the label, keeps every serious warning, writes number
 fixed "ask your doctor or pharmacist" line. Personal-advice questions get the fixed refusal opener plus the
 relevant label line; label-only questions get an answer from the label.
 
-## Size and mix (train + val = 4,322)
+## Size and mix (train + val = 4,235)
 
 | | English | Kannada | Hindi | Total |
 |---|---|---|---|---|
-| explain | 1,236 | 1,246 | 1,170 | 3,652 |
-| refusal | 151 | 151 | 151 | 453 |
-| answer | 80 | 72 | 65 | 217 |
-| **total** | 1,467 | 1,469 | 1,386 | 4,322 |
+| explain | 1,217 | 1,223 | 1,147 | 3,587 |
+| refusal | 147 | 150 | 148 | 445 |
+| answer | 76 | 67 | 60 | 203 |
+| **total** | 1,440 | 1,440 | 1,355 | 4,235 |
 
-- Question rows: 670 = 15.5% of the set; refusal : answer = 2.1 : 1.
-- Sources: improve-en 1,196, improve-kn 1,206, improve-hi 1,130, question-invent 248, question-expand-hi 180,
-  question-expand-kn 170, gold 192 (all gold in train).
+- Question rows: 648 = 15.3% of the set; refusal : answer = 2.2 : 1.
+- Sources: improve-en 1,179, improve-kn 1,185, improve-hi 1,109, question-invent 236, question-expand-hi 175,
+  question-expand-kn 165, gold 186 (all gold in train; 6 gold rows dropped by the test-overlap rule).
 - Medicines: 191 (172 train medicines + 19 gold seed medicines). Val medicines: amoxicillin, fluconazole,
   folic_acid, gefitinib, haloperidol, miltefosine, nevirapine, sodium_valproate, telmisartan, trihexyphenidyl.
 - Sections: warnings 730, dosage 705, uses 570, side_effects 501, contraindications 417, overdose 301,
-  children 298, boxed_warning 252, pregnancy 207, OTC sections 341.
-- Explain length (words, median / max): en 105 / 168, kn 75 / 167, hi 124 / 228.
+  children 250, boxed_warning 252, pregnancy 207, OTC sections 303.
+- Explain length (words, median / max): en 105 / 168, kn 75 / 167, hi 125 / 228.
+- **Test-text overlap rule:** 87 rows were dropped whose label text also appears word for word in a frozen test chunk.
+  These were one-line boilerplate shared across labels ("If pregnant or breast-feeding, ask a health professional
+  before use.", "Safety and effectiveness in pediatric patients have not been established.") and one partial
+  corticosteroid paragraph. `assemble_train.py` asserts 0 such rows.
 
 ## How it was made
 1. `select_train_chunks.py`: 1,524 clean chunks from 172 train medicines (flagged chunks and framycetin skipped),
