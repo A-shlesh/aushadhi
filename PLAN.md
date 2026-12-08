@@ -1,7 +1,7 @@
-# Aushadhi — Offline Medicine-Label Explainer (Plan v12, 8 Dec 2026)
+# Aushadhi — Offline Medicine-Label Explainer (Plan v13, 8 Dec 2026)
 
 **Hackathon:** Adaptive Intelligence Challenge by Adaption (on HackCulture)
-**Submission window:** 10 Dec 6 PM – 17 Dec 11:59 PM IST · **Our target: submit 15 Dec** · AMA 2: 16 Dec 6 PM · Top 10: 19 Dec · Winners: 21 Dec
+**Submission window:** 10 Dec 6 PM – 17 Dec 11:59 PM IST · **Our target: submit 16 Dec** (moved from 15 Dec on 8 Dec; 17 Dec is buffer only) · AMA 2: 16 Dec 6 PM · Top 10: 19 Dec · Winners: 21 Dec
 **Builder:** Ashlesh Shetty (solo). Reads English, Kannada and Hindi → native reviewer for all three languages.
 **Name:** Aushadhi (ಔಷಧಿ / औषधि = medicine). Repo + model e.g. `aushadhi-4b`.
 
@@ -106,10 +106,10 @@ A small open model that **explains official medicine labels in plain language, i
 | 2 | Gold explanations | 6–8 Dec | sub-chat + Ashlesh | ✅ built 6 Dec: `data/STYLE.md`, `data/gold/` = 120 gold rows (40 chunks, 19 medicines × en/kn/hi) + 72 refusal/answer rows (18 refusal + 6 answer × 3); all pass `check_gold.py`. Style decisions approved + all 192 rows native-reviewed OK, no fixes (6 Dec); framycetin skipped |
 | 3 | Eval + baseline | 6–8 Dec | sub-chat | ✅ done 6 Dec: frozen `prompts/system.txt` + config (max_tokens 1024) + `eval/test_rows.jsonl` (303 explain + 45 refusal + 15 answer); checkers (held-out 90.2%, 0 false fails); baseline scores in section 11 + `eval/baseline_report.md` |
 | 4 | Generate + clean data | 8–10 Dec | Adaption + sub-chat | ✅ done 8 Dec: `data/train/` train 4,011 + val 224 (10 whole medicines); en 1,440 / kn 1,440 / hi 1,355; explain 3,587, refusal 445, answer 203; 191 medicines; 87 rows sharing test-chunk boilerplate dropped. Improve direct en/kn/hi + Invent questions + Expand (Localize) question translation + Visualize (3 screenshots); Forge tried twice, dropped (poor questions). Filter kept 77.9% explain / 84.8% questions; 0 leakage by code; spot-read by 3 model reviewers (4/60 wrong, fixed). 78 credits (1,149 left). Rebuild is deterministic. |
-| 5 | Train + improve | 10–12 Dec | Adaption | Tiny AutoScientist on Qwen3.5 4B, ≥1,000 rows, original completions, no augmentation; ~3 h train + ~1 h merge/GGUF + ~4 h eval per round; 1–2 fix-and-retrain rounds; clearly beats baseline |
+| 5 | Train + improve | 8–14 Dec | Adaption | Tiny AutoScientist on Qwen3.5 4B, ≥1,000 rows, original completions, no augmentation; ~3 h train + ~1 h merge/GGUF + ~4 h eval per round; 1–2 fix-and-retrain rounds; clearly beats baseline |
 | 6a | Merge + GGUF dry run | 7–9 Dec | sub-chat | ✅ done 7 Dec: merge + GGUF scripted (~10 min), runs in llama-server (9.1 tok/s); tokenizer risk found. Phone test moved to Phase 6 |
-| 6 | Phone + web demo | 12–14 Dec | sub-chat + phone | 4-bit GGUF offline on Android, airplane-mode recording; HF Space with language switch + English beside |
-| 7 | Release + submit | 14–15 Dec | sub-chat + Ashlesh | HF + Kaggle model + dataset with cards; README; eval report; one HackCulture submission (no edits after!) |
+| 6 | Phone + web demo | 13–15 Dec | sub-chat + phone | 4-bit GGUF offline on Android, airplane-mode recording; HF Space with language switch + English beside |
+| 7 | Release + submit | 15–16 Dec | sub-chat + Ashlesh | HF + Kaggle model + dataset with cards; README; eval report; one HackCulture submission (no edits after!) |
 
 ## 10. Reusable from the old project
 Old folder: `C:\Workspace\hackathons\adaption` (the old cricket project). Reuse ideas and code, not cricket data:
