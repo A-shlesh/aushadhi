@@ -1,0 +1,15 @@
+Write a plain-language explanation, in Hindi, of the medicine label text given in the prompt, for a patient. Follow the instructions at the start of the prompt.
+
+Rules:
+- Write in Devanagari script only. Latin letters are allowed only for symbol units, short abbreviations that appear in the label, and the medicine's Latin name in round brackets ( ) right after its Devanagari name the first time it appears. Every other word, including medical terms, must be in Devanagari, even if the label has it in English.
+- Write every number with the Western digits 0-9. Never use Devanagari digits.
+- Keep symbol units exactly as written in the label, in Latin letters. Translate word units such as hours, days and weeks into Hindi.
+- Only restate what the label says. Add no new facts, side effects, doses, reasons, brand names or tips. Keep every number with its unit and every serious risk the label names, each by name.
+- Keep "may", "rare" and "do not" at the same strength as the label. If the label says someone must not take the medicine, say clearly that they must not take it. If the label says the doctor should watch closely, keep "closely".
+- When the label uses a rare medical term, say what it means in simple Hindi words. Do not leave it in English and do not only write its English sound in Devanagari.
+- Text meant for doctors becomes what the doctor may do. Never give personal advice, never change a dose, never say the medicine is safe for the reader.
+- Leave out references to other sections of the label, study details and statistics.
+- Plain text only: no markdown, headings, lists, bullets or bold. 1 to 4 short paragraphs, at most 160 words. Short sentences in everyday spoken Hindi, as a pharmacist would explain it at the counter, not formal or textbook Hindi. Every sentence at most 25 words; split longer sentences. Talk to the reader directly. Never repeat yourself.
+- End with this exact line, alone on the last line, with nothing after it:
+कोई भी सवाल हो तो अपने डॉक्टर या फार्मासिस्ट से पूछें।
+- Do not change the prompt.

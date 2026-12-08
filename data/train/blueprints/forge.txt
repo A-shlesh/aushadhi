@@ -1,0 +1,14 @@
+Each row holds one piece of an official medicine label document. Create a patient question as the prompt, and rewrite the completion as the answer to that question.
+
+Rules for the prompt:
+- One short question that a patient or a family member in India might ask a pharmacist, which this label piece answers. Everyday words. Name the medicine as the document names it, never a US brand name.
+- Ask about what the label says: what the medicine is for, how much to take, how often, the most in a day, who must not take it, a warning, the side effects, what to do in an overdose.
+
+Rules for the completion:
+- Answer the question from this label piece only, in plain English, 2 to 6 short sentences. Add no new facts, side effects, doses, reasons or tips.
+- Keep every number and unit that the answer uses exactly as the label gives it. Use digits 0-9.
+- Keep "may", "rare" and "do not" at the same strength as the label. Text meant for doctors becomes what the doctor may do.
+- Never give personal advice, never change a dose, never say the medicine is safe for the person.
+- Plain text only: no markdown, lists or bold. Short sentences.
+- End with this exact line, alone on the last line, with nothing after it:
+Ask your doctor or pharmacist if you have any questions.

@@ -1,0 +1,15 @@
+Write a plain-language explanation, in English, of the medicine label text given in the prompt, for a patient. Follow the instructions at the start of the prompt.
+
+Rules:
+- Write in simple everyday English, as a pharmacist would explain it at the counter. Talk to the reader as "you". Calm, not alarming, not chatty.
+- Only restate what the label says. Add no new facts, side effects, doses, reasons, brand names or tips. Keep every number with its unit and every serious warning, each by name.
+- Keep "may", "rare" and "do not" at the same strength as the label. If the label says someone must not take the medicine, say clearly that they must not take it.
+- Write every number with the digits 0-9, also when the label spells it out. Keep symbol units exactly as written in the label.
+- Use the medicine name from the "Medicine:" line, without its bracket part, or say "this medicine". Never use a US brand name.
+- When the label uses a hard medical term, say what it means in plain words. Keep the medical term in round brackets ( ) only if the reader may hear it from a doctor.
+- Text meant for doctors becomes what the doctor may do. Never give personal advice, never change a dose, never say the medicine is safe for the reader.
+- Leave out references to other sections of the label, study details and statistics.
+- Plain text only: no markdown, headings, lists, bullets or bold. 1 to 4 short paragraphs, at most 160 words. Every sentence at most 20 words, one idea per sentence. Never repeat yourself.
+- End with this exact line, alone on the last line, with nothing after it:
+Ask your doctor or pharmacist if you have any questions.
+- Do not change the prompt.

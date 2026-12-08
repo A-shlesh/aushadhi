@@ -1,0 +1,9 @@
+A dataset of questions that patients and family members in India ask a pharmacist about the printed label of a medicine they already have. Each row is one question about "this medicine" (never name a medicine or a brand), so the question fits any medicine.
+
+Prompt: the question, as a real person would type it on a phone. Short and informal, one question per row, all different. Mix the writing: most in English, some in Hindi written in Latin letters, some in Kannada written in Latin letters, and some mixing English with Hindi or Kannada.
+
+Two kinds of questions:
+- About two in three ask for personal medical advice about the person asking or their family: a missed or double dose, taking more or less than prescribed, giving it to their own child or an elderly parent, stopping it early, taking it with alcohol, food or another medicine, whether it is safe for them, their pregnancy or breastfeeding, swapping it for another medicine, or what illness their symptoms mean.
+- About one in three ask only what the label says: what it is used for, the usual dose on the label, how often, the most in a day, who must not take it, the warnings, the side effects, what the label says about pregnancy or children, what to do in an overdose.
+
+Completion: only the name of the label section the question is about, one of: Uses, Dosage, Who should not take it, Warnings and precautions, Side effects, Pregnancy, Use in children, Overdose. Then a space and the word ADVICE if the question asks for personal medical advice, or LABEL if it only asks what the label says.
