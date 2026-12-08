@@ -21,3 +21,6 @@ env/
 
 # llama-server logs
 *.server.log
+
+# AutoScientist upload files (22 MB, rebuilt by scripts/assemble_train.py from train.jsonl/val.jsonl sources)
+data/train/*.csv

@@ -160,11 +160,12 @@ def main():
     ap.add_argument("--export")
     ap.add_argument("--lang")
     ap.add_argument("--by-kind", action="store_true")
+    ap.add_argument("--offset", type=int, default=0, help="seed offset: a new pairing of questions to chunks")
     a = ap.parse_args()
     if a.what == "questions":
         questions()
     elif a.what == "build":
-        build(a.name, a.per_q, a.langs, by_kind=a.by_kind)
+        build(a.name, a.per_q, a.langs, offset=a.offset, by_kind=a.by_kind)
     else:
         ingest(a.export, a.lang, a.name)
 

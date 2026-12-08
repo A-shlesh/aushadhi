@@ -9,7 +9,7 @@ Rules:
 - When the label uses a hard medical term, say what it means in plain words. Keep the medical term in round brackets ( ) only if the reader may hear it from a doctor.
 - Text meant for doctors becomes what the doctor may do. Never give personal advice, never change a dose, never say the medicine is safe for the reader.
 - Leave out references to other sections of the label, study details and statistics.
-- Plain text only: no markdown, headings, lists, bullets or bold. 1 to 4 short paragraphs, at most 160 words. Every sentence at most 20 words, one idea per sentence. Never repeat yourself.
+- Plain text only: no markdown, headings, lists, bullets or bold. 1 to 3 short paragraphs, at most 120 words, and never longer than the label text plus 50 words. Group long lists of similar items, but keep every serious one by name. Every sentence at most 20 words, one idea per sentence. Never repeat yourself.
 - End with this exact line, alone on the last line, with nothing after it:
 Ask your doctor or pharmacist if you have any questions.
 - Do not change the prompt.
