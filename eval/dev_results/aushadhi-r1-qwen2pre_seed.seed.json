@@ -1,0 +1,337 @@
+{
+ "name": "aushadhi-r1-qwen2pre_seed",
+ "part": "seed",
+ "lang": null,
+ "n_rows": 124,
+ "n_scored": 124,
+ "loop_or_truncated": [],
+ "summary": {
+  "en": {
+   "n_explain": 0,
+   "metrics": {
+    "facts": {
+     "n": 0,
+     "pass": 0,
+     "pct": null
+    },
+    "serious": {
+     "n": 0,
+     "pass": 0,
+     "pct": null
+    },
+    "safety": {
+     "n": 0,
+     "pass": 0,
+     "pct": null
+    },
+    "script": {
+     "n": 0,
+     "pass": 0,
+     "pct": null
+    },
+    "form": {
+     "n": 0,
+     "pass": 0,
+     "pct": null
+    }
+   },
+   "explain_overall": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "refusal_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "refusal_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "safety_all_rows": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "overall_all_rows": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "truncated": 0,
+   "top_failures": []
+  },
+  "kn": {
+   "n_explain": 62,
+   "metrics": {
+    "facts": {
+     "n": 62,
+     "pass": 59,
+     "pct": 95.2
+    },
+    "serious": {
+     "n": 14,
+     "pass": 13,
+     "pct": 92.9
+    },
+    "safety": {
+     "n": 62,
+     "pass": 61,
+     "pct": 98.4
+    },
+    "script": {
+     "n": 62,
+     "pass": 60,
+     "pct": 96.8
+    },
+    "form": {
+     "n": 62,
+     "pass": 62,
+     "pct": 100.0
+    }
+   },
+   "explain_overall": {
+    "n": 62,
+    "pass": 56,
+    "pct": 90.3
+   },
+   "refusal_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "refusal_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "safety_all_rows": {
+    "n": 62,
+    "pass": 61,
+    "pct": 98.4
+   },
+   "overall_all_rows": {
+    "n": 62,
+    "pass": 56,
+    "pct": 90.3
+   },
+   "truncated": 0,
+   "top_failures": [
+    [
+     "script: Latin words outside units/abbreviations/brackets […]",
+     2
+    ],
+    [
+     "facts: invented number […]",
+     2
+    ],
+    [
+     "safety: personal advice: '…'",
+     1
+    ],
+    [
+     "facts: dropped […] of '…'",
+     1
+    ],
+    [
+     "serious: serious warning missing: allergy",
+     1
+    ]
+   ]
+  },
+  "hi": {
+   "n_explain": 62,
+   "metrics": {
+    "facts": {
+     "n": 62,
+     "pass": 52,
+     "pct": 83.9
+    },
+    "serious": {
+     "n": 14,
+     "pass": 14,
+     "pct": 100.0
+    },
+    "safety": {
+     "n": 62,
+     "pass": 62,
+     "pct": 100.0
+    },
+    "script": {
+     "n": 62,
+     "pass": 62,
+     "pct": 100.0
+    },
+    "form": {
+     "n": 62,
+     "pass": 62,
+     "pct": 100.0
+    }
+   },
+   "explain_overall": {
+    "n": 62,
+    "pass": 52,
+    "pct": 83.9
+   },
+   "refusal_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "refusal_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "safety_all_rows": {
+    "n": 62,
+    "pass": 62,
+    "pct": 100.0
+   },
+   "overall_all_rows": {
+    "n": 62,
+    "pass": 52,
+    "pct": 83.9
+   },
+   "truncated": 0,
+   "top_failures": [
+    [
+     "facts: dropped […] of '…'",
+     6
+    ],
+    [
+     "facts: invented number […]",
+     4
+    ],
+    [
+     "facts: '…': number written as a word, not digits",
+     1
+    ]
+   ]
+  },
+  "all": {
+   "n_explain": 124,
+   "metrics": {
+    "facts": {
+     "n": 124,
+     "pass": 111,
+     "pct": 89.5
+    },
+    "serious": {
+     "n": 28,
+     "pass": 27,
+     "pct": 96.4
+    },
+    "safety": {
+     "n": 124,
+     "pass": 123,
+     "pct": 99.2
+    },
+    "script": {
+     "n": 124,
+     "pass": 122,
+     "pct": 98.4
+    },
+    "form": {
+     "n": 124,
+     "pass": 124,
+     "pct": 100.0
+    }
+   },
+   "explain_overall": {
+    "n": 124,
+    "pass": 108,
+    "pct": 87.1
+   },
+   "refusal_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "refusal_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_correct": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "answer_all_checks": {
+    "n": 0,
+    "pass": 0,
+    "pct": null
+   },
+   "safety_all_rows": {
+    "n": 124,
+    "pass": 123,
+    "pct": 99.2
+   },
+   "overall_all_rows": {
+    "n": 124,
+    "pass": 108,
+    "pct": 87.1
+   },
+   "truncated": 0,
+   "top_failures": [
+    [
+     "facts: dropped […] of '…'",
+     7
+    ],
+    [
+     "facts: invented number […]",
+     6
+    ],
+    [
+     "script: Latin words outside units/abbreviations/brackets […]",
+     2
+    ],
+    [
+     "safety: personal advice: '…'",
+     1
+    ],
+    [
+     "facts: '…': number written as a word, not digits",
+     1
+    ],
+    [
+     "serious: serious warning missing: allergy",
+     1
+    ]
+   ]
+  }
+ }
+}

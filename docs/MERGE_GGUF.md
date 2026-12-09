@@ -145,6 +145,32 @@ Frozen checkers on the 6 kn/hi smoke rows: 2/6 (qwen2pre) vs 3/6 (normal). The t
 frozen eval and the phone. Write down the choice. Max tokens 1024 still fit: the longest gold completion is 769 (kn) / 585 (hi) tokens
 under the old split. Also worth asking Adaption whether their trainer can keep the base tokenizer as it is.
 
+### Decision (Phase 5, round 1 model, 9 Dec 2026): normal pre-tokenizer (`qwen35`)
+
+Both GGUFs of the round 1 model (`aushadhi-r1-Q4_K_M.gguf` sha256 `e3f7f48e…`, and the `qwen2pre` copy `86eca3fb…`)
+were run with `generate.py --placement user` on the 124 Kannada/Hindi **dev** seed rows (62 clean seed chunks that are
+not gold and not in train/val; framycetin skipped). Dev rows only, never `eval/test_rows.jsonl`. Frozen checkers via
+`scripts/run_dev_eval.py --part seed`:
+
+| explain rows (dev seed) | base (bartowski, system) | normal (`qwen35`) | `qwen2pre` |
+|---|---|---|---|
+| Kannada overall pass | 46.8% (29/62) | **91.9% (57/62)** | 90.3% (56/62) |
+| Hindi overall pass | 17.7% (11/62) | **83.9% (52/62)** | **83.9% (52/62)** |
+| All overall pass | 32.3% (40/124) | **87.9% (109/124)** | 87.1% (108/124) |
+| Facts | 78.2% | **92.7%** | 89.5% |
+| Serious-warning coverage | 50.0% | 92.9% | **96.4%** |
+| No advice + exact closing | 64.5% | 99.2% | 99.2% |
+| Script + digits | 83.9% | 96.8% | **98.4%** |
+| Form | 87.9% | 100% | 100% |
+| Loops / hit max_tokens | 3 | **0** | **0** |
+| Median generated tokens kn / hi | – | 382 / 325 | 368 / 328 |
+| Generation tok/s (median) | 8.17 | **8.66** | 8.44 |
+
+Row by row: both pass 101, only normal 8, only `qwen2pre` 7. The two are a tie within noise; the 6a worry (adapter only
+helps under the old split) did not show up with this much stronger adapter. **Choice: the normal GGUF** (one more pass,
+better facts, no metadata change, so any llama.cpp / PocketPal build reads it the standard way, slightly faster). It is
+used for the dev eval, the frozen test eval and the phone. The `qwen2pre` file is kept only as a record.
+
 ## Plan B: base GGUF + LoRA GGUF (quick laptop evals, not for the phone)
 
 ```bash
