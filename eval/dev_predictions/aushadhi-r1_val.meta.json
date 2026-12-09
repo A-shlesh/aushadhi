@@ -1,0 +1,38 @@
+{
+ "name": "aushadhi-r1_val",
+ "config_file": "configs/aushadhi-r1.json",
+ "model_name": "aushadhi-r1 (Qwen/Qwen3.5-4B + AutoScientist LoRA run 7b81f2c6, merged, Q4_K_M, pre-tokenizer qwen35)",
+ "model_file": "aushadhi-r1-Q4_K_M.gguf",
+ "model_sha256": "e3f7f48ed254677075f1ee983cefb3b330fc75dbacfc971f64b62046376a30b3",
+ "quant": "Q4_K_M",
+ "runtime": "llama.cpp llama-server (CPU)",
+ "llama_cpp_version": "version: 1.1.0-dev (build 12843, commit 918fe468d) built with Clang 22.1.8 for Windows x86_64",
+ "threads": 8,
+ "ctx": 4096,
+ "sampling": {
+  "temperature": 0.3,
+  "top_p": 0.9,
+  "top_k": 40,
+  "min_p": 0.05,
+  "repeat_penalty": 1.05,
+  "max_tokens": 1024,
+  "seed": 42
+ },
+ "chat_template_kwargs": {
+  "enable_thinking": false
+ },
+ "system_prompt_file": "prompts/system.txt",
+ "system_prompt_sha256": "0ceee53d17def7ee94289e18208acc5e0fee1bf9b119d55f8d5210d9f9eb2a18",
+ "system_prompt_tokens": 776,
+ "prompt_placement": "user",
+ "rows_files": [
+  "notes/phase5/dev_val_rows.jsonl"
+ ],
+ "n_rows": 120,
+ "ms_per_row_median": 43210,
+ "ms_per_row_mean": 48641,
+ "gen_tok_per_s_median": 8.29,
+ "truncated_rows": 0,
+ "rows_with_reasoning": 0,
+ "date": "2026-12-09 18:14"
+}
