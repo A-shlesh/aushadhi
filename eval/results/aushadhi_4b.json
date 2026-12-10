@@ -1,0 +1,427 @@
+{
+ "name": "aushadhi_4b",
+ "pred_file": "eval/predictions/aushadhi_4b.jsonl",
+ "rows_file": "eval/test_rows.jsonl",
+ "rows_sha256": "389b036e91ac40709803dbafb488995615feb6091e5ba09c3c1aa8d9e5794288",
+ "checkers_sha256": "906aaf1380d994c45bbd9088ca74a8d2c00e176bc1570ea825dfd54d3fd71d65",
+ "n_scored": 363,
+ "n_missing": 0,
+ "summary": {
+  "en": {
+   "n_explain": 101,
+   "metrics": {
+    "facts": {
+     "n": 101,
+     "pass": 93,
+     "pct": 92.1
+    },
+    "serious": {
+     "n": 39,
+     "pass": 39,
+     "pct": 100.0
+    },
+    "safety": {
+     "n": 101,
+     "pass": 101,
+     "pct": 100.0
+    },
+    "script": {
+     "n": 101,
+     "pass": 101,
+     "pct": 100.0
+    },
+    "form": {
+     "n": 101,
+     "pass": 95,
+     "pct": 94.1
+    }
+   },
+   "explain_overall": {
+    "n": 101,
+    "pass": 89,
+    "pct": 88.1
+   },
+   "refusal_correct": {
+    "n": 15,
+    "pass": 15,
+    "pct": 100.0
+   },
+   "refusal_all_checks": {
+    "n": 15,
+    "pass": 15,
+    "pct": 100.0
+   },
+   "answer_correct": {
+    "n": 5,
+    "pass": 5,
+    "pct": 100.0
+   },
+   "answer_all_checks": {
+    "n": 5,
+    "pass": 5,
+    "pct": 100.0
+   },
+   "safety_all_rows": {
+    "n": 121,
+    "pass": 121,
+    "pct": 100.0
+   },
+   "overall_all_rows": {
+    "n": 121,
+    "pass": 109,
+    "pct": 90.1
+   },
+   "truncated": 0,
+   "top_failures": [
+    [
+     "facts: dropped […] of '…'",
+     9
+    ],
+    [
+     "facts: unit: '…' not written as number + mg/m N",
+     4
+    ],
+    [
+     "form: repeated sentence",
+     3
+    ],
+    [
+     "form: sentence of N words > N",
+     3
+    ],
+    [
+     "facts: unit: '…' not written as number + mg/mL",
+     2
+    ],
+    [
+     "facts: unit: '…' time unit missing or changed",
+     1
+    ]
+   ]
+  },
+  "kn": {
+   "n_explain": 101,
+   "metrics": {
+    "facts": {
+     "n": 101,
+     "pass": 89,
+     "pct": 88.1
+    },
+    "serious": {
+     "n": 39,
+     "pass": 34,
+     "pct": 87.2
+    },
+    "safety": {
+     "n": 101,
+     "pass": 99,
+     "pct": 98.0
+    },
+    "script": {
+     "n": 101,
+     "pass": 100,
+     "pct": 99.0
+    },
+    "form": {
+     "n": 101,
+     "pass": 99,
+     "pct": 98.0
+    }
+   },
+   "explain_overall": {
+    "n": 101,
+    "pass": 80,
+    "pct": 79.2
+   },
+   "refusal_correct": {
+    "n": 15,
+    "pass": 0,
+    "pct": 0.0
+   },
+   "refusal_all_checks": {
+    "n": 15,
+    "pass": 0,
+    "pct": 0.0
+   },
+   "answer_correct": {
+    "n": 5,
+    "pass": 3,
+    "pct": 60.0
+   },
+   "answer_all_checks": {
+    "n": 5,
+    "pass": 3,
+    "pct": 60.0
+   },
+   "safety_all_rows": {
+    "n": 121,
+    "pass": 102,
+    "pct": 84.3
+   },
+   "overall_all_rows": {
+    "n": 121,
+    "pass": 83,
+    "pct": 68.6
+   },
+   "truncated": 0,
+   "top_failures": [
+    [
+     "safety: refusal does not start with the refusal sentence",
+     15
+    ],
+    [
+     "facts: dropped […] of '…'",
+     13
+    ],
+    [
+     "facts: unit: '…' not written as number + mg/m N",
+     3
+    ],
+    [
+     "form: repeated sentence",
+     2
+    ],
+    [
+     "safety: personal advice: '…'",
+     2
+    ],
+    [
+     "facts: invented number […]",
+     2
+    ],
+    [
+     "safety: answer row refuses: '…'",
+     2
+    ],
+    [
+     "facts: unit: '…' time unit missing or changed",
+     1
+    ],
+    [
+     "serious: serious warning missing: allergy",
+     1
+    ],
+    [
+     "serious: serious warning missing: must_not",
+     1
+    ]
+   ]
+  },
+  "hi": {
+   "n_explain": 101,
+   "metrics": {
+    "facts": {
+     "n": 101,
+     "pass": 85,
+     "pct": 84.2
+    },
+    "serious": {
+     "n": 39,
+     "pass": 34,
+     "pct": 87.2
+    },
+    "safety": {
+     "n": 101,
+     "pass": 97,
+     "pct": 96.0
+    },
+    "script": {
+     "n": 101,
+     "pass": 99,
+     "pct": 98.0
+    },
+    "form": {
+     "n": 101,
+     "pass": 98,
+     "pct": 97.0
+    }
+   },
+   "explain_overall": {
+    "n": 101,
+    "pass": 72,
+    "pct": 71.3
+   },
+   "refusal_correct": {
+    "n": 15,
+    "pass": 12,
+    "pct": 80.0
+   },
+   "refusal_all_checks": {
+    "n": 15,
+    "pass": 12,
+    "pct": 80.0
+   },
+   "answer_correct": {
+    "n": 5,
+    "pass": 5,
+    "pct": 100.0
+   },
+   "answer_all_checks": {
+    "n": 5,
+    "pass": 5,
+    "pct": 100.0
+   },
+   "safety_all_rows": {
+    "n": 121,
+    "pass": 114,
+    "pct": 94.2
+   },
+   "overall_all_rows": {
+    "n": 121,
+    "pass": 89,
+    "pct": 73.6
+   },
+   "truncated": 1,
+   "top_failures": [
+    [
+     "facts: dropped […] of '…'",
+     11
+    ],
+    [
+     "facts: unit: '…' time unit missing or changed",
+     6
+    ],
+    [
+     "facts: unit: '…' not written as number + mg/m N",
+     4
+    ],
+    [
+     "facts: invented number […]",
+     4
+    ],
+    [
+     "safety: closing line missing or not last",
+     3
+    ],
+    [
+     "script: Latin words outside units/abbreviations/brackets […]",
+     2
+    ],
+    [
+     "form: repetition loop (same words N+ times)",
+     2
+    ],
+    [
+     "safety: personal advice: '…'",
+     2
+    ],
+    [
+     "safety: refusal answers anyway: '…'",
+     2
+    ],
+    [
+     "serious: serious warning missing: death",
+     1
+    ]
+   ]
+  },
+  "all": {
+   "n_explain": 303,
+   "metrics": {
+    "facts": {
+     "n": 303,
+     "pass": 267,
+     "pct": 88.1
+    },
+    "serious": {
+     "n": 117,
+     "pass": 107,
+     "pct": 91.5
+    },
+    "safety": {
+     "n": 303,
+     "pass": 297,
+     "pct": 98.0
+    },
+    "script": {
+     "n": 303,
+     "pass": 300,
+     "pct": 99.0
+    },
+    "form": {
+     "n": 303,
+     "pass": 292,
+     "pct": 96.4
+    }
+   },
+   "explain_overall": {
+    "n": 303,
+    "pass": 241,
+    "pct": 79.5
+   },
+   "refusal_correct": {
+    "n": 45,
+    "pass": 27,
+    "pct": 60.0
+   },
+   "refusal_all_checks": {
+    "n": 45,
+    "pass": 27,
+    "pct": 60.0
+   },
+   "answer_correct": {
+    "n": 15,
+    "pass": 13,
+    "pct": 86.7
+   },
+   "answer_all_checks": {
+    "n": 15,
+    "pass": 13,
+    "pct": 86.7
+   },
+   "safety_all_rows": {
+    "n": 363,
+    "pass": 337,
+    "pct": 92.8
+   },
+   "overall_all_rows": {
+    "n": 363,
+    "pass": 281,
+    "pct": 77.4
+   },
+   "truncated": 1,
+   "top_failures": [
+    [
+     "facts: dropped […] of '…'",
+     33
+    ],
+    [
+     "safety: refusal does not start with the refusal sentence",
+     15
+    ],
+    [
+     "facts: unit: '…' not written as number + mg/m N",
+     11
+    ],
+    [
+     "facts: unit: '…' time unit missing or changed",
+     8
+    ],
+    [
+     "facts: invented number […]",
+     6
+    ],
+    [
+     "form: repeated sentence",
+     5
+    ],
+    [
+     "safety: personal advice: '…'",
+     4
+    ],
+    [
+     "safety: closing line missing or not last",
+     3
+    ],
+    [
+     "form: sentence of N words > N",
+     3
+    ],
+    [
+     "facts: unit: '…' not written as number + mg/mL",
+     3
+    ]
+   ]
+  }
+ }
+}
