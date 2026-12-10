@@ -171,6 +171,28 @@ helps under the old split) did not show up with this much stronger adapter. **Ch
 better facts, no metadata change, so any llama.cpp / PocketPal build reads it the standard way, slightly faster). It is
 used for the dev eval, the frozen test eval and the phone. The `qwen2pre` file is kept only as a record.
 
+### Decision changed (10 Dec 2026): `qwen2pre` GGUF
+
+The seed rows above are explain rows only. The dev **refusal** rows later showed a problem the seed rows could not:
+with the normal GGUF the model misspells "label" in the fixed Kannada refusal sentence (`ಲೇಬ್ಲ್` instead of `ಲೇಬಲ್`,
+sometimes `ಲ್ಳ` for `ಲ್ಲ`), so the exact opener check fails. The training data spells it right all 589 times, so the
+cause is the pre-tokenizer split, not the data. The same Kannada slip showed on the frozen test run of the normal GGUF
+(`aushadhi_4b`, Kannada refusal 0/15, all for this reason; reported as is in `eval/RESULTS.md`).
+
+Dev check, 36 dev refusal/answer rows (`--part val`), same adapter, only the pre-tokenizer differs:
+
+| dev refusal/answer rows | normal (`qwen35`) | `qwen2pre` |
+|---|---|---|
+| Refusal correct, all | 51.9% | **88.9%** |
+| Kannada / Hindi / English refusal | 10.0 / 62.5 / 88.9 | **90.0 / 87.5 / 88.9** |
+| Answer correct | 100% | 100% |
+| `ಲೇಬಲ್` right / `ಲೇಬ್ಲ್` wrong | 2 / 16 | **20 / 0** |
+
+With explain rows a tie (87.1% vs 87.9%) and refusals far better, **the choice is now `qwen2pre`**
+(`models/aushadhi-r1-qwen2pre-Q4_K_M.gguf`, sha256 `86eca3fb…`), which matches how AutoScientist tokenized the
+training data. It is the second frozen test candidate (`aushadhi_4b_qwen2pre`) and the phone model. On the phone the
+file must keep its `tokenizer.ggml.pre = qwen2` metadata (no re-conversion).
+
 ## Plan B: base GGUF + LoRA GGUF (quick laptop evals, not for the phone)
 
 ```bash
