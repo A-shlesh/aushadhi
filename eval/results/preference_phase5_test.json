@@ -1,0 +1,41 @@
+{
+  "name": "phase5_test",
+  "per_lang": {
+    "en": {
+      "rated": 48,
+      "A": 22,
+      "B": 13,
+      "tie": 13,
+      "skipped": 2,
+      "b_win_rate_ties_half": 0.40625,
+      "b_win_rate_excl_ties": 0.37142857142857144
+    },
+    "kn": {
+      "rated": 48,
+      "A": 16,
+      "B": 24,
+      "tie": 8,
+      "skipped": 2,
+      "b_win_rate_ties_half": 0.5833333333333334,
+      "b_win_rate_excl_ties": 0.6
+    },
+    "hi": {
+      "rated": 49,
+      "A": 17,
+      "B": 28,
+      "tie": 4,
+      "skipped": 1,
+      "b_win_rate_ties_half": 0.6122448979591837,
+      "b_win_rate_excl_ties": 0.6222222222222222
+    }
+  },
+  "overall": {
+    "rated": 145,
+    "A": 55,
+    "B": 65,
+    "tie": 25,
+    "skipped": 5,
+    "b_win_rate_ties_half": 0.5344827586206896,
+    "b_win_rate_excl_ties": 0.5416666666666666
+  }
+}
