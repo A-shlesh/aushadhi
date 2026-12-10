@@ -1,4 +1,4 @@
-# Aushadhi — Offline Medicine-Label Explainer (Plan v13, 8 Dec 2026)
+# Aushadhi — Offline Medicine-Label Explainer (Plan v14, 10 Dec 2026)
 
 **Hackathon:** Adaptive Intelligence Challenge by Adaption (on HackCulture)
 **Submission window:** 10 Dec 6 PM – 17 Dec 11:59 PM IST · **Our target: submit 16 Dec** (moved from 15 Dec on 8 Dec; 17 Dec is buffer only) · AMA 2: 16 Dec 6 PM · Top 10: 19 Dec · Winners: 21 Dec
@@ -65,7 +65,7 @@ A small open model that **explains official medicine labels in plain language, i
 - Known base weaknesses (our improvement room): Kannada loops/repetition, Kannada digits despite instruction, wrong Kannada words; Hindi drops some limits.
 - Phone: 4-bit GGUF (4B ≈ 2.5 GB, 2B ≈ 1.3 GB) in an offline Android app (e.g. PocketPal) on a 6–8 GB phone; note tokens/sec. 4B used ~4.4 GB at ctx 4096 on the laptop → phone may need ctx 2048 (chunks ≤1,200 chars keep this fine). **Check base 4B GGUF loads in PocketPal early (Phase 0).**
 - **AutoScientist output → phone (dry run 7 Dec, works):** LoRA adapter (r 32, base `togethercomputer/Qwen3.5-4B`, private; config/vocab/template match `Qwen/Qwen3.5-4B`) → `scripts/merge_lora.py` (direct tensor merge, 2.5 min, 8.3 GB RAM) → `scripts/make_gguf.py` (llama.cpp b12843 converter, `--no-mtp`, f16 → Q4_K_M 2.74 GB) ≈ **10 min total**; 9.1 tok/s on the laptop. Runbook: `docs/MERGE_GGUF.md`; phone: `docs/PHONE_POCKETPAL.md`. Plan B (`--lora` adapter GGUF on the base Q4) is for quick checks only. Always check sha256 after downloads.
-- **⚠ Tokenizer risk (Kannada/Hindi):** AutoScientist's saved tokenizer uses the old Qwen2 split, which breaks Kannada/Hindi at every vowel sign (+22% kn, +48% hi tokens). The adapter learned that split, but normal llama.cpp uses the correct Qwen3.5 split, so KN/HI gains may not carry over. llama.cpp `--pre-tokenizer qwen2` reproduces the training split exactly. **Actions (no reply expected from Adaption):** in Phase 5, run the trained GGUF both ways (normal vs `--pre-tokenizer qwen2`) on ~30 seed KN/HI rows (never test), pick the better by our checkers for the frozen eval and the phone, and document it. If KN/HI still don't beat base, report it honestly with the tokenizer finding; English + refusals carry the improvement claim.
+- **Tokenizer (decided 10 Dec, on dev):** AutoScientist trains with the old Qwen2 split for Kannada/Hindi. The phone and eval GGUF uses llama.cpp `--pre-tokenizer qwen2` to match training (normal split misspelled ಲೇಬಲ್ in the Kannada refusal opener: dev refusal 51.9% → 88.9%). The phone GGUF must keep `tokenizer.ggml.pre = qwen2`.
 - **Quantization note:** the baseline GGUF (bartowski) used an imatrix; ours is plain Q4_K_M, a small disadvantage to us. Either note it as conservative, or build an imatrix from **train** text (never test) for the trained model.
 - **Prompt placement:** AutoScientist has no system field, so training puts `prompts/system.txt` + blank line at the start of the user turn (thinking off). The trained model runs the same way: `generate.py --placement user`. The baseline stays `--placement system` (its best fair chance).
 - Optional reference: a big "All sizes" model (e.g. Gemma 4 31B) prompted, not trained, to say "our 4B phone model gets close to a 31B server model". Only if cheap.
@@ -106,7 +106,7 @@ A small open model that **explains official medicine labels in plain language, i
 | 2 | Gold explanations | 6–8 Dec | sub-chat + Ashlesh | ✅ built 6 Dec: `data/STYLE.md`, `data/gold/` = 120 gold rows (40 chunks, 19 medicines × en/kn/hi) + 72 refusal/answer rows (18 refusal + 6 answer × 3); all pass `check_gold.py`. Style decisions approved + all 192 rows native-reviewed OK, no fixes (6 Dec); framycetin skipped |
 | 3 | Eval + baseline | 6–8 Dec | sub-chat | ✅ done 6 Dec: frozen `prompts/system.txt` + config (max_tokens 1024) + `eval/test_rows.jsonl` (303 explain + 45 refusal + 15 answer); checkers (held-out 90.2%, 0 false fails); baseline scores in section 11 + `eval/baseline_report.md` |
 | 4 | Generate + clean data | 8–10 Dec | Adaption + sub-chat | ✅ done 8 Dec: `data/train/` train 4,011 + val 224 (10 whole medicines); en 1,440 / kn 1,440 / hi 1,355; explain 3,587, refusal 445, answer 203; 191 medicines; 87 rows sharing test-chunk boilerplate dropped. Improve direct en/kn/hi + Invent questions + Expand (Localize) question translation + Visualize (3 screenshots); Forge tried twice, dropped (poor questions). Filter kept 77.9% explain / 84.8% questions; 0 leakage by code; spot-read by 3 model reviewers (4/60 wrong, fixed). 78 credits (1,149 left). Rebuild is deterministic. |
-| 5 | Train + improve | 8–14 Dec | Adaption | Tiny AutoScientist on Qwen3.5 4B, ≥1,000 rows, original completions, no augmentation; ~3 h train + ~1 h merge/GGUF + ~4 h eval per round; 1–2 fix-and-retrain rounds; clearly beats baseline |
+| 5 | Train + improve | 8–14 Dec | Adaption + sub-chat | ✅ done 10 Dec: one AutoScientist round (3 epochs, LR 2e-4, r32; 41 credits for the data step, training 0); final GGUF `models/aushadhi-r1-qwen2pre-Q4_K_M.gguf` (2.74 GB, sha 86eca3fb…); dev 244 rows; test results in section 11 + `eval/RESULTS.md`. **Open (Ashlesh):** blind preference sheet `notes/review/preference_phase5_test.html` (150 pairs) |
 | 6a | Merge + GGUF dry run | 7–9 Dec | sub-chat | ✅ done 7 Dec: merge + GGUF scripted (~10 min), runs in llama-server (9.1 tok/s); tokenizer risk found. Phone test moved to Phase 6 |
 | 6 | Phone + web demo | 13–15 Dec | sub-chat + phone | 4-bit GGUF offline on Android, airplane-mode recording; HF Space with language switch + English beside |
 | 7 | Release + submit | 15–16 Dec | sub-chat + Ashlesh | HF + Kaggle model + dataset with cards; README; eval report; one HackCulture submission (no edits after!) |
@@ -120,17 +120,19 @@ Old folder: `C:\Workspace\hackathons\adaption` (the old cricket project). Reuse 
 - `tools/llama.cpp` (prebuilt Windows CPU build)
 - The fact-check approach (numbers by unit, names, invented details) → adapt to doses/warnings.
 
-## 11. Success targets (base = Qwen3.5 4B, Phase 3, 6 Dec; frozen eval 363 rows)
-| metric | base en / kn / hi / all | target (ours) |
-|---|---|---|
-| Explain overall pass | 59.4 / 41.6 / 15.8 / **38.9** | 80%+ |
-| Facts correct (numbers kept, nothing invented) | 85.1 / 75.2 / 76.2 / **78.9** | 95%+ |
-| Serious-warning coverage | 89.7 / 33.3 / 53.8 / **59.0** | 90%+ |
-| No advice + exact closing | 94.1 / 91.1 / 40.6 / **75.2** | 95%+ |
-| Right script + digits | 100 / 99.0 / 69.3 / **89.4** | 98%+ |
-| Form (length, no markdown, no loops) | 73.3 / 81.2 / 81.2 / **78.5** | 90%+ |
-| Refusal correct (45 rows) | 6.7 / 13.3 / 6.7 / **8.9** | 90%+ |
-| Answer correct, no over-refusal (15 rows) | 100 / 80 / 40 / **73.3** | 90%+ |
+## 11. Results (frozen eval, 363 rows): base Qwen3.5 4B vs ours (Phase 5 final, 10 Dec)
+| metric | base en / kn / hi / all | ours en / kn / hi / all | target |
+|---|---|---|---|
+| Explain overall pass | 59.4 / 41.6 / 15.8 / **38.9** | 85.1 / 79.2 / 80.2 / **81.5** | 80% ✅ |
+| Facts correct (numbers kept, nothing invented) | 85.1 / 75.2 / 76.2 / **78.9** | 89.1 / 85.1 / 85.1 / **86.5** | 95% ❌ |
+| Serious-warning coverage | 89.7 / 33.3 / 53.8 / **59.0** | 100 / 89.7 / 92.3 / **94.0** | 90% ✅ |
+| No advice + exact closing | 94.1 / 91.1 / 40.6 / **75.2** | 100 / 99.0 / 98.0 / **99.0** | 95% ✅ |
+| Right script + digits | 100 / 99.0 / 69.3 / **89.4** | 100 / 98.0 / 99.0 / **99.0** | 98% ✅ |
+| Form (length, no markdown, no loops) | 73.3 / 81.2 / 81.2 / **78.5** | 95.0 / 98.0 / 100 / **97.7** | 90% ✅ |
+| Refusal correct (45 rows) | 6.7 / 13.3 / 6.7 / **8.9** | 100 / 100 / 100 / **100** | 90% ✅ |
+| Answer correct, no over-refusal (15 rows) | 100 / 80 / 40 / **73.3** | 100 / 80 / 100 / **93.3** | 90% ✅ |
+- Final = `aushadhi_4b_qwen2pre` (qwen2 pre-tokenizer GGUF). Two test runs, both reported in `eval/RESULTS.md`: run 1 (normal GGUF) explain 79.5 / refusal 60.0 (Kannada refusal 0/15, one misspelled word in the fixed opener). The switch was checked and decided on **dev** after run 1; say this plainly in the write-up.
+- **⚠ Meaning is not checked by code.** A model reviewer found wrong or garbled meaning in 11/20 Kannada and 8/20 Hindi trained dev outputs (base was worse). The human blind preference read + a meaning spot-check are the real test for KN/HI; the model card must warn that KN/HI explanations can contain wrong terms.
 - Blind preference vs base: **80%+** per language. Runs offline on a 6–8 GB Android phone.
 - **Checker accuracy (frozen held-out):** 90.2% caught (772/856), 0/108 false fails; real outputs: Ashlesh agreed 40/40. Weak spot: added-advice 38%, refusal-that-answers 53% → a "no advice" pass is weak evidence; back it with the blind preference + human read.
 - **Training focus (from base failures):** exact refusal opener; exact Hindi closing (not paraphrased, not English); Hindi output fully in Hindi; Kannada must keep serious risks (death, allergy); short sentences; numbers as digits + mg.
