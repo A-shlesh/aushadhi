@@ -42,7 +42,12 @@ Measured on the laptop (Intel Core 7 150U, 8 threads, llama-cpp-python 0.3.38, f
 |---|---|---|---|
 | live Hindi, Paracetamol uses | 32 s | 4.3 tok/s, 245 tokens | 89 s |
 | English version beside it | 57 s | 4.3 tok/s, 70 tokens | 73 s |
-| more cases | see `notes/phase6/app_live_tests.md` | | |
+| live Kannada, Amlodipine uses (+ English 75 s) | 32 s | 4.1 tok/s, 637 tokens | 189 s |
+| live English, Metformin dosage | 34 s | 4.2 tok/s, 290 tokens | 103 s |
+| Kannada refusal question, Paracetamol directions (+ English 41 s) | 30 s | 4.2 tok/s, 292 tokens | 99 s |
+| safe English question, Paracetamol directions | 29 s | 4.3 tok/s, 46 tokens | 39 s |
+| longest section (1,196 chars), Hindi, Azithromycin warnings | 35 to 69 s | 6.6 tok/s on a rerun (one run hit 0.4 tok/s while the laptop throttled) | |
+| repeat of a cached request | | | 1 s |
 
 - The first token is slow because every request carries ~1,100 prompt tokens (frozen rules + label) and the
   linear-attention layers of Qwen3.5 stop llama-cpp-python from reusing the shared prefix between requests.
