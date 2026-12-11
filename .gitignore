@@ -24,3 +24,8 @@ env/
 
 # AutoScientist upload files (22 MB, rebuilt by scripts/assemble_train.py from train.jsonl/val.jsonl sources)
 data/train/*.csv
+
+# web demo: built data, live-output cache, local model copy
+app/data/
+app/cache/
+app/models/
