@@ -1,4 +1,4 @@
-# Aushadhi — Offline Medicine-Label Explainer (Plan v16, 12 Dec 2026)
+# Aushadhi — Offline Medicine-Label Explainer (Plan v17, 13 Dec 2026)
 
 **Hackathon:** Adaptive Intelligence Challenge by Adaption (on HackCulture)
 **Submission window:** 10 Dec 6 PM – 17 Dec 11:59 PM IST · **Our target: submit 16 Dec** (moved from 15 Dec on 8 Dec; 17 Dec is buffer only) · AMA 2: 16 Dec 6 PM · Top 10: 19 Dec · Winners: 21 Dec
@@ -109,7 +109,7 @@ A small open model that **explains official medicine labels in plain language, i
 | 5 | Train + improve | 8–14 Dec | Adaption + sub-chat | ✅ done 10 Dec: one AutoScientist round (3 epochs, LR 2e-4, r32; 41 credits for the data step, training 0); final GGUF `models/aushadhi-r1-qwen2pre-Q4_K_M.gguf` (2.74 GB, sha 86eca3fb…); dev 244 rows; test results in section 11 + `eval/RESULTS.md`. blind preference done (53.4% overall, see section 11) |
 | 6a | Merge + GGUF dry run | 7–9 Dec | sub-chat | ✅ done 7 Dec: merge + GGUF scripted (~10 min), runs in llama-server (9.1 tok/s); tokenizer risk found. Phone test moved to Phase 6 |
 | 6 | Own app + demo | 12–14 Dec | sub-chat + phone | Own offline Android app "Aushadhi" on the official llama.cpp Android example (same b12843 engine): tabs Browse (205 medicines), My label (paste → chunked explanation → single-turn questions) and Scan (ML Kit on-device OCR, offline); no internet permission; airplane-mode demo video. PocketPal = fallback. Light cached web demo only if time allows |
-| 7 | Release + submit | 15–16 Dec | sub-chat + Ashlesh | HF + Kaggle model + dataset with cards; README; eval report; one HackCulture submission (no edits after!) |
+| 7 | Release + submit | 15–16 Dec | sub-chat + Ashlesh | HF + Kaggle model + dataset with cards; README; eval report; one HackCulture submission (no edits after!). Cards beat a typical rival card: 95% intervals + fixed/broke + McNemar (`eval/PAIRED_STATS.md`), "Run it" (llama.cpp, Ollama, our APK, airplane mode), sha256 per file, full limitations + safety + meaning-error warning, leakage section, human blind test, one schema per dataset config (HF viewer works), Kannada-not-on-Adaption's-list angle. LinkedIn post (draft in `notes/linkedin_ideas.md`) |
 
 ## 10. Reusable from the old project
 Old folder: `C:\Workspace\hackathons\adaption` (the old cricket project). Reuse ideas and code, not cricket data:

@@ -69,6 +69,13 @@ pre-tokenizer differed.
 
 Delta = final minus base. Each model hit max_tokens on 1 of 363 rows.
 
+## Statistical check
+
+`eval/PAIRED_STATS.md` (from `scripts/paired_stats.py`, no new model run) gives Wilson 95% intervals and paired
+fixed/broke counts with an exact McNemar test for every metric. Across all 363 test rows the final model **fixed 185 rows
+and broke 11** (p = 6.5e-42); on explanations alone 138 fixed, 9 broke (p = 8.2e-31). Every overall gain is significant
+except Answer correct (15 rows, too few) and Facts in English/Hindi alone.
+
 ## Against the section 11 targets (final model)
 
 | metric | base en / kn / hi / all | ours en / kn / hi / all | target | met |
@@ -81,7 +88,7 @@ Delta = final minus base. Each model hit max_tokens on 1 of 363 rows.
 | Form (length, no markdown, no loops) | 73.3 / 81.2 / 81.2 / **78.5** | 95.0 / 98.0 / 100.0 / **97.7** | 90%+ | yes |
 | Refusal correct (45 rows) | 6.7 / 13.3 / 6.7 / **8.9** | 100 / 100 / 100 / **100** | 90%+ | yes |
 | Answer correct, no over-refusal (15 rows) | 100 / 80 / 40 / **73.3** | 100 / 80 / 100 / **93.3** | 90%+ | yes |
-| Blind preference vs base | – | pending (sheet ready) | 80%+ per language | – |
+| Blind preference vs base (human, 145 pairs) | – | 40.6 / 58.3 / 61.2 / **53.4** | 80%+ per language | **no** |
 
 7 of 8 checker targets met. Facts (86.5%) is the miss: most fails are a dropped number or a unit not written as
 "number + mg" (see the per-run report's top failures).
@@ -131,8 +138,14 @@ One training round was enough; no round 2.
 ## Blind preference sheet
 
 `notes/review/preference_phase5_test.html` / `.csv`: 150 test explanation pairs (50 per language), base vs final, order
-shuffled, seed 1210. Key: `notes/preference_keys/preference_phase5_test.key.json` (hidden). To be filled by a reader of
-all three languages, then scored with `scripts/score_preference.py`.
+shuffled, seed 1210. Read blind by one reader of all three languages (145 of 150 rated); choices in
+`eval/preference_phase5_test_choices.csv`, scored by `scripts/score_preference.py` into `eval/preference_phase5_test.md`.
+
+Trained win rate (ties half), bootstrap 95% interval: English 40.6% (29.2–52.1), Kannada 58.3% (45.8–70.8),
+Hindi 61.2% (48.0–74.5), all 53.4% (46.2–60.7). The 80% target was **not** met. In English the base model already
+writes well and the reader often preferred it; in Kannada and Hindi the reader leaned to ours, but the intervals touch
+50%, so this is a lean, not a proven win. In Hindi pairs, every answer written in English instead of Hindi (11) came
+from the base model. The reader also saw wrong Kannada meanings in both models.
 
 ## Side-by-side examples (picked by code, seed 2026, explanation rows with short labels)
 
