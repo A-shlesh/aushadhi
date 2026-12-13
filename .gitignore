@@ -29,3 +29,14 @@ data/train/*.csv
 app/data/
 app/cache/
 app/models/
+
+# Android app: build outputs, local SDK path, APKs, keystores
+android/**/build/
+android/.gradle/
+android/**/.cxx/
+android/local.properties
+android/.idea/
+*.apk
+*.aab
+*.jks
+*.keystore
