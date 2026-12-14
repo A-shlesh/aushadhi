@@ -80,7 +80,7 @@ boxed warning 252, children 250, pregnancy 207, over-the-counter sections 303.
 ## How it was made
 
 1. **Labels.** Medicine names from India's National List of Essential Medicines 2022, matched to US FDA labels from
-   openFDA (205 medicines), cleaned and split into sections of up to 1,200 characters. Numbers, units and serious
+   openFDA (204 medicines), cleaned and split into sections of up to 1,200 characters. Numbers, units and serious
    warnings were extracted by code for checking.
 2. **Splits first.** 13 test medicines and 20 seed medicines were frozen before any data was generated. Test text
    never appears here: 87 rows sharing even one boilerplate sentence with a test section were dropped.
@@ -112,4 +112,3 @@ Adaption credits for the data: 78.
 
 This dataset: CC BY 4.0. Label text: US FDA via openFDA (public domain, CC0). Medicine names: National List of
 Essential Medicines 2022, CDSCO, Ministry of Health and Family Welfare, Government of India (names only, credited).
-<!-- TODO(Ashlesh): confirm CC BY 4.0 before upload. -->

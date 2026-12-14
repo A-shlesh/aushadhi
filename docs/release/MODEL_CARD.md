@@ -131,6 +131,5 @@ after 10 to 13 s and it writes 4 to 7.7 tokens per second.
 
 ## Licence and sources
 
-Weights: Apache 2.0, like the base model Qwen3.5 4B. Label text: US FDA via openFDA (public domain). Medicine names:
+Weights: Apache 2.0, like the base model Qwen3.5 4B (its licence file checked). Code: Apache 2.0. Dataset: CC BY 4.0. Label text: US FDA via openFDA (public domain). Medicine names:
 National List of Essential Medicines 2022, Government of India (names only).
-<!-- TODO(Ashlesh): confirm Apache 2.0 for the weights before upload. -->

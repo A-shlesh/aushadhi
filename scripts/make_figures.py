@@ -68,8 +68,8 @@ def pipeline():
     w, y = 262, 128
     xs = [44, 340, 636, 932]
     boxes = [("NLEM 2022 names", ["India's essential medicines", "384 listed, names only"]),
-             ("openFDA labels", ["US FDA, public domain", "205 medicines matched"]),
-             ("Clean and split", ["4,746 label sections", "each up to 1,200 characters"]),
+             ("openFDA labels", ["US FDA, public domain", "204 medicines matched"]),
+             ("Clean and split", ["4,740 label sections", "each up to 1,200 characters"]),
              ("Facts by code", ["doses, numbers, units,", "serious warnings per section"])]
     for x, (t, ls) in zip(xs, boxes):
         s.box(x, y, w, 92, t, ls)
@@ -136,7 +136,7 @@ def phone_app():
     s = Svg(1240, 440)
     s.text(36, 44, "What happens on the phone", 22, 700)
     s.text(36, 68, "No internet permission. The model file is picked once from storage and read in place, not copied.", 13, 400, MUTED)
-    s.box(44, 100, 250, 72, "Browse", ["205 medicines, by section"])
+    s.box(44, 100, 250, 72, "Browse", ["204 medicines, by section"])
     s.box(44, 184, 250, 72, "My label", ["paste text, up to 3 pieces"])
     s.box(44, 268, 250, 72, "Scan", ["photo, on-device text reading"])
     s.box(370, 170, 250, 104, "Prompt builder", ["same format as training", "(Kotlin port, tested byte", "for byte against Python)"])

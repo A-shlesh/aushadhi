@@ -5,7 +5,7 @@ the same build used for the evaluation). It has **no internet permission**.
 
 ## What it does
 
-- **Browse:** 205 medicines, A to Z, searchable. Pick a section (uses, dosage, warnings, ...) and a language.
+- **Browse:** 204 medicines, A to Z, searchable. Pick a section (uses, dosage, warnings, ...) and a language.
   Long sections come in parts. The original label text is on the second tab.
 - **My label:** paste text from any official label or leaflet. It is split the same way as the training data (up to 3
   pieces of up to 1,200 characters) and each piece is explained.

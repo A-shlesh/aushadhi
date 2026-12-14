@@ -81,8 +81,8 @@ English answer beside Kannada and Hindi ones, for exactly this reason.
 
 **1. Labels (my code).** I took the medicine names from India's National List of Essential Medicines 2022 and matched
 each one to a public-domain US FDA label from openFDA (paracetamol to acetaminophen, salbutamol to albuterol, and so on).
-205 of the 338 drugs on the list had a usable label. The labels were cleaned (tables, cross-references and
-reporting boilerplate removed, repeated sentences deduped) and split into 4,746 sections of up to 1,200 characters.
+204 of the 338 drugs on the list had a usable label. The labels were cleaned (tables, cross-references and
+reporting boilerplate removed, repeated sentences deduped) and split into 4,740 sections of up to 1,200 characters.
 Doses, numbers and serious warnings were pulled out by code so every output can be fact-checked.
 
 **2. Splits before anything else.** Test medicines were frozen on 5 December, before any training data existed. 87
@@ -136,7 +136,7 @@ An earlier blind read by me was not used as evidence: many pairs looked almost t
 
 My own app, built on the official llama.cpp Android example (same build, b12843, as the evaluation):
 
-- **Browse** 205 medicines by section, in English, Kannada or Hindi, with the original label one tap away.
+- **Browse** 204 medicines by section, in English, Kannada or Hindi, with the original label one tap away.
 - **My label**: paste any label text (up to 3 pieces) and ask questions about it.
 - **Scan**: take a photo of a strip or leaflet; the text is read on the phone (ML Kit, English text only), and you
   check it before anything is explained.
@@ -201,6 +201,6 @@ docs/      merge + GGUF runbook, phone notes, figures
 - Base model: [Qwen3.5 4B](https://huggingface.co/Qwen/Qwen3.5-4B) (Apache 2.0). Runtime: llama.cpp (MIT).
 - App: Google ML Kit text recognition (on device), Swanada and Ninada Kannada speech models by Hemanth HM (MIT and
   CC BY 4.0), ONNX Runtime (MIT), fonts under the SIL Open Font License, icons from Lucide (ISC).
-- Code licence: TODO-CODE-LICENCE
+- Licences: code Apache 2.0 (`LICENSE`), model weights Apache 2.0 (like the base model), dataset CC BY 4.0.
 
 Thanks to Adaption and HackCulture for the challenge, the credits and the AutoScientist voucher.
