@@ -33,8 +33,10 @@ Needs Android 13 or newer, an arm64 phone and about 6 GB of RAM or more (tested 
 |---|---|
 | Load the model (memory-mapped) | about 4 s |
 | Read the fixed rules once at start (828 tokens), kept for every answer | about 60 s |
+| Model's first word, with the saved rules (debug build) | 10 to 13 s (about 86 s without the saved rules) |
+| Writing (debug build) | 4 to 7.7 tokens per second (lower when the phone is warm) |
 | Whole answer, from tap to screen (shown after the answer guard checks it) | Hindi, 297 tokens: 97 s. Kannada, 511 tokens: 144 s |
-| Speed, including reading the label | about 3 to 3.5 tokens per second (lower when the phone is warm) |
+| Release build, whole answer including reading the label | about 3 to 3.5 tokens per second (phone at 33 to 41 °C) |
 
 The phone warms up after several answers in a row; battery temperature reached about 41 °C in my tests.
 

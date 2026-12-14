@@ -144,9 +144,10 @@ My own app, built on the official llama.cpp Android example (same build, b12843,
 - **No internet permission at all.** Only camera and microphone, asked for when you use them.
 
 On a Samsung Galaxy S23 (8 GB): the model loads in about 4 s, the fixed rules are read once at start (about 60 s) and
-kept for every answer. Each answer is checked before it is shown, so it appears all at once: a Hindi answer (297
-tokens) took **97 s** and a Kannada answer (511 tokens) **144 s** from tap to screen, about **3 to 3.5 tokens per
-second** including reading the label (slower when the phone is warm). Details: [`android/README.md`](android/README.md).
+kept for every answer, so the model's first word comes after **10 to 13 s** instead of about 86 s, and it writes
+**4 to 7.7 tokens per second** (debug build). The release app checks each answer before it shows it, so the answer
+appears all at once: a Hindi answer (297 tokens) took **97 s** and a Kannada answer (511 tokens) **144 s** from tap to
+screen, about **3 to 3.5 tokens per second** including reading the label (slower when the phone is warm). Details: [`android/README.md`](android/README.md).
 
 ## Run it
 
