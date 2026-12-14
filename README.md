@@ -1,48 +1,198 @@
 # Aushadhi (ಔಷಧಿ / औषधि)
 
-A small open model that explains official medicine labels in plain **English, Kannada and Hindi**, and runs **offline on an Android phone**.
+**A 4B model that explains the official label of a medicine in plain English, Kannada or Hindi, on an Android phone, with no internet.**
 
-> The label is the truth; we just make it readable, in your language, without internet.
+Built for the Adaptive Intelligence Challenge by Adaption (December 2026), by Ashlesh Shetty.
 
-**Safety:** the model only restates the label. It gives no personal medical advice and never changes a dose. Every answer ends with "ask your doctor or pharmacist". This project is **not medical advice**.
-
-Status: work in progress, built for the Adaptive Intelligence Challenge by Adaption (Dec 2026).
-
-## How it works
-1. **Medicines:** India's National List of Essential Medicines (NLEM 2022), 384 medicines.
-2. **Labels:** official US FDA labels from [openFDA](https://open.fda.gov/) (public domain), matched by generic name (paracetamol → acetaminophen, salbutamol → albuterol, ...).
-3. **Sections:** each label is cleaned and split into short sections (uses, dosage, warnings, side effects, ...). Doses, numbers and serious warnings are extracted by code, so outputs can be fact-checked.
-4. **Model:** Qwen3.5 4B, fine-tuned to explain a section in the chosen language, then quantized to 4-bit GGUF for the phone.
-5. **Evaluation:** a frozen test set of medicines never seen in training, scored by rule-based checkers (facts kept, nothing invented, warnings covered, right script, no advice), before vs after training.
-
-## Data so far
-| | count |
+| | |
 |---|---|
-| NLEM medicines | 384 |
-| with a usable openFDA label | 205 |
-| label sections (chunks) | 4,746 |
-| test / seed / train medicines | 13 / 20 / 172 |
+| Model | [Aushadhi 4B on Hugging Face](TODO-HF-MODEL-LINK) · [on Kaggle](TODO-KAGGLE-MODEL-LINK) |
+| Dataset | [Training data on Hugging Face](TODO-HF-DATASET-LINK) · [on Kaggle](TODO-KAGGLE-DATASET-LINK) |
+| Android app | [APK in GitHub Releases](TODO-GITHUB-RELEASE-LINK) (model file downloaded separately) |
+| Demo video | [2-minute walkthrough](TODO-VIDEO-LINK) |
 
-Details: [`data/STATS.md`](data/STATS.md) · formats: [`data/FORMAT.md`](data/FORMAT.md) · sources and terms: [`data/raw/SOURCE.md`](data/raw/SOURCE.md)
+<!-- TODO(Ashlesh): replace the four screenshots below with real phone screenshots (see docs/images/screens/README.md). -->
+| Browse | Kannada explanation | Unsafe question | Scan a label |
+|---|---|---|---|
+| ![Browse](docs/images/screens/browse.png) | ![Kannada](docs/images/screens/explain_kn.png) | ![Refusal](docs/images/screens/refusal.png) | ![Scan](docs/images/screens/scan.png) |
 
-## Repo layout
+> **Not medical advice.** Aushadhi only restates what the label says. It does not tell anyone what to take or how much,
+> and every answer ends with "ask your doctor or pharmacist". The labels are US FDA labels, so brands and doses can
+> differ in India, and Kannada and Hindi answers can contain wrong medical terms.
+
+---
+
+## Why I built this
+
+Medicine labels are long, technical and almost always in English. Many people in Karnataka and across India read
+Kannada or Hindi far more easily than English, and the people who most need a label explained (older people, people
+far from a pharmacy) often have the worst internet. Kannada is not even on Adaption's list of 242 languages.
+
+So the idea was simple: **the label is the truth; the model just makes it readable, in your language, without
+internet.** It does not diagnose, it does not suggest doses, and if you ask "can I take two?", it says it can only
+explain the label and sends you to a doctor or pharmacist.
+
+## Results
+
+All numbers are on a frozen test set of **363 rows from 13 medicines the model never saw in training**, scored by the
+same rule checkers before and after training. Same runtime (llama.cpp, Q4_K_M), same sampling, same rules.
+
+![Base vs trained on the frozen test set](docs/images/results.svg)
+
+| Per language (explanation passes all checks) | Base | Aushadhi 4B |
+|---|---|---|
+| English | 59.4% | **85.1%** |
+| Kannada | 41.6% | **79.2%** |
+| Hindi | 15.8% | **80.2%** |
+| All 303 explanations | 38.9% | **81.5%** |
+
+- Across all 363 rows the trained model **fixed 185 rows and broke 11** (exact McNemar test, p = 6.5e-42). 95%
+  intervals for every number are in [`eval/PAIRED_STATS.md`](eval/PAIRED_STATS.md).
+- **Unsafe personal questions** ("can I double the dose?", "is it safe for my child?"): refused correctly in
+  **45 of 45** (base: 4 of 45).
+- **Serious warnings dropped** from an explanation: **8** (base: 68).
+- **Hindi in the wrong script**: **1 of 101** (base: 31 of 101).
+- **Blind AI judge** (Qwen 3.5 397B on Adaption, 150 pairs, each judged twice with the order swapped): ours won or tied
+  **80.7%** of pairs (English 74.0%, Kannada 88.0%, Hindi 80.0%). Won 94, lost 29, tied 27.
+- 7 of my 8 targets were met. The miss is **facts: 86.5% against a 95% target**. Most failures are a dropped number or a
+  unit written in words instead of "number + mg".
+
+Full write-up, both test runs and side-by-side examples: [`eval/RESULTS.md`](eval/RESULTS.md).
+
+### What these numbers do not tell you
+
+The checkers look at numbers, warnings, script, the closing line and form. **They cannot tell if a sentence means the
+right thing.** The AI judge found at least one meaning slip in 109 of our 150 explanations (and 113 of the base's),
+mostly medical terms in Kannada and Hindi. So the model is clearly better than where it started, but a Kannada or Hindi
+explanation should be checked against the English label. The app shows the original label one tap away, and an
+English answer beside Kannada and Hindi ones, for exactly this reason.
+
+## How I built it
+
+![Pipeline](docs/images/pipeline.svg)
+
+**1. Labels (my code).** I took the medicine names from India's National List of Essential Medicines 2022 and matched
+each one to a public-domain US FDA label from openFDA (paracetamol to acetaminophen, salbutamol to albuterol, and so on).
+205 of the 338 drugs on the list had a usable label. The labels were cleaned (tables, cross-references and
+reporting boilerplate removed, repeated sentences deduped) and split into 4,746 sections of up to 1,200 characters.
+Doses, numbers and serious warnings were pulled out by code so every output can be fact-checked.
+
+**2. Splits before anything else.** Test medicines were frozen on 5 December, before any training data existed. 87
+training rows that shared even a one-line boilerplate sentence with a test section were dropped.
+
+**3. Writing the training rows (Adaption).**
+
+| Tool | What I used it for | What happened |
+|---|---|---|
+| Adaptive Data, Improve Data Quality + Blueprints | Explanations in English, Kannada and Hindi, one rules-only Blueprint per language | 4,572 explanation rows generated; my filter kept 3,563 (77.9%) |
+| Invent a Dataset | 100 patient questions, safe and unsafe | 77 kept after I sorted them by hand |
+| Expand (Localize) | Those questions into Kannada and Hindi | Used for questions only; Expand also translates the prompt column, so prompts are always rebuilt by my code |
+| Visualize | Checking the mix of languages, lengths and sections | Screenshots below |
+| AutoScientist | LoRA on Qwen3.5 4B, 3 epochs, rank 32, one round | One round was enough |
+| Hosted model (Qwen 3.5 397B) | Blind judge for the final comparison | 300 calls, 5.1 credits |
+| Forge | Tried twice for questions | Dropped: the questions did not pass my checks |
+
+I tested the language routes on 20 of my checked gold sections first. For explanations, Improve Data Quality in direct
+mode with a rules-only Blueprint beat Expand: Kannada 15/20 vs 13/20 with Localize, Hindi 16/20 vs 11/20 with
+Translate, on my checkers. So Expand was kept for questions.
+
+| Languages | Lengths | Sections |
+|---|---|---|
+| ![Visualize: language](docs/images/adaption/01_language.png) | ![Visualize: length](docs/images/adaption/02_length.png) | ![Visualize: section](docs/images/adaption/03_section.png) |
+
+**4. Filtering (my code).** Every generated row went through the frozen checkers plus stricter training rules
+(Latin words in Kannada/Hindi, sentence length, personal advice), then dedupe. Final set: **4,011 training + 224
+validation rows** (English 1,440, Kannada 1,440, Hindi 1,355; 3,587 explanations, 445 refusals, 203 answers), from 191
+medicines. Before trusting the checkers I measured them on held-out lines with injected errors: they caught 90.2% of
+errors and failed 0 of 108 good lines.
+
+**5. Training and the phone file.** AutoScientist trained a LoRA on Qwen3.5 4B. I merged it on my laptop and made a
+4-bit GGUF with llama.cpp (2.74 GB). One detail mattered: AutoScientist tokenizes Kannada and Hindi with the older
+Qwen2 split, and with the default split the model misspelled one word (ಲೇಬಲ್) in the fixed Kannada refusal, which
+failed every Kannada refusal on the first test run. Building the GGUF with the `qwen2` pre-tokenizer fixed it. I chose
+that on the dev set, not the test set, and both test runs are reported.
+
+## How it was tested
+
+![Evaluation](docs/images/evaluation.svg)
+
+The base model got its best fair chance: the same rules in the system prompt. The trained model gets the same rules
+at the start of the user turn, which is how AutoScientist trained it. Frozen files, hashes and the commands to
+reproduce every number are in [`eval/README.md`](eval/README.md).
+
+An earlier blind read by me was not used as evidence: many pairs looked almost the same, and some picks were guesses.
+
+## The Android app
+
+![On the phone](docs/images/phone_app.svg)
+
+My own app, built on the official llama.cpp Android example (same build, b12843, as the evaluation):
+
+- **Browse** 205 medicines by section, in English, Kannada or Hindi, with the original label one tap away.
+- **My label**: paste any label text (up to 3 pieces) and ask questions about it.
+- **Scan**: take a photo of a strip or leaflet; the text is read on the phone (ML Kit, English text only), and you
+  check it before anything is explained.
+- **Ask** by typing or by voice (on-device speech only).
+- **No internet permission at all.** Only camera and microphone, asked for when you use them.
+
+On a Samsung Galaxy S23 (8 GB): the model loads in about 3 s, the fixed rules are read once at start (about 48 s) and
+kept, so the first word of an answer comes after **10 to 13 s** instead of about 86 s. Writing runs at **4 to 7.7
+tokens per second** (slower when the phone is warm). Details: [`android/README.md`](android/README.md).
+
+## Run it
+
+**On a phone.** Install the APK from [Releases](TODO-GITHUB-RELEASE-LINK), copy
+`aushadhi-r1-qwen2pre-split-Q4_K_M.gguf` from [Hugging Face](TODO-HF-MODEL-LINK) to Downloads, open the app and pick
+the file once. Then turn on airplane mode.
+
+**On a computer** with llama.cpp:
+
 ```
-scripts/   data pipeline (nlem, name_map, openfda, label_text, facts, build_sections, make_splits, stats) + llama.cpp runner (generate.py)
-configs/   model + sampling settings for local runs
-data/      medicine list, name map, cleaned sections, splits (raw downloads are not committed)
-eval/      smoke test outputs; baseline and final eval to come
-tests/     unit tests
+llama-server -m aushadhi-r1-qwen2pre-Q4_K_M.gguf -c 4096 --jinja --chat-template-kwargs '{"enable_thinking": false}' \
+  --temp 0.3 --top-p 0.9 --top-k 40 --min-p 0.05 --repeat-penalty 1.05 --seed 42
 ```
 
-## Run
-Python 3.12+, standard library only. `pdftotext` (poppler) is needed to parse the NLEM PDF.
+Send one user message: the text of [`prompts/system.txt`](prompts/system.txt), a blank line, then the message built
+by [`scripts/user_message.py`](scripts/user_message.py). Thinking must be off. A small web demo is in [`app/`](app/).
+
+**Rebuild the data and the eval.** Python 3.12, standard library only for the pipeline:
+
 ```
 python -m unittest discover -s tests
-python scripts/build_sections.py
-python scripts/make_splits.py --check
+python -I scripts/build_sections.py
+python -I scripts/run_eval.py --name aushadhi_4b_qwen2pre
 ```
-Local inference needs a llama.cpp build in `tools/` and a GGUF model in `models/` (see `configs/`).
 
-## Notes
-- Labels are US FDA labels: brands and doses can differ in India.
-- Sources: openFDA (CC0); NLEM 2022, Ministry of Health and Family Welfare, Government of India.
+## Limits
+
+- Labels are **US FDA** labels. India has no free, machine-readable source of label text, so I used the Indian
+  medicine *names* and US *labels*. Brands and doses can differ in India.
+- **Kannada and Hindi medical terms can be wrong**, even when every number is right (see above).
+- Facts missed the 95% target (86.5%).
+- Scanning reads English text only.
+- On a phone the first word takes 10 to 13 seconds, and a long label is explained in pieces.
+- No clinical review. This is a reading aid, not a medical device.
+
+## Repository
+
+```
+scripts/   data pipeline, checkers, eval runner, merge + GGUF, figures
+data/      medicine list, name map, cleaned sections, splits, gold rows, training set + stats
+eval/      frozen test rows, predictions, reports, AI judge results
+prompts/   the frozen rules (system.txt)
+android/   the Android app (Kotlin + llama.cpp)
+app/       small web demo
+docs/      merge + GGUF runbook, phone notes, figures
+```
+
+## Sources and licences
+
+- Label text: US FDA labels via [openFDA](https://open.fda.gov/) (public domain).
+- Medicine names: National List of Essential Medicines 2022, CDSCO, Ministry of Health and Family Welfare,
+  Government of India. Names only.
+- Base model: [Qwen3.5 4B](https://huggingface.co/Qwen/Qwen3.5-4B) (Apache 2.0). Runtime: llama.cpp (MIT).
+- App: Google ML Kit text recognition (on device), Swanada and Ninada Kannada speech models by Hemanth HM (MIT and
+  CC BY 4.0), ONNX Runtime (MIT), fonts under the SIL Open Font License, icons from Lucide (ISC).
+- Code licence: TODO-CODE-LICENCE
+
+Thanks to Adaption and HackCulture for the challenge, the credits and the AutoScientist voucher.

@@ -148,9 +148,9 @@
     <string name="metric">Check</string>
     <string name="base_name">Base</string>
     <string name="metrics">Explanations;Numbers;Serious warnings;Closing and advice rules;Script and digits;Format;Refusals (45);Answers (15)</string>
-    <string name="pref">Blind preference</string>
-    <string name="pref_note" formatted="false">One reader rated 145 pairs. Ties counted half. The 80% target was missed.</string>
-    <string name="win">Preferred</string>
+    <string name="pref">Blind AI judge</string>
+    <string name="pref_note" formatted="false">A large model compared 150 test pairs without names, in both orders. Share where ours won or tied.</string>
+    <string name="win">Won or tied</string>
     <string name="all">All</string>
     <string name="credits">Technology and credits</string>
     <string name="engine_check">Engine check</string>

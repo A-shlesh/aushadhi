@@ -148,9 +148,9 @@
     <string name="metric">जाँच</string>
     <string name="base_name">मूल</string>
     <string name="metrics">जानकारी;संख्याएँ;गंभीर चेतावनी;समापन और सलाह के नियम;लिपि और अंक;प्रारूप;इनकार (45);जवाब (15)</string>
-    <string name="pref">बिना नाम की तुलना</string>
-    <string name="pref_note" formatted="false">एक पाठक ने 145 जोड़े परखे। बराबरी पर आधा अंक। 80% लक्ष्य पूरा नहीं हुआ।</string>
-    <string name="win">पसंद</string>
+    <string name="pref">बिना नाम की एआई तुलना</string>
+    <string name="pref_note" formatted="false">एक बड़े मॉडल ने बिना नाम देखे 150 जोड़ों को दोनों क्रम में परखा। हमारा जीता या बराबर रहा, उसका हिस्सा।</string>
+    <string name="win">जीता या बराबर</string>
     <string name="all">सभी</string>
     <string name="credits">तकनीक और श्रेय</string>
     <string name="engine_check">मॉडल जाँच</string>

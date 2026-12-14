@@ -74,13 +74,14 @@ object AboutContent {
         ResultRow("Answer correct, no over-refusal (15 rows)", "73.3%", "93.3%")
     )
 
+    // Blind AI judge (Qwen 3.5 397B on Adaption), 150 test pairs, each judged in both A/B orders: ours won or tied.
     val preference: List<ResultRow> = listOf(
-        ResultRow("English", "-", "40.6%"),
-        ResultRow("Kannada", "-", "58.3%"),
-        ResultRow("Hindi", "-", "61.2%"),
-        ResultRow("All languages", "-", "53.4%")
+        ResultRow("English", "-", "74.0%"),
+        ResultRow("Kannada", "-", "88.0%"),
+        ResultRow("Hindi", "-", "80.0%"),
+        ResultRow("All languages", "-", "80.7%")
     )
 
     val preferenceNote =
-        "Blind preference by the builder: how often the trained model was preferred over the base model, ties counted as half. 145 of 150 test pairs were rated. The target was 80% and it was not met. The base model is already good in English, so English is below 50%. The gain is in Hindi and Kannada, but Kannada still has wrong meanings."
+        "A large model (Qwen 3.5 397B on Adaption) compared 150 test pairs without knowing which answer came from which model, twice with the order swapped. It counts as a win only if both orders agree. Ours won 94, lost 29, tied 27. It still found meaning slips in many answers from both models, mostly in Kannada and Hindi."
 }

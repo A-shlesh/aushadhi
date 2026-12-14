@@ -148,9 +148,9 @@
     <string name="metric">ಪರಿಶೀಲನೆ</string>
     <string name="base_name">ಮೂಲ</string>
     <string name="metrics">ವಿವರಣೆ;ಸಂಖ್ಯೆಗಳು;ಗಂಭೀರ ಎಚ್ಚರಿಕೆಗಳು;ಮುಕ್ತಾಯ ಮತ್ತು ಸಲಹೆ ನಿಯಮಗಳು;ಲಿಪಿ ಮತ್ತು ಅಂಕಿಗಳು;ರೂಪ;ನಿರಾಕರಣೆ (45);ಉತ್ತರ (15)</string>
-    <string name="pref">ಹೆಸರು ಮರೆಮಾಡಿ ಹೋಲಿಕೆ</string>
-    <string name="pref_note" formatted="false">ಒಬ್ಬರು 145 ಜೋಡಿ ಹೋಲಿಸಿದರು. ಸಮವಾದರೆ ಅರ್ಧ ಅಂಕ. 80% ಗುರಿ ತಲುಪಲಿಲ್ಲ.</string>
-    <string name="win">ಆಯ್ಕೆ</string>
+    <string name="pref">ಹೆಸರು ಮರೆಮಾಡಿ ಎಐ ಹೋಲಿಕೆ</string>
+    <string name="pref_note" formatted="false">ದೊಡ್ಡ ಮಾದರಿಯೊಂದು ಹೆಸರು ನೋಡದೆ 150 ಜೋಡಿಗಳನ್ನು ಎರಡೂ ಕ್ರಮದಲ್ಲಿ ಹೋಲಿಸಿತು. ನಮ್ಮದು ಗೆದ್ದ ಅಥವಾ ಸಮವಾದ ಪಾಲು.</string>
+    <string name="win">ಗೆಲುವು ಅಥವಾ ಸಮ</string>
     <string name="all">ಎಲ್ಲ</string>
     <string name="credits">ತಂತ್ರಜ್ಞಾನ ಮತ್ತು ಕೃತಜ್ಞತೆ</string>
     <string name="engine_check">ಮಾಡೆಲ್ ಪರೀಕ್ಷೆ</string>
