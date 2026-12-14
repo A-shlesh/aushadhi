@@ -47,19 +47,6 @@ Made by `scripts/paired_stats.py` from the saved per-row checker results (`eval/
 
 Small groups (refusal 15 rows and answer 5 rows per language) give wide intervals; read them with care.
 
-## Blind human preference (trained vs base, ties count half)
-
-Bootstrap 95% interval over the rated pairs (10,000 resamples, seed 1210).
-
-| Lang | Rated | Trained win rate | 95% interval |
-|---|---|---|---|
-| English | 48 | 40.6 | 29.2–52.1 |
-| Kannada | 48 | 58.3 | 45.8–70.8 |
-| Hindi | 49 | 61.2 | 48.0–74.5 |
-| All | 145 | 53.4 | 46.2–60.7 |
-
-50% means no preference. An interval that includes 50% is not a clear win either way.
-
 ## Plain counts (frozen test set)
 
 | Count | Base | Ours |

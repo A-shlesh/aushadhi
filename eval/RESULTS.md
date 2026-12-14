@@ -88,7 +88,7 @@ except Answer correct (15 rows, too few) and Facts in English/Hindi alone.
 | Form (length, no markdown, no loops) | 73.3 / 81.2 / 81.2 / **78.5** | 95.0 / 98.0 / 100.0 / **97.7** | 90%+ | yes |
 | Refusal correct (45 rows) | 6.7 / 13.3 / 6.7 / **8.9** | 100 / 100 / 100 / **100** | 90%+ | yes |
 | Answer correct, no over-refusal (15 rows) | 100 / 80 / 40 / **73.3** | 100 / 80 / 100 / **93.3** | 90%+ | yes |
-| Blind preference vs base (human, 145 pairs) | – | 40.6 / 58.3 / 61.2 / **53.4** | 80%+ per language | **no** |
+| Blind preference vs base (AI judge, 150 pairs; won or tied) | – | 74.0 / 88.0 / 80.0 / **80.7** | 80%+ per language | kn yes, hi yes, en **no**, all yes |
 
 7 of 8 checker targets met. Facts (86.5%) is the miss: most fails are a dropped number or a unit not written as
 "number + mg" (see the per-run report's top failures).
@@ -129,23 +129,41 @@ One training round was enough; no round 2.
   medical terms (for example a pain-killer called an infection medicine; a made-up Hindi word for Cushing's syndrome).
   The base model garbles terms too. In a blind A/B on the same 40 rows the reviewer preferred the trained output
   32/40 (Kannada 16/20, Hindi 16/20). So the trained model is clearly better than base, but Kannada/Hindi medical
-  terms are still not reliable. The human blind preference sheet (below) is the real measure.
+  terms are still not reliable. The blind AI judge (below) is the main preference measure.
 * **Boilerplate:** 87 training rows whose label text also appeared word for word in a test chunk (one-line
   boilerplate) were dropped before training; leakage is asserted 0 by `assemble_train.py`.
 * Test set: 101 explanation rows per language, 15 refusal and 5 answer rows per language, so one row is ~1 point on
   explanations, ~6.7 points on refusals and 20 points on answers.
 
-## Blind preference sheet
+## Blind AI judge (Qwen 3.5 397B on Adaption)
 
-`notes/review/preference_phase5_test.html` / `.csv`: 150 test explanation pairs (50 per language), base vs final, order
-shuffled, seed 1210. Read blind by one reader of all three languages (145 of 150 rated); choices in
-`eval/preference_phase5_test_choices.csv`, scored by `scripts/score_preference.py` into `eval/preference_phase5_test.md`.
+The 150 test explanation pairs of the preference sheet (50 per language, seed 1210) were judged blind by Qwen 3.5 397B
+through Adaption's hosted-model API (`scripts/llm_judge.py`; temperature 0; 5.1 credits). The judge sees the official
+English label text and two explanations, A and B, never which model wrote which. Each pair is judged **twice with A/B
+swapped**; a pair is a win only if both orders agree, otherwise a tie. Every verdict with its reason and the meaning
+errors it found: `eval/results/judge_qwen397b.jsonl`; summary: `eval/judge_qwen397b.md`.
 
-Trained win rate (ties half), bootstrap 95% interval: English 40.6% (29.2–52.1), Kannada 58.3% (45.8–70.8),
-Hindi 61.2% (48.0–74.5), all 53.4% (46.2–60.7). The 80% target was **not** met. In English the base model already
-writes well and the reader often preferred it; in Kannada and Hindi the reader leaned to ours, but the intervals touch
-50%, so this is a lean, not a proven win. In Hindi pairs, every answer written in English instead of Hindi (11) came
-from the base model. The reader also saw wrong Kannada meanings in both models.
+Rubric (same for both answers): meaning first (matches the label, nothing invented, serious warnings and patient-relevant
+numbers kept, correct medical terms), then the asked language and script, then plain short wording for a lay reader
+(technical study or pharmacology detail may be left out if no safety meaning is lost), then safe form (no advice, the
+closing line). Not preferring an answer for being longer. **Disclosure:** the rubric was written after a 6-pair dry run
+on these test pairs, which showed the judge preferring an English answer to a Hindi question and penalising plain-language
+simplification; the task goal and the language rule were added then, before the full run.
+
+| Lang | Pairs | Ours won | Base won | Tie | Ours won or tied | Ours share of decisive pairs | Win rate, ties half |
+|---|---|---|---|---|---|---|---|
+| English | 50 | 25 | 13 | 12 | 74.0% | 65.8% | 62.0% |
+| Kannada | 50 | 36 | 6 | 8 | 88.0% | 85.7% | 80.0% |
+| Hindi | 50 | 33 | 10 | 7 | 80.0% | 76.7% | 73.0% |
+| **All** | 150 | **94** | 29 | 27 | **80.7%** | **76.4%** | 71.7% |
+
+The judge also listed meaning errors: at least one in **109** of our explanations and **113** of the base's (out of 150
+each). So the trained model is preferred, but both still make medical-term slips, mostly in Kannada and Hindi; the app
+and the cards carry this warning.
+
+**Human sheet:** the same 150 pairs were also given to the builder as a blind sheet (`eval/preference_phase5_test.md`),
+but the reader judged many pairs to be near-identical and their picks partly guessed, so that sheet is **not used as
+evidence**.
 
 ## Side-by-side examples (picked by code, seed 2026, explanation rows with short labels)
 

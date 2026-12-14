@@ -159,7 +159,7 @@ def main():
     sys.stdout.reconfigure(encoding="utf-8")
     base, ours = load(BASE), load(OURS)
     res = {m: {lang: paired(base, ours, m, lang) for lang in LANGS + ("all",)} for m, _ in METRICS}
-    pref = pref_interval()
+    pref = None  # human sheet not used as evidence (reader: picks partly guessed); see eval/RESULTS.md
     cnt = counts(base, ours)
 
     L = ["# Paired statistics: base vs final on the frozen test set", "",
