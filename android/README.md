@@ -19,8 +19,8 @@ the same build used for the evaluation). It has **no internet permission**.
 
 ## Install
 
-1. Install the APK from [Releases](TODO-GITHUB-RELEASE-LINK) (allow "install unknown apps" for your file manager).
-2. Download `aushadhi-r1-qwen2pre-split-Q4_K_M.gguf` (2,741,244,416 bytes) from [Hugging Face](TODO-HF-MODEL-LINK)
+1. Install the APK from [Releases](https://github.com/A-shlesh/aushadhi/releases/tag/v1.0) (allow "install unknown apps" for your file manager).
+2. Download `aushadhi-r1-qwen2pre-split-Q4_K_M.gguf` (2,741,244,416 bytes) from [Hugging Face](https://huggingface.co/ashlesh-shetty/aushadhi-4b)
    to Downloads. The original `aushadhi-r1-qwen2pre-Q4_K_M.gguf` works too.
 3. Open the app and tap **Choose model file**. The app checks the size and sha256 (about a minute), then remembers
    the file. It reads the file where it is; nothing is copied.

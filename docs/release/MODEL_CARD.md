@@ -26,7 +26,7 @@ with "ask your doctor or pharmacist". Unsafe personal questions get a fixed, pol
 Qwen3.5 4B, fine-tuned with a LoRA by Adaption's AutoScientist on 4,011 checked rows, merged and quantized to 4-bit
 GGUF for llama.cpp.
 
-**Code, app and full evaluation:** [GitHub](TODO-GITHUB-REPO-LINK) · **Data:** [dataset](TODO-HF-DATASET-LINK) ·
+**Code, app and full evaluation:** [GitHub](https://github.com/A-shlesh/aushadhi) · **Data:** [dataset](https://huggingface.co/datasets/ashlesh-shetty/aushadhi-4b-data) ·
 **Demo video:** [walkthrough](TODO-VIDEO-LINK)
 
 > **Not medical advice.** The labels are US FDA labels (brands and doses can differ in India), and Kannada and Hindi
@@ -103,14 +103,14 @@ llama-server -m aushadhi-r1-qwen2pre-Q4_K_M.gguf -c 4096 --jinja --chat-template
   --temp 0.3 --top-p 0.9 --top-k 40 --min-p 0.05 --repeat-penalty 1.05 --seed 42
 ```
 
-**On a phone:** the Aushadhi Android app ([APK](TODO-GITHUB-RELEASE-LINK)) has no internet permission. Copy the split
+**On a phone:** the Aushadhi Android app ([APK](https://github.com/A-shlesh/aushadhi/releases/tag/v1.0)) has no internet permission. Copy the split
 GGUF to Downloads, pick it once in the app, then use it in airplane mode. On a Samsung Galaxy S23 the first word comes
 after 10 to 13 s and it writes 4 to 7.7 tokens per second.
 
 ## Training
 
 - **Data:** 4,011 train + 224 validation rows (English 1,440, Kannada 1,440, Hindi 1,355; 3,587 explanations, 445
-  refusals, 203 answers) from 191 medicines. See the [dataset card](TODO-HF-DATASET-LINK).
+  refusals, 203 answers) from 191 medicines. See the [dataset card](https://huggingface.co/datasets/ashlesh-shetty/aushadhi-4b-data).
 - **Made with Adaption:** Improve Data Quality with one Blueprint per language (explanations), Invent a Dataset
   (questions), Expand / Localize (questions into Kannada and Hindi), Visualize (checks), AutoScientist (training).
 - **Training:** AutoScientist (Tiny), LoRA rank 32, alpha 64, 3 epochs, learning rate 2e-4, one round. Original

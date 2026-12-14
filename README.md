@@ -6,9 +6,9 @@ Built for the Adaptive Intelligence Challenge by Adaption (December 2026), by As
 
 | | |
 |---|---|
-| Model | [Aushadhi 4B on Hugging Face](TODO-HF-MODEL-LINK) · [on Kaggle](TODO-KAGGLE-MODEL-LINK) |
-| Dataset | [Training data on Hugging Face](TODO-HF-DATASET-LINK) · [on Kaggle](TODO-KAGGLE-DATASET-LINK) |
-| Android app | [APK in GitHub Releases](TODO-GITHUB-RELEASE-LINK) (model file downloaded separately) |
+| Model | [Aushadhi 4B on Hugging Face](https://huggingface.co/ashlesh-shetty/aushadhi-4b) · [on Kaggle](TODO-KAGGLE-MODEL-LINK) |
+| Dataset | [Training data on Hugging Face](https://huggingface.co/datasets/ashlesh-shetty/aushadhi-4b-data) · [on Kaggle](TODO-KAGGLE-DATASET-LINK) |
+| Android app | [APK in GitHub Releases](https://github.com/A-shlesh/aushadhi/releases/tag/v1.0) (model file downloaded separately) |
 | Demo video | [2-minute walkthrough](TODO-VIDEO-LINK) |
 
 <!-- TODO(Ashlesh): replace the four screenshots below with real phone screenshots (see docs/images/screens/README.md). -->
@@ -149,8 +149,8 @@ tokens per second** (slower when the phone is warm). Details: [`android/README.m
 
 ## Run it
 
-**On a phone.** Install the APK from [Releases](TODO-GITHUB-RELEASE-LINK), copy
-`aushadhi-r1-qwen2pre-split-Q4_K_M.gguf` from [Hugging Face](TODO-HF-MODEL-LINK) to Downloads, open the app and pick
+**On a phone.** Install the APK from [Releases](https://github.com/A-shlesh/aushadhi/releases/tag/v1.0), copy
+`aushadhi-r1-qwen2pre-split-Q4_K_M.gguf` from [Hugging Face](https://huggingface.co/ashlesh-shetty/aushadhi-4b) to Downloads, open the app and pick
 the file once. Then turn on airplane mode.
 
 **On a computer** with llama.cpp:

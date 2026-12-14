@@ -31,11 +31,11 @@ configs:
 
 # Aushadhi training data: medicine labels explained in English, Kannada and Hindi
 
-The data used to fine-tune [Aushadhi 4B](TODO-HF-MODEL-LINK): one section of an official medicine label in, a short
+The data used to fine-tune [Aushadhi 4B](https://huggingface.co/ashlesh-shetty/aushadhi-4b): one section of an official medicine label in, a short
 plain-language explanation out, in English, Kannada or Hindi. About 15% of rows are patient questions: unsafe ones
 get a fixed refusal, label-only ones get an answer from the label.
 
-**Code and every script that built this:** [GitHub](TODO-GITHUB-REPO-LINK)
+**Code and every script that built this:** [GitHub](https://github.com/A-shlesh/aushadhi)
 
 > Explanations were written with Adaption's tools and then filtered by code. They were spot-read, not clinically
 > reviewed. Labels are US FDA labels, so brands and doses can differ in India. **Not medical advice.**
@@ -99,6 +99,18 @@ boxed warning 252, children 250, pregnancy 207, over-the-counter sections 303.
 7. **Spot-read** of 60 rows (20 per language) by three reviewer models, not a native speaker: 4 wrong, fixed or dropped. **Visualize** for the mix of language, length and section.
 
 Adaption credits for the data: 78.
+
+## Fields (`test`)
+
+`id`, `chunk_id`, `medicine_id`, `section`, `lang`, `kind`, `serious` (the section has a serious warning), `prompt`,
+and for question rows `question` and `q_style`. No completions: the answers are scored by the checkers in the GitHub
+repository.
+
+## Leakage check
+
+Checked by code on the files in this dataset: the 13 test medicines share **no medicine** and **no label section**
+with train or validation (0 of 13 medicines, 0 sections), and train and validation share no medicine. Before
+generation, 87 rows that shared even one boilerplate sentence with a test section were dropped.
 
 ## Known limits
 
