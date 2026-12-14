@@ -104,8 +104,8 @@ llama-server -m aushadhi-r1-qwen2pre-Q4_K_M.gguf -c 4096 --jinja --chat-template
 ```
 
 **On a phone:** the Aushadhi Android app ([APK](https://github.com/A-shlesh/aushadhi/releases/tag/v1.0)) has no internet permission. Copy the split
-GGUF to Downloads, pick it once in the app, then use it in airplane mode. On a Samsung Galaxy S23 the first word comes
-after 10 to 13 s and it writes 4 to 7.7 tokens per second.
+GGUF to Downloads, pick it once in the app, then use it in airplane mode. On a Samsung Galaxy S23 a Hindi answer (297 tokens)
+took 97 s and a Kannada answer (511 tokens) 144 s, about 3 to 3.5 tokens per second.
 
 ## Training
 

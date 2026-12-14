@@ -144,8 +144,9 @@ My own app, built on the official llama.cpp Android example (same build, b12843,
 - **No internet permission at all.** Only camera and microphone, asked for when you use them.
 
 On a Samsung Galaxy S23 (8 GB): the model loads in about 4 s, the fixed rules are read once at start (about 60 s) and
-kept, so the first word of an answer comes after **10 to 13 s** instead of about 86 s. Writing runs at **4 to 7.7
-tokens per second** (slower when the phone is warm). Details: [`android/README.md`](android/README.md).
+kept for every answer. Each answer is checked before it is shown, so it appears all at once: a Hindi answer (297
+tokens) took **97 s** and a Kannada answer (511 tokens) **144 s** from tap to screen, about **3 to 3.5 tokens per
+second** including reading the label (slower when the phone is warm). Details: [`android/README.md`](android/README.md).
 
 ## Run it
 
@@ -178,7 +179,7 @@ python -I scripts/run_eval.py --name aushadhi_4b_qwen2pre
 - **Kannada and Hindi medical terms can be wrong**, even when every number is right (see above).
 - Facts missed the 95% target (86.5%).
 - Scanning reads English text only.
-- On a phone the first word takes 10 to 13 seconds, and a long label is explained in pieces.
+- On a phone a Kannada or Hindi answer takes about 1.5 to 2.5 minutes, and a long label is explained in pieces.
 - No clinical review. This is a reading aid, not a medical device.
 
 ## Repository

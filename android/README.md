@@ -15,7 +15,6 @@ the same build used for the evaluation). It has **no internet permission**.
   changed. Unsafe personal questions are refused by the model.
 - **Show in English:** for a Kannada or Hindi answer, a separate English answer from the same model (not a
   translation), so you can compare.
-- **Details:** prompt tokens, how many came from the saved rules, time to first word, tokens per second.
 
 ## Install
 
@@ -34,10 +33,10 @@ Needs Android 13 or newer, an arm64 phone and about 6 GB of RAM or more (tested 
 |---|---|
 | Load the model (memory-mapped) | about 4 s |
 | Read the fixed rules once at start (828 tokens), kept for every answer | about 60 s |
-| First word of an answer | 10 to 13 s (about 86 s without the saved rules) |
-| Writing | 4 to 7.7 tokens per second (lower when the phone is warm) |
+| Whole answer, from tap to screen (shown after the answer guard checks it) | Hindi, 297 tokens: 97 s. Kannada, 511 tokens: 144 s |
+| Speed, including reading the label | about 3 to 3.5 tokens per second (lower when the phone is warm) |
 
-The phone warms up after several answers in a row; battery temperature reached about 38 °C in my tests.
+The phone warms up after several answers in a row; battery temperature reached about 41 °C in my tests.
 
 ## How it matches the training format
 
@@ -89,5 +88,5 @@ The release APK is signed with the local debug key (a hackathon build).
 
 - Scanning reads English text only; there is no Kannada or Hindi text recognition.
 - Kannada and Hindi medical terms can be wrong; compare with the English label.
-- The first word takes 10 to 13 s and a long label is explained in pieces.
+- A Kannada or Hindi answer takes about 1.5 to 2.5 minutes, and a long label is explained in pieces.
 - The APK is about 290 MB because of the bundled speech models; the model file is separate (2.74 GB).

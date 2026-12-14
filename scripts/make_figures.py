@@ -142,8 +142,8 @@ def phone_app():
     s.box(370, 170, 250, 104, "Prompt builder", ["same format as training", "(Kotlin port, tested byte", "for byte against Python)"])
     for y in (136, 220, 304):
         s.arrow(294, y, 366, 222)
-    s.box(696, 150, 250, 144, "llama.cpp on the CPU", ["Aushadhi 4B, Q4_K_M", "fixed rules read once at", "start and kept (first word",
-                                                       "10-13 s instead of ~86 s)"], fill=INK, title_fill=PAPER, line_fill="#D6E6F0")
+    s.box(696, 150, 250, 144, "llama.cpp on the CPU", ["Aushadhi 4B, Q4_K_M", "fixed rules read once at", "start and kept; each answer",
+                                                       "is checked, then shown"], fill=INK, title_fill=PAPER, line_fill="#D6E6F0")
     s.arrow(620, 222, 692, 222)
     s.box(1000, 150, 200, 144, "Answer guard", ["exact closing line", "right script", "numbers only from the", "label or the question"])
     s.arrow(946, 222, 996, 222)
