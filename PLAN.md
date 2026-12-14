@@ -1,4 +1,4 @@
-# Aushadhi — Offline Medicine-Label Explainer (Plan v18, 14 Dec 2026)
+# Aushadhi — Offline Medicine-Label Explainer (Plan v19, 14 Dec 2026)
 
 **Hackathon:** Adaptive Intelligence Challenge by Adaption (on HackCulture)
 **Submission window:** 10 Dec 6 PM – 17 Dec 11:59 PM IST · **Our target: submit 16 Dec** (moved from 15 Dec on 8 Dec; 17 Dec is buffer only) · AMA 2: 16 Dec 6 PM · Top 10: 19 Dec · Winners: 21 Dec
@@ -16,7 +16,7 @@ A small open model that **explains official medicine labels in plain language, i
 
 **Safety boundary (non-negotiable):** the model **only restates the label**. It never gives personal medical advice, never changes a dose, never says "it's safe for you". Every explanation ends with a short "ask your doctor or pharmacist" line. Questions like "can I take double?" get a polite refusal + "ask your doctor".
 
-**Not doing:** diagnosis, symptom checking, drug-interaction advice beyond what the label says, voice/TTS, photo/OCR of medicine strips (possible future work).
+**Not doing:** diagnosis, symptom checking, drug-interaction advice beyond what the label says. (Voice and photo/OCR are now in the app, on-device only.)
 
 ## 2. Why it matters (impact + positioning)
 - Unsafe medication use is one of the leading causes of avoidable harm worldwide (WHO "Medication Without Harm"). Labels are long, technical and in English.
@@ -108,8 +108,8 @@ A small open model that **explains official medicine labels in plain language, i
 | 4 | Generate + clean data | 8–10 Dec | Adaption + sub-chat | ✅ done 8 Dec: `data/train/` train 4,011 + val 224 (10 whole medicines); en 1,440 / kn 1,440 / hi 1,355; explain 3,587, refusal 445, answer 203; 191 medicines; 87 rows sharing test-chunk boilerplate dropped. Improve direct en/kn/hi + Invent questions + Expand (Localize) question translation + Visualize (3 screenshots); Forge tried twice, dropped (poor questions). Filter kept 77.9% explain / 84.8% questions; 0 leakage by code; spot-read by 3 model reviewers (4/60 wrong, fixed). 78 credits (1,149 left). Rebuild is deterministic. |
 | 5 | Train + improve | 8–14 Dec | Adaption + sub-chat | ✅ done 10 Dec: one AutoScientist round (3 epochs, LR 2e-4, r32; 41 credits for the data step, training 0); final GGUF `models/aushadhi-r1-qwen2pre-Q4_K_M.gguf` (2.74 GB, sha 86eca3fb…); dev 244 rows; test results in section 11 + `eval/RESULTS.md`. blind preference: AI judge 80.7% won or tied (section 11) |
 | 6a | Merge + GGUF dry run | 7–9 Dec | sub-chat | ✅ done 7 Dec: merge + GGUF scripted (~10 min), runs in llama-server (9.1 tok/s); tokenizer risk found. Phone test moved to Phase 6 |
-| 6 | Own app + demo | 12–14 Dec | sub-chat + phone | Own offline Android app "Aushadhi" on the official llama.cpp Android example (same b12843 engine): tabs Browse (205 medicines), My label (paste → chunked explanation → single-turn questions) and Scan (ML Kit on-device OCR, offline); no internet permission; airplane-mode demo video. PocketPal = fallback. Light cached web demo only if time allows |
-| 7 | Release + submit | 15–16 Dec | sub-chat + Ashlesh | HF + Kaggle model + dataset with cards; README; eval report; one HackCulture submission (no edits after!). Cards beat a typical rival card: 95% intervals + fixed/broke + McNemar (`eval/PAIRED_STATS.md`), "Run it" (llama.cpp, Ollama, our APK, airplane mode), sha256 per file, full limitations + safety + meaning-error warning, leakage section, human blind test, one schema per dataset config (HF viewer works), Kannada-not-on-Adaption's-list angle. LinkedIn post (draft in `notes/linkedin_ideas.md`) |
+| 6 | Own app + demo | 12–14 Dec | sub-chat + phone | ✅ done 14 Dec (commits 42d27ca, dd27924): own offline Android app "Aushadhi" (llama.cpp b12843): Browse (205 medicines), My label (paste, up to 3 pieces), Scan (ML Kit, English OCR, offline), Ask (typed/voice), answer guard (closing, script, numbers), en/kn/hi UI. No INTERNET permission (checked with aapt). Ports match Python byte for byte; app tests 27/27. Phone S23: load ~3 s, first word 10–13 s with rules cache, 4–7.7 tok/s. Release APK `notes/phase6/Aushadhi-release-arm64.apk` (287 MB, debug key) **not yet tested on phone**; formal cache on/off check not run. README + model/dataset cards drafted in `docs/release/` |
+| 7 | Release + submit | 15–16 Dec | sub-chat + Ashlesh | HF + Kaggle model + dataset with cards; README; eval report; one HackCulture submission (no edits after!). Cards beat a typical rival card: 95% intervals + fixed/broke + McNemar (`eval/PAIRED_STATS.md`), "Run it" (llama.cpp, Ollama, our APK, airplane mode), sha256 per file, full limitations + safety + meaning-error warning, leakage section, human blind test, one schema per dataset config (HF viewer works), Kannada-not-on-Adaption's-list angle. LinkedIn post (draft in `notes/linkedin_ideas.md`). Before release: test release APK on phone; pick licences (code, weights Apache 2.0?, data CC BY 4.0?); fill TODO links after uploads; never push branch `claude/vibrant-kilby-f906c8` (rename/cherry-pick); commit or drop `app/` web demo changes; delete test files + example app from the phone; demo video with airplane mode (phone cooled first) |
 
 ## 10. Reusable from the old project
 Old folder: `C:\Workspace\hackathons\adaption` (the old cricket project). Reuse ideas and code, not cricket data:
@@ -135,13 +135,14 @@ Old folder: `C:\Workspace\hackathons\adaption` (the old cricket project). Reuse 
 - **Blind AI judge (14 Dec, Qwen 3.5 397B on Adaption, 150 test pairs, both orders):** ours won or tied **74.0% en / 88.0% kn / 80.0% hi / 80.7% all** (94 won, 29 lost, 27 ties; 76.4% of decisive pairs). Meaning slips still found in 109 of ours vs 113 base. Rubric fixed after a 6-pair dry run (disclosed). See `eval/RESULTS.md`. The human sheet (53.4%) is not used: the reader says picks were partly guessed.
 - **⚠ Meaning is not checked by code.** A model reviewer found wrong or garbled meaning in 11/20 Kannada and 8/20 Hindi trained dev outputs (base was worse). The blind AI judge + a meaning spot-check are the real test for KN/HI; the model card must warn that KN/HI explanations can contain wrong terms.
 - Blind preference vs base: **80%+** per language. Runs offline on a 6–8 GB Android phone.
+- **Phone (S23, 8 GB, 4 threads):** load ~3 s (mmap), rules prefix cached once (828 tokens, 48 s), first word 10–13 s (≈86 s without cache), 4.0–7.7 tok/s, slower when warm.
 - **Checker accuracy (frozen held-out):** 90.2% caught (772/856), 0/108 false fails; real outputs: Ashlesh agreed 40/40. Weak spot: added-advice 38%, refusal-that-answers 53% → a "no advice" pass is weak evidence; back it with the blind preference + human read.
 - **Training focus (from base failures):** exact refusal opener; exact Hindi closing (not paraphrased, not English); Hindi output fully in Hindi; Kannada must keep serious risks (death, allergy); short sentences; numbers as digits + mg.
 - Frozen hashes: `eval/README.md`. Eval ~4 h on laptop CPU per model.
 
 ## 12. Open questions
 - ~~openFDA coverage of NLEM~~ Answered: 205/338 drugs. NLEM licence: names only + credit; confirm before HF/Kaggle.
-- Code licence for the repo (none yet; pick before release).
+- **Phase 7 blocker:** licences — code (none yet), weights (Apache 2.0 proposed), dataset (CC BY 4.0 proposed).
 - ~~Chat format? Cost?~~ Answered: single/multi-turn prompt + completion columns (chat internally, no system field); training 0 credits with voucher + ~1 credit/100 rows for Adaptive Data.
 - ~~Qwen3.5 GGUF availability + llama.cpp support on Windows CPU.~~ Answered: works (bartowski Q4_K_M, llama.cpp b12843).
 - ~~Download weights? Merge + GGUF on the laptop?~~ Answered: yes, LoRA adapter; merge + GGUF works (Phase 6a).
