@@ -3,9 +3,9 @@
 Nothing here has been deployed yet. Do these steps only after the go-ahead.
 
 ## What the Space runs
-- `app.py` (Gradio 6.33.0), `requirements.txt`, `README.md` (Space front matter: `sdk: gradio`, `app_file: app.py`).
+- `prepared.json` (fixed public example), `app.py` (Gradio 6.33.0), `ui.json` (localized interface and search names), `requirements.txt`, `README.md` (Space front matter: `sdk: gradio`, `app_file: app.py`).
 - `data/`, built by `python -I app/build_data.py` from the repo (not in git, ~7 MB):
-  `sections.jsonl` (4,746 label chunks, 205 medicines), `saved.jsonl` (363 frozen test rows with our + base outputs and
+  `sections.jsonl` (4,740 label chunks, 204 medicines), `saved.jsonl` (363 frozen test rows with our + base outputs and
   checker results), `system.txt` + `user_message.py` (copies of the frozen files, sha256 checked by the build script).
 - The model is NOT uploaded with the Space. `app.py` downloads it from the model repo in `MODEL_REPO`, or uses a local
   file when one is present (`AUSHADHI_GGUF`, `app/models/`, or the repo's `models/`).
@@ -18,7 +18,7 @@ Nothing here has been deployed yet. Do these steps only after the go-ahead.
   fused file; the split file loads on old and new builds and gave the same output as the fused file on llama.cpp
   b12843 (6/6 rows identical, `notes/phase6/split_check/`). The model card should say this.
 - Set `MODEL_REPO` in `app.py` (now the placeholder `HF_USER/aushadhi-4b-GGUF`), or set the Space variable
-  `AUSHADHI_MODEL_REPO`. Until it is set, the live path is off and the app runs cached-only.
+  `AUSHADHI_MODEL_REPO`. Set `AUSHADHI_LIVE=1` explicitly to enable live inference once the model is available.
 
 ## Runtime: llama-cpp-python
 - `llama-cpp-python==0.3.38` (released 23 Nov 2026, vendors llama.cpp `f5e6915c2`). **Checked locally:** it loads our
@@ -58,13 +58,13 @@ Measured on the laptop (Intel Core 7 150U, 8 threads, llama-cpp-python 0.3.38, f
   1. the 101 ★ frozen test-set sections (instant, with the base-model comparison);
   2. a pre-generated cache: run the live path on the laptop for a short list of common medicines (e.g. Paracetamol,
      Metformin, Amlodipine, Salbutamol, Omeprazole: Uses + Dosage/Directions, 3 languages + English), then upload
-     `cache/live.jsonl` with the Space. The cache key includes the model sha256, the sampling and the full prompt, so
+     `cache/sections.jsonl` with the Space. The cache key includes the model sha256, the sampling and the full prompt, so
      only identical requests hit it. ~1 to 1.5 minutes per output on the laptop.
   3. live generation for everything else, with the status line showing progress and speed.
 - Paid "CPU upgrade" (8 vCPU, 32 GB) would be ~laptop speed; not needed if the cache covers the demo.
 
-## Cached-only fallback
-- Set the Space variable `AUSHADHI_LIVE=0` (or leave `MODEL_REPO` unset). The app then never loads llama-cpp; ★ test-set
+## Saved examples by default
+- Leave `AUSHADHI_LIVE` unset or set it to `0`. The app then never loads llama-cpp; ★ test-set
   sections and cached outputs still work, other sections show "Live generation is off here".
 - Use this if llama-cpp-python cannot be installed or crashes on the Space hardware.
 
@@ -72,10 +72,10 @@ Measured on the laptop (Intel Core 7 150U, 8 threads, llama-cpp-python 0.3.38, f
 1. Create the model repo (e.g. `<user>/aushadhi-4b-GGUF`), upload the split GGUF + model card; check its sha256 on HF.
 2. Set `MODEL_REPO` in `app/app.py` to that repo; commit.
 3. `python -I app/build_data.py` (rebuilds `app/data/`, checks the frozen file hashes).
-4. Optional: pre-generate the cache (run the app locally, click the chosen sections, or a script through the app API
-   like `notes/phase6/app_live_tests.py`); keep `app/cache/live.jsonl`.
-5. Create the Space (Gradio SDK, CPU basic, public), upload: `app.py`, `requirements.txt`, `README.md`, `data/` (4 files),
-   and `cache/live.jsonl` if made. Do not upload `models/`.
+4. Never upload the old `cache/live.jsonl`, which may contain questions. Optional: set `AUSHADHI_LIVE=1` and pre-generate the cache (run the app locally, click the chosen sections, or a script through the app API
+   like `notes/phase6/app_live_tests.py`); keep `app/cache/sections.jsonl`.
+5. Create the Space (Gradio SDK, CPU basic, public), upload: `app.py`, `ui.json`, `prepared.json`, `requirements.txt`, `README.md`, `data/` (4 files),
+   and `cache/sections.jsonl` if made. Do not upload `models/`.
 6. Watch the build log: llama-cpp-python install (wheel or source build), then `[aushadhi] loaded … in N s`.
    If the load crashes, switch to the source build above, or set `AUSHADHI_LIVE=0`.
 7. Test on the Space: a ★ section with base compare, one cached section, one live section (note the speed), one

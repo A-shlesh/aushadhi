@@ -1,16 +1,18 @@
 """Aushadhi web demo: explains one section of an official medicine label in English, Kannada or Hindi.
 
-Two paths:
+A prepared example for the exact public Paracetamol Uses passage is labeled separately.
+Two model paths:
 * Fast path: the 101 label sections of our frozen test set (13 medicines never seen in training) show the saved
   eval outputs at once, with an optional side-by-side of the untrained base model.
 * Live path: every other section is explained live on CPU by the final GGUF with llama-cpp-python, with the same
-  prompt format and sampling as the eval. Results are cached on disk.
+  prompt format and sampling as the eval. Only question-free outputs are cached. Set AUSHADHI_LIVE=1 to enable.
 
 Run locally (from the repo root):  python -I app/build_data.py  then  python app/app.py
 """
 import hashlib
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -19,11 +21,21 @@ import gradio as gr
 
 APP = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(APP, "data")
+with open(os.path.join(APP, "ui.json"), encoding="utf-8") as f:
+    UI = json.load(f)
+with open(os.path.join(APP, "prepared.json"), encoding="utf-8") as f:
+    PREPARED = json.load(f)
+
+
+def ui(lang, key):
+    return UI["strings"][key][{"en": 0, "kn": 1, "hi": 2}[lang]]
+
+
 sys.path.insert(0, DATA)
 from user_message import LANG_NAMES, user_message  # noqa: E402  (frozen copy, see build_data.py)
 
 # ---- model (Phase 7 fills MODEL_REPO; a local file is used first when present) ----
-MODEL_REPO = os.environ.get("AUSHADHI_MODEL_REPO", "HF_USER/aushadhi-4b-GGUF")  # placeholder, set in Phase 7
+MODEL_REPO = os.environ.get("AUSHADHI_MODEL_REPO", "ashlesh-shetty/aushadhi-4b")
 # The published file: the evaluated GGUF (sha256 86eca3fb...cac4) with its fused Qwen3.5 tensors split back
 # (scripts/split_fused_gguf.py, byte copy, same output), so older llama.cpp builds such as PocketPal's load it too.
 MODEL_FILE = "aushadhi-r1-qwen2pre-split-Q4_K_M.gguf"
@@ -32,7 +44,7 @@ EVAL_FILE = "aushadhi-r1-qwen2pre-Q4_K_M.gguf"  # same weights, fused layout (lo
 _ROOT_MODELS = os.path.join(os.path.dirname(APP), "models")
 LOCAL_MODEL_PATHS = [os.environ.get("AUSHADHI_GGUF", ""), os.path.join(APP, "models", MODEL_FILE),
                      os.path.join(_ROOT_MODELS, MODEL_FILE), os.path.join(_ROOT_MODELS, EVAL_FILE)]
-LIVE = os.environ.get("AUSHADHI_LIVE", "1") != "0"  # AUSHADHI_LIVE=0: cached-only mode (test set + disk cache)
+LIVE = os.environ.get("AUSHADHI_LIVE") == "1"
 
 # Same as configs/aushadhi-r1-qwen2pre.json (frozen eval settings). Thinking off, no system role: the frozen
 # system prompt + a blank line + the user message form one user turn, exactly as in training and the eval.
@@ -45,7 +57,8 @@ TEMPLATE = "<|im_start|>user\n{content}<|im_end|>\n<|im_start|>assistant\n<think
 STOP = ["<|im_end|>", "<|endoftext|>"]
 
 SYSTEM = open(os.path.join(DATA, "system.txt"), encoding="utf-8").read().strip()
-CACHE_FILE = os.path.join(APP, "cache", "live.jsonl")
+CACHE_FILE = os.path.join(APP, "cache", "sections.jsonl")
+LEGACY_CACHE = os.path.join(APP, "cache", "live.jsonl")
 
 LANG_CHOICES = [("English", "en"), ("ಕನ್ನಡ (Kannada)", "kn"), ("हिन्दी (Hindi)", "hi")]
 MAX_QUESTION = 300
@@ -57,7 +70,8 @@ def read_jsonl(path):
 
 
 # ---- data ----
-SECTIONS = read_jsonl(os.path.join(DATA, "sections.jsonl"))
+# Also guard against older data bundles containing an industrial raw-material label.
+SECTIONS = [r for r in read_jsonl(os.path.join(DATA, "sections.jsonl")) if r["medicine_id"] != "framycetin"]
 BY_ID = {r["id"]: r for r in SECTIONS}
 SAVED = read_jsonl(os.path.join(DATA, "saved.jsonl"))
 SAVED_BY_ID = {s["id"]: s for s in SAVED}
@@ -144,9 +158,11 @@ def get_llm():
 
 # ---- disk cache for live outputs ----
 _cache = {}
-if os.path.exists(CACHE_FILE):
-    for c in read_jsonl(CACHE_FILE):
-        _cache[c["key"]] = c
+for path in (LEGACY_CACHE, CACHE_FILE):
+    if os.path.exists(path):
+        for c in read_jsonl(path):
+            if not c.get("question") and c.get("id") in BY_ID:
+                _cache[c["key"]] = c
 
 
 def cache_key(prompt):
@@ -155,17 +171,67 @@ def cache_key(prompt):
 
 
 def cache_put(rec):
+    if rec.get("question"):
+        return
     _cache[rec["key"]] = rec
     os.makedirs(os.path.dirname(CACHE_FILE), exist_ok=True)
     with open(CACHE_FILE, "a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
+def prepared_example(row, lang, question=None):
+    if question or not row or row.get("n_chunks") != 1:
+        return None
+    example = PREPARED.get(row["id"])
+    if not example or row["text"] != example["source"]:
+        return None
+    text = example[lang]
+    return text if displayable(row["text"], lang, text) else None
+
+
+def concepts_match(source, lang, body, question=False):
+    """Same narrow signals as the phone. A question can cover just one symptom."""
+    source, body = source.lower(), body.lower().replace("़", "")
+    infections = {"kn": ("ಸೋಂಕ", "ಇನ್ಫೆಕ್ಷ"), "hi": ("संक्रमण", "इन्फेक्शन", "इंफेक्शन"), "en": ("infection",)}
+    terms = ("infect", "fungal", "fungus", "bacteri", "viral", "virus", "sepsis")
+    if any(s in body for s in infections[lang]) and not any(s in source for s in terms):
+        return False
+    if not question and all(s in source for s in ("common cold", "temporarily", "fever")):
+        cold, fever = {"kn": (("ನೆಗಡಿ", "ಶೀತ"), ("ಜ್ವರ",)), "hi": (("जुकाम", "सर्दी"), ("बुखार", "ज्वर")),
+                       "en": (("cold",), ("fever",))}[lang]
+        return any(s in body for s in cold) and any(s in body for s in fever)
+    return True
+
+
+def displayable(source, lang, text, question=False):
+    """Conservative screen for live output. It cannot verify meaning."""
+    closing = {
+        "en": "Ask your doctor or pharmacist if you have any questions.",
+        "kn": "ಏನಾದರೂ ಸಂದೇಹ ಇದ್ದರೆ ನಿಮ್ಮ ವೈದ್ಯರನ್ನು ಅಥವಾ ಫಾರ್ಮಸಿಸ್ಟರನ್ನು ಕೇಳಿ.",
+        "hi": "कोई भी सवाल हो तो अपने डॉक्टर या फार्मासिस्ट से पूछें।",
+    }[lang]
+    if not text.strip().endswith("\n" + closing):
+        return False
+    body = text.strip()[:-len(closing)].strip()
+    script = {"en": r"[A-Za-z]", "hi": r"[\u0900-\u097f]", "kn": r"[\u0c80-\u0cff]"}[lang]
+    letters = sum(c.isalpha() for c in re.findall(script, body))
+    if letters < 3 or letters * 3 < sum(c.isalpha() for c in body) or "मिलाकर हुज्जत" in body.replace("़", ""):
+        return False
+    if not concepts_match(source, lang, body, question):
+        return False
+
+    def quantities(s):
+        return {re.sub(r"\s+", "", q) for q in re.findall(
+            r"(?:\d+(?:\.\d+)?|\.\d+)\s*(?:mcg|µg|μg|mg|g|mL|ml|L|IU|units?|%)(?:/(?:kg|mL|ml|day|hr|h))?(?![A-Za-z])", s)}
+    return (set(re.findall(r"\d+(?:\.\d+)?", body)) <= set(re.findall(r"\d+(?:\.\d+)?", source))
+            and quantities(body) <= quantities(source))
+
+
 def generate(row, lang, question):
     """Yield (text_so_far, stats) for one explanation; uses the disk cache when it has this exact prompt."""
     msg = user_message(row, lang, question or None)
     key = cache_key(msg)
-    if key in _cache:
+    if not question and key in _cache and displayable(row["text"], lang, _cache[key]["output"]):
         c = _cache[key]
         yield c["output"], f"saved earlier live output ({c['n_tokens']} tokens, first token {c['first_s']:.1f} s, " \
                            f"{c['tok_s']:.1f} tok/s when generated)"
@@ -177,22 +243,30 @@ def generate(row, lang, question):
     prompt = TEMPLATE.format(content=f"{SYSTEM}\n\n{msg}")
     with _gen_lock:  # one generation at a time (one CPU model)
         t0 = time.time()
-        first, text, n = None, "", 0
+        first, text, n, finish = None, "", 0, None
         for ch in llm.create_completion(prompt, stream=True, stop=STOP, **SAMPLING):
+            finish = ch["choices"][0].get("finish_reason") or finish
             piece = ch["choices"][0]["text"]
             n += 1
             if first is None:
                 first = time.time() - t0
             text += piece
             dt = time.time() - t0 - first
-            yield text.strip(), f"generating live… {n} tokens, first token {first:.1f} s, " \
+            yield "", f"generating live… {n} tokens, first token {first:.1f} s, " \
                                 f"{(n - 1) / dt if dt > 0 else 0:.1f} tok/s"
         total = time.time() - t0
         tok_s = (n - 1) / (total - first) if first is not None and total > first else 0.0
     out = text.strip()
-    cache_put({"key": key, "id": row["id"], "lang": lang, "question": question or None, "output": out,
-               "n_tokens": n, "first_s": first or 0.0, "tok_s": tok_s, "total_s": total,
-               "time": time.strftime("%Y-%m-%d %H:%M:%S")})
+    if not out or finish != "stop":
+        yield "", "Incomplete explanation. Try a shorter question or another section."
+        return
+    if not displayable(row["text"], lang, out, question=bool(question)):
+        yield "", "blocked"
+        return
+    if not question:
+        cache_put({"key": key, "id": row["id"], "lang": lang, "output": out,
+                   "n_tokens": n, "first_s": first or 0.0, "tok_s": tok_s, "total_s": total,
+                   "time": time.strftime("%Y-%m-%d %H:%M:%S")})
     yield out, f"generated live: {n} tokens, first token {first or 0:.1f} s, {tok_s:.1f} tok/s, {total:.0f} s total"
 
 
@@ -211,8 +285,8 @@ official medicine label in plain English, Kannada or Hindi. It runs offline on a
 It is trained to only restate the label, end with an "ask your doctor or pharmacist" line, and refuse personal-advice
 questions (it refused all 45 unsafe test questions; it can still miss others).
 
-**Data.** 205 medicines from India's National List of Essential Medicines 2022, matched to public-domain US FDA
-labels (openFDA). Training explanations were made with Adaption's Adaptive Data tools and filtered by our rule
+**Data.** 204 medicines from India's National List of Essential Medicines 2022, matched to public-domain US FDA
+labels (openFDA). This demo omits one industrial label. Training explanations were made with Adaption's Adaptive Data tools and filtered by our rule
 checkers (numbers kept, nothing invented, right script, exact closing line). Test medicines (marked ★) were never
 in training.
 
@@ -306,6 +380,13 @@ def run(chunk_id, lang, question, compare):
                status)
         return
 
+    prepared = prepared_example(row, lang, question)
+    if prepared:
+        hide = gr.update(visible=False, value="")
+        en = prepared_example(row, "en") if need_en else ""
+        yield row["text"], prepared, gr.update(visible=need_en, value=en), hide, hide, "prepared"
+        return
+
     # live path
     note = ""
     if compare:
@@ -322,57 +403,129 @@ def run(chunk_id, lang, question, compare):
             f"{lang_name}: done. English version: {st}.{note}"
 
 
+def medicine_choices(lang):
+    choices = []
+    for name in MED_CHOICES:
+        mid = next(iter(MEDS[name].values()))[0]["medicine_id"]
+        native = UI["spellings"].get(mid)
+        display = name if lang == "en" or not native else f"{name} · {native[0 if lang == 'kn' else 1]}"
+        choices.append((display + (" ★" if name in TEST_MEDS else ""), name))
+    return sorted(choices, key=lambda pair: not LIVE and pair[1] not in TEST_MEDS)
+
+
+def selection(lang, med, sec=None, part=None):
+    t = lambda key: ui(lang, key)
+    med = med if med in MEDS else ("Warfarin" if "Warfarin" in MEDS else MED_CHOICES[0])
+    sections = [(t("section_" + key) + (" ★" if TEST_MARK in title else ""), key)
+                for title, key in section_choices(med)]
+    if sec not in MEDS.get(med, {}):
+        sec = next((k for label, k in sections if "★" in label), sections[0][1])
+    rows = MEDS[med][sec]
+    parts = [(f"{t('part')} {i+1}/{len(rows)}" + (" ★" if r["id"] in TEST_CHUNKS else "")
+              + " · " + r["text"][:52] + "…", r["id"]) for i, r in enumerate(rows)]
+    if part not in {k for _, k in parts}:
+        part = next((k for label, k in parts if "★" in label), parts[0][1])
+    questions = example_questions(part, lang)
+    prepared = prepared_example(BY_ID[part], lang)
+    return (gr.update(choices=sections, value=sec, label=t("choose_section")),
+            gr.update(choices=parts, value=part, visible=len(parts)>1, label=t("which_part")),
+            gr.update(choices=[(t("blank"), "")] + [(q,q) for q in questions],
+                      value="", visible=bool(questions), label=t("example")),
+            gr.update(value="", interactive=LIVE, visible=LIVE, label=t("optional"), placeholder=t("hint")),
+            gr.update(value=BY_ID[part]["text"], label=t("us_excerpt")),
+            gr.update(value="", label=t("explanation") if prepared else t("explanation") + " · Aushadhi 4B"),
+            gr.update(value="", visible=False, label=t("separate")),
+            gr.update(value="", visible=False, label=t("base") + " · Qwen3.5 4B"),
+            gr.update(value="", visible=False, label=t("base") + " · English"),
+            t("prepared") if prepared else "" if LIVE or part in TEST_CHUNKS else t("unavailable"))
+
+
+def screen(lang, med, sec, part, draft=""):
+    t = lambda key: ui(lang, key)
+    controls = list(selection(lang, med, sec, part))
+    if LIVE:
+        controls[3]["value"] = draft or ""
+    return (*controls,
+            gr.update(label=t("medicine"), choices=medicine_choices(lang), value=med),
+            gr.update(label=t("compare")), gr.update(value=t("explain")),
+            "# Aushadhi · " + t("intro"), t("caution") + " " + t("us_note"),
+            t("live" if LIVE else "saved"), t("separate"),
+            HOW_BUILT if lang == "en" else "\n\n".join([t("about_work"), t("about_limits"), t("evaluation_note")]))
+
+
+def respond(part, lang, question, example, compare):
+    question = question if LIVE else example
+    if len((question or "").strip()) > MAX_QUESTION:
+        hide = gr.update(value="", visible=False)
+        yield BY_ID.get(part, {}).get("text", ""), "", hide, hide, hide, ui(lang, "ask_long")
+        return
+    saved = SAVED_KEY.get((part, lang, (question or "").strip()))
+    for label, answer, en, base, base_en, status in run(part, lang, question, compare):
+        if saved:
+            message = ui(lang, "mode")
+            if not saved["ours_pass"]:
+                message += " · " + ui(lang, "failed")
+            if compare and not saved["base_pass"]:
+                message += " · " + ui(lang, "base") + " — " + ui(lang, "failed")
+        elif status == "prepared":
+            message = ui(lang, "prepared") + " · " + ui(lang, "prepared_note")
+        elif "generating live" in status:
+            message = ui(lang, "writing")
+        elif "blocked" in status:
+            message = ui(lang, "blocked")
+        elif "Incomplete" in status:
+            message = ui(lang, "partial")
+        else:
+            message = ui(lang, "finished" if answer else "unavailable")
+        yield label, answer, en, base, base_en, message
+
+
 def build():
-    default_med = "Warfarin" if "Warfarin" in MEDS else MED_CHOICES[0]
-    with gr.Blocks(title="Aushadhi: medicine labels in plain English, Kannada and Hindi") as demo:
-        gr.Markdown("# Aushadhi · ಔಷಧಿ · औषधि\nOfficial medicine labels explained in plain English, Kannada and "
-                    "Hindi by a small model that also runs offline on a phone.")
-        gr.Markdown(SAFETY, elem_classes=["safety"])
+    initial = "Warfarin" if "Warfarin" in MEDS else MED_CHOICES[0]
+    initial_section = on_med(initial)["value"]
+    initial_part = on_section(initial, initial_section)["value"]
+    with gr.Blocks(title="Aushadhi · ಔಷಧಿ · औषधि") as demo:
+        title = gr.Markdown("# Aushadhi")
+        lang = gr.Radio([("English", "en"), ("ಕನ್ನಡ", "kn"), ("हिन्दी", "hi")],
+                        value="en", label="Language · ಭಾಷೆ · भाषा")
+        caution = gr.Markdown(SAFETY, elem_classes=["safety"])
+        mode = gr.Markdown()
         with gr.Row():
             with gr.Column(scale=1):
-                med = gr.Dropdown(MED_DISPLAY, value=default_med, label="Medicine (Indian name, US name in brackets)",
-                                  info="★ = in our frozen test set: never seen in training, instant saved output")
-                secs = section_choices(default_med)
-                sec0 = next((v for lab, v in secs if TEST_MARK in lab), secs[0][1])
-                sec = gr.Dropdown(secs, value=sec0, label="Label section")
-                parts = part_choices(default_med, sec0)
-                part0 = next((v for lab, v in parts if TEST_MARK in lab), parts[0][1])
-                part = gr.Dropdown(parts, value=part0, label="Part of this section", visible=len(parts) > 1, allow_custom_value=True)
-                lang = gr.Radio(LANG_CHOICES, value="en", label="Language")
-                question = gr.Textbox(label="Optional question about this section", lines=2, max_lines=4,
-                                      placeholder="e.g. What is this medicine used for?  /  Can I take two today?")
-                examples = gr.Dropdown([], label="Example questions from the test set", visible=False,
-                                       allow_custom_value=False)
-                compare = gr.Checkbox(label="Compare with base model (test-set sections)", value=False)
+                med = gr.Dropdown(medicine_choices("en"), value=initial, label="Medicine", interactive=True)
+                sec = gr.Dropdown(section_choices(initial), value=initial_section, label="Section", interactive=True)
+                part = gr.Dropdown(part_choices(initial, initial_section), value=initial_part, visible=False, interactive=True)
+                examples = gr.Dropdown([], visible=False, interactive=True)
+                question = gr.Textbox(lines=2, max_lines=4, visible=LIVE)
+                compare = gr.Checkbox(value=False, label="Compare with base model")
                 btn = gr.Button("Explain", variant="primary")
-                label = gr.Textbox(BY_ID[part0]["text"], label="Official label text (US FDA, English)", lines=10,
-                                   max_lines=20, interactive=False, elem_classes=["label"])
+                label = gr.Textbox(lines=9, max_lines=24, interactive=False, elem_classes=["label"])
             with gr.Column(scale=2):
                 status = gr.Markdown()
                 with gr.Row():
-                    out = gr.Textbox(label="Aushadhi 4B (our model)", lines=12, max_lines=30, interactive=False,
-                                     elem_classes=["out"])
-                    out_en = gr.Textbox(label="English version (same model, same section)", lines=12, max_lines=30,
-                                        interactive=False, visible=False, elem_classes=["out"])
+                    out = gr.Textbox(lines=12, max_lines=30, interactive=False, elem_classes=["out"])
+                    out_en = gr.Textbox(lines=12, max_lines=30, interactive=False, visible=False, elem_classes=["out"])
                 with gr.Row():
-                    base = gr.Textbox(label="Base Qwen3.5 4B (not trained), same prompt", lines=12, max_lines=30,
-                                      interactive=False, visible=False, elem_classes=["out"])
-                    base_en = gr.Textbox(label="Base model, English", lines=12, max_lines=30, interactive=False,
-                                         visible=False, elem_classes=["out"])
-                gr.Markdown(ENGLISH_NOTE)
-                with gr.Accordion("How it was built, and results", open=False):
-                    gr.Markdown(HOW_BUILT)
-        gr.Markdown(SAFETY, elem_classes=["safety"])
-
-        med.change(on_med, med, sec)
-        sec.change(on_section, [med, sec], part)
-        sel_outs = [label, examples, out, out_en, base, base_en, status]
-        part.change(on_part, [part, lang], sel_outs)
-        lang.change(on_part, [part, lang], sel_outs)
-        examples.change(lambda q: gr.update(value=q) if q else gr.update(), examples, question)
-        outs = [label, out, out_en, base, base_en, status]
-        btn.click(run, [part, lang, question, compare], outs, concurrency_limit=1)
-        demo.load(on_part, [part, lang], sel_outs)
+                    base = gr.Textbox(lines=12, max_lines=30, interactive=False, visible=False, elem_classes=["out"])
+                    base_en = gr.Textbox(lines=12, max_lines=30, interactive=False, visible=False, elem_classes=["out"])
+                note = gr.Markdown()
+                with gr.Accordion("Aushadhi · 4B", open=False):
+                    about = gr.Markdown()
+        answers = [label, out, out_en, base, base_en, status]
+        panels = [sec, part, examples, question, *answers]
+        whole = [*panels, med, compare, btn, title, caution, mode, note, about]
+        inputs = [lang, med, sec, part]
+        job = btn.click(respond, [part, lang, question, examples, compare], answers, concurrency_limit=1)
+        med.input(lambda l, m: selection(l, m), [lang, med], panels, cancels=[job])
+        sec.input(lambda l, m, s: selection(l, m, s), [lang, med, sec], panels, cancels=[job])
+        part.input(selection, inputs, panels, cancels=[job])
+        lang.input(screen, [*inputs, question], whole, cancels=[job])
+        def clear_answers():
+            hide = gr.update(value="", visible=False)
+            return "", hide, hide, hide, ""
+        examples.input(lambda q: (q or "", *clear_answers()), examples, [question, *answers[1:]], cancels=[job])
+        question.input(clear_answers, outputs=answers[1:], cancels=[job], queue=False)
+        demo.load(screen, inputs, whole)
     return demo
 
 

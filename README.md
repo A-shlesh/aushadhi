@@ -6,8 +6,8 @@ Built for the Adaptive Intelligence Challenge by Adaption (December 2026), by As
 
 | | |
 |---|---|
-| Model | [Aushadhi 4B on Hugging Face](https://huggingface.co/ashlesh-shetty/aushadhi-4b) · [on Kaggle](TODO-KAGGLE-MODEL-LINK) |
-| Dataset | [Training data on Hugging Face](https://huggingface.co/datasets/ashlesh-shetty/aushadhi-4b-data) · [on Kaggle](TODO-KAGGLE-DATASET-LINK) |
+| Model | [Aushadhi 4B on Hugging Face](https://huggingface.co/ashlesh-shetty/aushadhi-4b) · [on Kaggle](https://www.kaggle.com/models/ashlesh100/aushadhi-4b) |
+| Dataset | [Training data on Hugging Face](https://huggingface.co/datasets/ashlesh-shetty/aushadhi-4b-data) · [on Kaggle](https://www.kaggle.com/datasets/ashlesh100/aushadhi-4b-data) |
 | Android app | [APK in GitHub Releases](https://github.com/A-shlesh/aushadhi/releases/tag/v1.0) (model file downloaded separately) |
 | Demo video | [2-minute walkthrough](TODO-VIDEO-LINK) |
 
@@ -143,7 +143,7 @@ My own app, built on the official llama.cpp Android example (same build, b12843,
 - **Ask** by typing or by voice (on-device speech only).
 - **No internet permission at all.** Only camera and microphone, asked for when you use them.
 
-On a Samsung Galaxy S23 (8 GB): the model loads in about 3 s, the fixed rules are read once at start (about 48 s) and
+On a Samsung Galaxy S23 (8 GB): the model loads in about 4 s, the fixed rules are read once at start (about 60 s) and
 kept, so the first word of an answer comes after **10 to 13 s** instead of about 86 s. Writing runs at **4 to 7.7
 tokens per second** (slower when the phone is warm). Details: [`android/README.md`](android/README.md).
 

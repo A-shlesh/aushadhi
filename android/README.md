@@ -32,8 +32,8 @@ Needs Android 13 or newer, an arm64 phone and about 6 GB of RAM or more (tested 
 
 | Step | Time |
 |---|---|
-| Load the model (memory-mapped) | about 3 s |
-| Read the fixed rules once at start (828 tokens), kept for every answer | about 48 s |
+| Load the model (memory-mapped) | about 4 s |
+| Read the fixed rules once at start (828 tokens), kept for every answer | about 60 s |
 | First word of an answer | 10 to 13 s (about 86 s without the saved rules) |
 | Writing | 4 to 7.7 tokens per second (lower when the phone is warm) |
 

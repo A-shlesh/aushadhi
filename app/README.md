@@ -20,17 +20,16 @@ India. Kannada/Hindi explanations can contain wrong medical terms: check with yo
 
 ## How to use
 1. Pick a medicine (Indian name, US name in brackets), a label section and a language.
-2. Optional: ask a question about that section. Personal questions (a double dose, giving it to a child, pregnancy,
-   stopping it) get a polite refusal: the model only explains what the label says.
+2. Choose an example question or leave the field blank. Custom questions need live mode. The model can make mistakes.
 3. Kannada and Hindi outputs show an English version beside them: the same model explaining the same section in
    English (not a translation, so details can differ).
 
-## Two paths
+## Where explanations come from
+- **Prepared example** is available for Paracetamol → Uses with no question. The three texts are fixed and have not been clinically reviewed. For this example the English text is also prepared. The example is shown only if the entire original excerpt matches `prepared.json`.
 - **★ Test set (instant):** 101 label sections of 13 medicines that were never in training. These show the saved
   outputs of our frozen evaluation, and can be compared side by side with the untrained base model.
-- **Live:** every other section of the 205 medicines is explained live on CPU by the final 4-bit GGUF
-  (llama-cpp-python), with the same prompt and sampling as the evaluation. This is slow on a free CPU Space (see the
-  status line for speed); results are cached.
+- **Saved mode is the default.** The directory includes 204 medicines. One industrial label is excluded.
+- **Live mode** is optional. Set `AUSHADHI_LIVE=1` with the model available. Only complete, question-free live outputs are written to the app cache.
 
 ## Model and results
 Qwen3.5 4B fine-tuned with Adaption AutoScientist, merged and quantized to Q4_K_M (`qwen2` pre-tokenizer). On the

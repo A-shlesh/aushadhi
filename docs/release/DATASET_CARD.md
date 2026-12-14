@@ -74,7 +74,7 @@ then `prompt`.
 | answer | 76 | 67 | 60 | 203 |
 | **total** | **1,440** | **1,440** | **1,355** | **4,235** |
 
-191 medicines. Sections: warnings 730, dosage 705, uses 570, side effects 501, contraindications 417, overdose 301,
+191 medicines. Sections: warnings 729, dosage 705, uses 570, side effects 501, contraindications 417, overdose 301,
 boxed warning 252, children 250, pregnancy 207, over-the-counter sections 303.
 
 ## How it was made

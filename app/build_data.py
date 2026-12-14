@@ -3,7 +3,7 @@
 Writes:
   app/data/system.txt         copy of the frozen prompts/system.txt (sha256 checked)
   app/data/user_message.py    copy of the frozen scripts/user_message.py (sha256 checked)
-  app/data/sections.jsonl     every label chunk of the 205 medicines (data/inputs/sections_all.jsonl, fewer fields)
+  app/data/sections.jsonl     usable label chunks for 204 medicines (data/inputs/sections_all.jsonl, fewer fields)
   app/data/saved.jsonl        the frozen test rows (363) with the saved outputs of our model and the base model,
                               and each output's frozen checker result (pass / fail)
 Nothing is generated here; the outputs are the Phase 5 eval predictions, unchanged.
@@ -12,8 +12,12 @@ import hashlib
 import json
 import os
 import shutil
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))  # Also support python -I.
+from app_passages import app_text
+
 OUT = os.path.join(ROOT, "app", "data")
 FROZEN = {  # data/FORMAT.md
     "prompts/system.txt": "58204e2000dfc6328db2950d436b278d3b7428499193980e7195398684897fad",
@@ -49,7 +53,8 @@ def main():
         shutil.copyfile(src, dst)
         assert sha(dst) == want
 
-    sections = [{k: r[k] for k in SECTION_FIELDS} for r in read("data/inputs/sections_all.jsonl")]
+    sections = [{k: app_text(r) if k == "text" else r[k] for k in SECTION_FIELDS} for r in read("data/inputs/sections_all.jsonl")
+                if r["medicine_id"] != "framycetin"]
     write("sections.jsonl", sections)
     ids = {r["id"] for r in sections}
 
