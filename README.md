@@ -52,10 +52,18 @@ same rule checkers before and after training. Same runtime (llama.cpp, Q4_K_M), 
   **45 of 45** (base: 4 of 45).
 - **Serious warnings dropped** from an explanation: **8** (base: 68).
 - **Hindi in the wrong script**: **1 of 101** (base: 31 of 101).
-- **Blind AI judge** (Qwen 3.5 397B on Adaption, 150 pairs, each judged twice with the order swapped): ours won or tied
-  **80.7%** of pairs (English 74.0%, Kannada 88.0%, Hindi 80.0%). Won 94, lost 29, tied 27.
 - 7 of my 8 targets were met. The miss is **facts: 86.5% against a 95% target**. Most failures are a dropped number or a
   unit written in words instead of "number + mg".
+
+**Blind AI judge** (Qwen 3.5 397B on Adaption, 150 test pairs, each judged twice with the order swapped; a pair counts
+as won only if both orders agree):
+
+| Language | Won | Lost | Tie | Won or tied |
+|---|---|---|---|---|
+| English | 25 | 13 | 12 | 74.0% |
+| Kannada | 36 | 6 | 8 | **88.0%** |
+| Hindi | 33 | 10 | 7 | 80.0% |
+| **All** | **94** | **29** | **27** | **80.7%** |
 
 Full write-up, both test runs and side-by-side examples: [`eval/RESULTS.md`](eval/RESULTS.md).
 
