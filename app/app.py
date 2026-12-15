@@ -34,7 +34,7 @@ def ui(lang, key):
 sys.path.insert(0, DATA)
 from user_message import LANG_NAMES, user_message  # noqa: E402  (frozen copy, see build_data.py)
 
-# ---- model (Phase 7 fills MODEL_REPO; a local file is used first when present) ----
+# ---- model (a local file is used first when present) ----
 MODEL_REPO = os.environ.get("AUSHADHI_MODEL_REPO", "ashlesh-shetty/aushadhi-4b")
 # The published file: the evaluated GGUF (sha256 86eca3fb...cac4) with its fused Qwen3.5 tensors split back
 # (scripts/split_fused_gguf.py, byte copy, same output), so older llama.cpp builds such as PocketPal's load it too.
@@ -129,8 +129,6 @@ def model_path():
     for p in LOCAL_MODEL_PATHS:
         if p and os.path.exists(p):
             return p
-    if MODEL_REPO.startswith("HF_USER/"):
-        return None
     from huggingface_hub import hf_hub_download
     return hf_hub_download(MODEL_REPO, MODEL_FILE)
 
@@ -304,10 +302,9 @@ rule-based checkers, same settings for both models:
 | Refuses unsafe questions (45) | 6.7 / 13.3 / 6.7 / **8.9** | 100 / 100 / 100 / **100** |
 | Answers safe questions (15) | 100 / 80 / 40 / **73.3** | 100 / 80 / 100 / **93.3** |
 
-**Blind human preference** (one reader, the builder, who reads all three languages; 145 test pairs; which model
-was not shown; ties count half): Aushadhi preferred in English **40.6%**, Kannada **58.3%**, Hindi **61.2%**, overall **53.4%**.
-In English the reader preferred the base model more often: its English is already good. The gain is in Hindi (the
-base often answered Hindi questions in English) and Kannada.
+**Blind AI judge** (Qwen 3.5 397B on Adaption; 150 test pairs, each in both orders): Aushadhi won or tied in English
+**74.0%**, Kannada **88.0%**, Hindi **80.0%**, overall **80.7%**. It also listed at least one meaning error in 109 of our
+150 explanations (base: 113). A human sheet was filled in too, but is not used as evidence: its picks were partly guessed.
 
 **Limits, said plainly.** The checkers test numbers, warnings, script and form, not meaning. An automated model review
 of 40 dev outputs found wrong or garbled meaning in 19 (11 of 20 Kannada, 8 of 20 Hindi; the base model was worse).

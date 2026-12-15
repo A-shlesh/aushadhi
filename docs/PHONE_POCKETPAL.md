@@ -1,5 +1,8 @@
 # Test the final Aushadhi model on an Android phone (PocketPal AI, offline)
 
+> **Kept as a record of an early phone test.** To use the model on a phone, install the Aushadhi app instead
+> ([`android/README.md`](../android/README.md)). The `notes/` files named below are not in this repository.
+
 Goal: run the final Aushadhi model on your phone with no internet. About 30 minutes.
 
 ## What you need

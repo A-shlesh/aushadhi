@@ -34,6 +34,7 @@ India. Kannada/Hindi explanations can contain wrong medical terms: check with yo
 ## Model and results
 Qwen3.5 4B fine-tuned with Adaption AutoScientist, merged and quantized to Q4_K_M (`qwen2` pre-tokenizer). On the
 frozen test set, explanations passing all rule checks (numbers, warnings, script, format; not meaning) went from 38.9% (base) to 81.5%, and refusals of unsafe
-questions from 8.9% to 100%. In a blind human comparison (one reader, 145 pairs, ties counted half) the trained model was preferred in 53.4% of pairs (English
-40.6%, Kannada 58.3%, Hindi 61.2%). The checkers do not test meaning: Kannada and Hindi outputs can contain wrong
+questions from 8.9% to 100%. A blind AI judge (Qwen 3.5 397B on Adaption, 150 test pairs, both orders) found the
+trained model won or tied 80.7% of pairs (English 74.0%, Kannada 88.0%, Hindi 80.0%). A human sheet was also filled in but is not used
+as evidence, because its picks were partly guessed. The checkers do not test meaning: Kannada and Hindi outputs can contain wrong
 terms. Full results are in the app's "How it was built" panel.

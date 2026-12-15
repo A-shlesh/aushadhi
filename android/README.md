@@ -76,7 +76,8 @@ Speech uses only on-device recognition and voices that need no network. Kannada 
 ## Build
 
 Needs Android Studio (or the command-line SDK) with platform 36, NDK 29.0.13113456, CMake 3.31.6 and JDK 21, and the
-llama.cpp source at `../tools/llama.cpp-b12843`.
+[llama.cpp b12843 source](https://github.com/ggml-org/llama.cpp/archive/refs/tags/b12843.zip) unpacked at
+`../tools/llama.cpp-b12843`.
 
 ```
 python scripts/setup_speech.py          # once, from the repository root: fetches pinned speech models

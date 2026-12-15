@@ -91,7 +91,7 @@ Use this project safety footer verbatim, separate from generated text.
 
 > Explains the official label only. Not medical advice. Labels are US FDA labels; doses and brands can differ in India. Kannada/Hindi explanations can contain wrong medical terms: check with your doctor or pharmacist.
 
-About should identify Aushadhi, its offline model, the label sources, limitations and evaluation. Use `eval/RESULTS.md` together with `eval/preference_phase5_test.md`. Distinguish automated rule passes from human preference and translation accuracy. Before release, review the known Framycetin industrial label in the source data and exclude it from patient-facing results pending correction.
+About should identify Aushadhi, its offline model, the label sources, limitations and evaluation. Use `eval/RESULTS.md` together with `eval/preference_phase5_test.md`. Distinguish automated rule passes from human preference and translation accuracy. The Framycetin industrial label in the source data is excluded from the app and the web demo.
 
 ## Integration in this checkout
 

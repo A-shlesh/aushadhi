@@ -1,6 +1,6 @@
-# Deploying the web demo as a Hugging Face Space (Phase 7)
+# Deploying the web demo as a Hugging Face Space
 
-Nothing here has been deployed yet. Do these steps only after the go-ahead.
+The Space is not deployed. The model and dataset are public; the demo runs locally with `python app/app.py`.
 
 ## What the Space runs
 - `prepared.json` (fixed public example), `app.py` (Gradio 6.33.0), `ui.json` (localized interface and search names), `requirements.txt`, `README.md` (Space front matter: `sdk: gradio`, `app_file: app.py`).
@@ -16,9 +16,9 @@ Nothing here has been deployed yet. Do these steps only after the go-ahead.
   (`aushadhi-r1-qwen2pre-Q4_K_M.gguf`, sha256 `86eca3fb…cac4`) with two fused Qwen3.5 tensors split back by
   `scripts/split_fused_gguf.py` (byte copy). Older llama.cpp builds (PocketPal 1.25.1 = b12292) cannot load the
   fused file; the split file loads on old and new builds and gave the same output as the fused file on llama.cpp
-  b12843 (6/6 rows identical, `notes/phase6/split_check/`). The model card should say this.
-- Set `MODEL_REPO` in `app.py` (now the placeholder `HF_USER/aushadhi-4b-GGUF`), or set the Space variable
-  `AUSHADHI_MODEL_REPO`. Set `AUSHADHI_LIVE=1` explicitly to enable live inference once the model is available.
+  b12843 (6/6 rows identical).
+- `MODEL_REPO` in `app.py` is `ashlesh-shetty/aushadhi-4b`. The Space variable `AUSHADHI_MODEL_REPO` overrides it.
+  Set `AUSHADHI_LIVE=1` to turn on live inference.
 
 ## Runtime: llama-cpp-python
 - `llama-cpp-python==0.3.38` (released 23 Nov 2026, vendors llama.cpp `f5e6915c2`). **Checked locally:** it loads our
@@ -68,12 +68,11 @@ Measured on the laptop (Intel Core 7 150U, 8 threads, llama-cpp-python 0.3.38, f
   sections and cached outputs still work, other sections show "Live generation is off here".
 - Use this if llama-cpp-python cannot be installed or crashes on the Space hardware.
 
-## Steps for Phase 7 (after the OK)
-1. Create the model repo (e.g. `<user>/aushadhi-4b-GGUF`), upload the split GGUF + model card; check its sha256 on HF.
-2. Set `MODEL_REPO` in `app/app.py` to that repo; commit.
+## Steps
+1. Check that the split GGUF is in the [model repo](https://huggingface.co/ashlesh-shetty/aushadhi-4b) and its sha256 matches the model card.
+2. Check that `MODEL_REPO` in `app/app.py` names that repo.
 3. `python -I app/build_data.py` (rebuilds `app/data/`, checks the frozen file hashes).
-4. Never upload the old `cache/live.jsonl`, which may contain questions. Optional: set `AUSHADHI_LIVE=1` and pre-generate the cache (run the app locally, click the chosen sections, or a script through the app API
-   like `notes/phase6/app_live_tests.py`); keep `app/cache/sections.jsonl`.
+4. Never upload the old `cache/live.jsonl`, which may contain questions. Optional: set `AUSHADHI_LIVE=1` and pre-generate the cache (run the app locally, click the chosen sections, or a script through the app API); keep `app/cache/sections.jsonl`.
 5. Create the Space (Gradio SDK, CPU basic, public), upload: `app.py`, `ui.json`, `prepared.json`, `requirements.txt`, `README.md`, `data/` (4 files),
    and `cache/sections.jsonl` if made. Do not upload `models/`.
 6. Watch the build log: llama-cpp-python install (wheel or source build), then `[aushadhi] loaded … in N s`.

@@ -60,8 +60,8 @@ def lane(s, y, h, label):
 
 
 def pipeline():
-    s = Svg(1240, 640)
-    s.text(36, 44, "How the training data and the model were made", 22, 700)
+    s = Svg(1240, 812)
+    s.text(36, 44, "How the training data and the model were made and tested", 22, 700)
     s.text(36, 68, "White: my code.  Blue: Adaption tools.  Dark: what comes out.", 13, 400, MUTED)
 
     lane(s, 90, 150, "1  LABELS (my code)")
@@ -93,7 +93,7 @@ def pipeline():
              ("Training rows", ["4,011 train + 224 val", "en 1,440 / kn 1,440", "hi 1,355"], PAPER, INK, False),
              ("AutoScientist", ["LoRA on Qwen3.5 4B", "3 epochs, rank 32", "one round"], CYAN_SOFT, "#3A8FA8", False),
              ("Merge + quantize", ["llama.cpp Q4_K_M", "2.74 GB GGUF", "qwen2 pre-tokenizer"], PAPER, INK, False),
-             ("Aushadhi 4B", ["frozen eval on unseen", "medicines + offline", "Android app"], INK, INK, False)]
+             ("Aushadhi 4B", ["the final 4-bit model,", "runs offline in the", "Android app"], INK, INK, False)]
     for x, (t, ls, f, st, _) in zip(xs3, boxes):
         dark = f == INK
         s.box(x, y, w3, 116, t, ls, fill=f, stroke=st, title_fill=PAPER if dark else INK,
@@ -101,7 +101,21 @@ def pipeline():
     for a, b in zip(xs3, xs3[1:]):
         s.arrow(a + w3, y + 58, b - 4, y + 58)
     s.arrow(44 + w / 2, 392, 44 + w3 / 2, y - 4)
-    s.text(1210, 628, "Forge was tried twice and dropped: its questions did not pass my checks.", 12, 400, MUTED, "end")
+    s.text(1194, 407, "Forge was tried twice and dropped: its questions did not pass my checks.", 12, 400, MUTED, "end")
+
+    lane(s, 642, 150, "4  CHECK (my code + Adaption)")
+    y, w4, xs4 = 680, 360, [44, 438, 832]
+    boxes = [("Frozen eval", ["363 rows, 13 medicines never seen in training", "explanations passing: base 38.9%, ours 81.5%"], PAPER, INK),
+             ("Blind AI judge", ["Qwen 3.5 397B on Adaption, base vs ours", "150 test pairs, each judged in both orders"], CYAN_SOFT, "#3A8FA8"),
+             ("Won or tied against the base: 80.7%", ["English 74.0%, Kannada 88.0%, Hindi 80.0%", "an AI judge, not a clinical review"], INK, INK)]
+    for x, (t, ls, f, st) in zip(xs4, boxes):
+        dark = f == INK
+        s.box(x, y, w4, 92, t, ls, fill=f, stroke=st, title_fill=PAPER if dark else INK,
+              line_fill="#D6E6F0" if dark else MUTED)
+    for a, b in zip(xs4, xs4[1:]):
+        s.arrow(a + w4, y + 46, b - 4, y + 46)
+    s.add(f'<polyline points="1104,588 1104,631 224,631 224,{y - 4}" fill="none" stroke="{INK}" stroke-width="1.8" '
+          'marker-end="url(#head)"/>')
     s.save("pipeline.svg")
 
 

@@ -154,7 +154,8 @@ screen, about **3 to 3.5 tokens per second** including reading the label (slower
 `aushadhi-r1-qwen2pre-split-Q4_K_M.gguf` from [Hugging Face](https://huggingface.co/ashlesh-shetty/aushadhi-4b) to Downloads, open the app and pick
 the file once. Then turn on airplane mode.
 
-**On a computer** with llama.cpp:
+**On a computer** with llama.cpp (b12843 or newer) and `aushadhi-r1-qwen2pre-Q4_K_M.gguf` from the same
+[Hugging Face page](https://huggingface.co/ashlesh-shetty/aushadhi-4b/tree/main):
 
 ```
 llama-server -m aushadhi-r1-qwen2pre-Q4_K_M.gguf -c 4096 --jinja --chat-template-kwargs '{"enable_thinking": false}' \
