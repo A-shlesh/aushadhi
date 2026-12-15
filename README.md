@@ -2,7 +2,7 @@
 
 **A 4B model that explains the official label of a medicine in plain English, Kannada or Hindi, on an Android phone, with no internet.**
 
-Built for the Adaptive Intelligence Challenge by Adaption (December 2026), by Ashlesh Shetty.
+Built for the Adaptive Intelligence Challenge by Adaption (December 2026).
 
 | | |
 |---|---|
