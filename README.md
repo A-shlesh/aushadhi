@@ -11,9 +11,9 @@ Built for the Adaptive Intelligence Challenge by Adaption (December 2026).
 | Android app | [APK in GitHub Releases](https://github.com/A-shlesh/aushadhi/releases/tag/v1.0) (model file downloaded separately) |
 | Demo video | [2-minute walkthrough](TODO-VIDEO-LINK) |
 
-| Browse | Kannada explanation | Unsafe question | Scan a label |
-|---|---|---|---|
-| ![Browse](docs/images/screens/browse.png) | ![Kannada](docs/images/screens/explain_kn.png) | ![Refusal](docs/images/screens/refusal.png) | ![Scan](docs/images/screens/scan.png) |
+| Browse | Label sections in Hindi | Kannada explanation | Unsafe question | Scan a label |
+|---|---|---|---|---|
+| ![Browse](docs/images/screens/browse.png) | ![Hindi label sections for Chloroquine](docs/images/screens/sections_hi.png) | ![Kannada](docs/images/screens/explain_kn.png) | ![Refusal](docs/images/screens/refusal.png) | ![Scan](docs/images/screens/scan.png) |
 
 > **Not medical advice.** Aushadhi only restates what the label says. It does not tell anyone what to take or how much,
 > and every answer ends with "ask your doctor or pharmacist". The labels are US FDA labels, so brands and doses can
