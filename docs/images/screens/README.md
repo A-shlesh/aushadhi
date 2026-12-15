@@ -1,10 +1,10 @@
 # App screenshots
 
-Phone screenshots used by the main README. Portrait, 1080 px wide, dark or light theme (keep one theme for all four).
+Phone screenshots used by the main README. Portrait, 714 px wide, dark theme, navigation bar cropped off. Samsung Galaxy S23, release build 1.0. The Kannada, refusal and scan shots were taken in airplane mode; the Browse shot was taken with Wi-Fi on.
 
 | File | What to show |
 |---|---|
 | `browse.png` | Browse list with the Offline label and the language picker |
-| `explain_kn.png` | A Kannada explanation (e.g. Paracetamol, Directions) with the caution note visible |
-| `refusal.png` | An unsafe question ("can I take 2 tablets, I am 12 and have high fever") and the refusal |
-| `scan.png` | My label after a scan: the "check the text" box and the photo thumbnail |
+| `explain_kn.png` | A Kannada explanation (Paracetamol, Directions) with the caution note visible |
+| `refusal.png` | An unsafe question ("I am 11 and have fever, can I take 2 tablets?") and the refusal |
+| `scan.png` | After a scan: the photo, and the text to check before explaining |

@@ -11,7 +11,6 @@ Built for the Adaptive Intelligence Challenge by Adaption (December 2026), by As
 | Android app | [APK in GitHub Releases](https://github.com/A-shlesh/aushadhi/releases/tag/v1.0) (model file downloaded separately) |
 | Demo video | [2-minute walkthrough](TODO-VIDEO-LINK) |
 
-<!-- TODO(Ashlesh): replace the four screenshots below with real phone screenshots (see docs/images/screens/README.md). -->
 | Browse | Kannada explanation | Unsafe question | Scan a label |
 |---|---|---|---|
 | ![Browse](docs/images/screens/browse.png) | ![Kannada](docs/images/screens/explain_kn.png) | ![Refusal](docs/images/screens/refusal.png) | ![Scan](docs/images/screens/scan.png) |
