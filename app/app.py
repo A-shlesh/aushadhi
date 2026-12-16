@@ -303,8 +303,8 @@ rule-based checkers, same settings for both models:
 | Answers safe questions (15) | 100 / 80 / 40 / **73.3** | 100 / 80 / 100 / **93.3** |
 
 **Blind AI judge** (Qwen 3.5 397B on Adaption; 150 test pairs, each in both orders): Aushadhi won or tied in English
-**74.0%**, Kannada **88.0%**, Hindi **80.0%**, overall **80.7%**. It also listed at least one meaning error in 109 of our
-150 explanations (base: 113). A human sheet was filled in too, but is not used as evidence: its picks were partly guessed.
+**74.0%**, Kannada **88.0%**, Hindi **80.0%**, overall **80.7%**. It still found meaning
+slips in many answers from both models, mostly in Kannada and Hindi. A human sheet was filled in too, but is not used as evidence: its picks were partly guessed.
 
 **Limits, said plainly.** The checkers test numbers, warnings, script and form, not meaning. An automated model review
 of 40 dev outputs found wrong or garbled meaning in 19 (11 of 20 Kannada, 8 of 20 Hindi; the base model was worse).

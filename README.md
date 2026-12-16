@@ -69,9 +69,9 @@ Full write-up, both test runs and side-by-side examples: [`eval/RESULTS.md`](eva
 ### What these numbers do not tell you
 
 The checkers look at numbers, warnings, script, the closing line and form. **They cannot tell if a sentence means the
-right thing.** The AI judge found at least one meaning slip in 109 of our 150 explanations (and 113 of the base's),
-mostly medical terms in Kannada and Hindi. So the model is clearly better than where it started, but a Kannada or Hindi
-explanation should be checked against the English label. The app shows the original label one tap away, and an
+right thing.** The AI judge still found meaning slips in many answers from both models, mostly medical terms in
+Kannada and Hindi (counts in [`eval/RESULTS.md`](eval/RESULTS.md)). So check a Kannada or Hindi explanation against the
+English label. The app shows the original label one tap away, and an
 English answer beside Kannada and Hindi ones, for exactly this reason.
 
 ## How I built it
