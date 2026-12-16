@@ -304,7 +304,8 @@ rule-based checkers, same settings for both models:
 
 **Blind AI judge** (Qwen 3.5 397B on Adaption; 150 test pairs, each in both orders): Aushadhi won or tied in English
 **74.0%**, Kannada **88.0%**, Hindi **80.0%**, overall **80.7%**. It still found meaning
-slips in many answers from both models, mostly in Kannada and Hindi. A human sheet was filled in too, but is not used as evidence: its picks were partly guessed.
+slips in many answers from both models, mostly in Kannada and Hindi. Some are small, like a typo or an added medicine
+name, but some change a medical term. Always check the original English label. A human sheet was filled in too, but is not used as evidence: its picks were partly guessed.
 
 **Limits, said plainly.** The checkers test numbers, warnings, script and form, not meaning. An automated model review
 of 40 dev outputs found wrong or garbled meaning in 19 (11 of 20 Kannada, 8 of 20 Hindi; the base model was worse).

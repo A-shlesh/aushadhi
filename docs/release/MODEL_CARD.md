@@ -74,7 +74,9 @@ The rubric was adjusted after a 6-pair dry run, before the full run (details in 
 **How far to trust the checkers.** On held-out lines with injected errors they caught 90.2% of errors and failed 0
 of 108 good lines. They are weakest on added advice (38% caught) and refusals that still answer (53%), and **they do
 not check meaning**. The AI judge still found meaning slips in many answers from both models, mostly Kannada and Hindi
-medical terms ([counts](https://github.com/A-shlesh/aushadhi/blob/main/eval/RESULTS.md)).
+medical terms ([counts](https://github.com/A-shlesh/aushadhi/blob/main/eval/RESULTS.md)). Some of these slips
+are small, like a typo or an added medicine name, but some change a medical term. Always check the original English
+label, which the app keeps one tap away.
 
 **Both test runs are reported.** Run 1 used the default pre-tokenizer: explanations 79.5%, refusals 60.0% (Kannada
 0/15, all from one misspelled word in the fixed opener). The switch to `qwen2` was decided on the dev set, then run 2

@@ -70,9 +70,9 @@ Full write-up, both test runs and side-by-side examples: [`eval/RESULTS.md`](eva
 
 The checkers look at numbers, warnings, script, the closing line and form. **They cannot tell if a sentence means the
 right thing.** The AI judge still found meaning slips in many answers from both models, mostly medical terms in
-Kannada and Hindi (counts in [`eval/RESULTS.md`](eval/RESULTS.md)). So check a Kannada or Hindi explanation against the
-English label. The app shows the original label one tap away, and an
-English answer beside Kannada and Hindi ones, for exactly this reason.
+Kannada and Hindi (counts in [`eval/RESULTS.md`](eval/RESULTS.md)). Some of these slips are small, like a typo or an
+added medicine name, but some change a medical term. Always check the original English label, which the app keeps one
+tap away. It can also show an English answer beside Kannada and Hindi ones.
 
 ## How I built it
 
