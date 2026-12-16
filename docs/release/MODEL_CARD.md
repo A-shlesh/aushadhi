@@ -64,7 +64,7 @@ in the system prompt (its best fair chance); ours gets them in the user turn, as
 | Kannada | 41.6% | 79.2% | 42 / 4 | 5.1e-09 |
 | Hindi | 15.8% | 80.2% | 66 / 1 | 9.2e-19 |
 
-All 363 rows: **185 fixed, 11 broke** (p = 6.5e-42). Facts missed my 95% target; the rest met theirs.
+All 363 rows: **185 fixed, 11 broke** (p = 6.5e-42). Facts missed the 95% target; the rest met theirs.
 
 **Blind AI judge.** Qwen 3.5 397B on Adaption compared 150 explanation pairs (50 per language). It saw the English
 label and two unnamed answers, and judged every pair twice with the order swapped; a pair is a win only if both

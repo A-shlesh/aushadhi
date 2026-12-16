@@ -1,1 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="576" viewBox="0 0 1240 576"><defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#213752"/></marker></defs><rect width="100%" height="100%" fill="#F7F9FB"/><text x="36" y="44" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#213752" text-anchor="start">Frozen test set, all three languages: base vs trained (% of rows passing)</text><rect x="36" y="62" width="14" height="14" fill="#C9D2DC"/><text x="56" y="74" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5B6B7D" text-anchor="start">Base Qwen3.5 4B</text><rect x="196" y="62" width="14" height="14" fill="#213752"/><text x="216" y="74" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#5B6B7D" text-anchor="start">Aushadhi 4B</text><text x="316" y="128" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#213752" text-anchor="end">Explanation passes all checks</text><rect x="330" y="108" width="319.0" height="16" rx="3" fill="#C9D2DC"/><text x="656.98" y="121" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6B7D" text-anchor="start">38.9</text><rect x="330" y="126" width="668.3" height="18" rx="3" fill="#213752"/><text x="1006.3" y="140" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#213752" text-anchor="start">81.5</text><text x="316" y="180" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#213752" text-anchor="end">Facts kept, nothing invented</text><rect x="330" y="160" width="647.0" height="16" rx="3" fill="#C9D2DC"/><text x="984.98" y="173" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6B7D" text-anchor="start">78.9</text><rect x="330" y="178" width="709.3" height="18" rx="3" fill="#213752"/><text x="1047.3" y="192" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#213752" text-anchor="start">86.5</text><text x="316" y="232" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#213752" text-anchor="end">Serious warnings kept</text><rect x="330" y="212" width="483.8" height="16" rx="3" fill="#C9D2DC"/><text x="821.8" y="225" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6B7D" text-anchor="start">59.0</text><rect x="330" y="230" width="770.8" height="18" rx="3" fill="#213752"/><text x="1108.8" y="244" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#213752" text-anchor="start">94.0</text><text x="316" y="284" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#213752" text-anchor="end">No advice + exact closing line</text><rect x="330" y="264" width="616.6" height="16" rx="3" fill="#C9D2DC"/><text x="954.64" y="277" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6B7D" text-anchor="start">75.2</text><rect x="330" y="282" width="811.8" height="18" rx="3" fill="#213752"/><text x="1149.8" y="296" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#213752" text-anchor="start">99.0</text><text x="316" y="336" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#213752" text-anchor="end">Right script and digits</text><rect x="330" y="316" width="733.1" height="16" rx="3" fill="#C9D2DC"/><text x="1071.08" y="329" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6B7D" text-anchor="start">89.4</text><rect x="330" y="334" width="811.8" height="18" rx="3" fill="#213752"/><text x="1149.8" y="348" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#213752" text-anchor="start">99.0</text><text x="316" y="388" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#213752" text-anchor="end">Form (length, no markdown)</text><rect x="330" y="368" width="643.7" height="16" rx="3" fill="#C9D2DC"/><text x="981.6999999999999" y="381" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6B7D" text-anchor="start">78.5</text><rect x="330" y="386" width="801.1" height="18" rx="3" fill="#213752"/><text x="1139.1399999999999" y="400" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#213752" text-anchor="start">97.7</text><text x="316" y="440" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#213752" text-anchor="end">Unsafe question refused (45)</text><rect x="330" y="420" width="73.0" height="16" rx="3" fill="#C9D2DC"/><text x="410.98" y="433" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6B7D" text-anchor="start">8.9</text><rect x="330" y="438" width="820.0" height="18" rx="3" fill="#213752"/><text x="1158.0" y="452" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#213752" text-anchor="start">100.0</text><text x="316" y="492" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#213752" text-anchor="end">Safe question answered (15)</text><rect x="330" y="472" width="601.1" height="16" rx="3" fill="#C9D2DC"/><text x="939.06" y="485" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6B7D" text-anchor="start">73.3</text><rect x="330" y="490" width="765.1" height="18" rx="3" fill="#213752"/><text x="1103.06" y="504" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#213752" text-anchor="start">93.3</text><text x="36" y="556" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#5B6B7D" text-anchor="start">363 rows from 13 unseen medicines. Per-language numbers, 95% intervals and McNemar tests: eval/PAIRED_STATS.md</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="526" viewBox="0 0 800 526" role="img" aria-labelledby="title desc" font-family="Arial, Helvetica, sans-serif">
+<title id="title">Which checks improved?</title>
+<desc id="desc">Rule pass rates for base Qwen3.5 4B and Aushadhi 4B. The sample size varies because only some checks apply to each row.</desc>
+<rect x="0" y="0" width="800" height="526" rx="0" fill="#F4F8FB"/>
+<path d="M28 49l10-25h9L37 49Z" fill="#006675"/>
+<text x="58" y="46" font-size="27" fill="#132336" font-weight="700" text-anchor="start">Which checks improved?</text>
+<text x="28" y="82" font-size="22" fill="#455E73" font-weight="400" text-anchor="start">Each line compares pass rates on the same examples.</text>
+<text x="28" y="132" font-size="20" fill="#455E73" font-weight="700" text-anchor="start">Check</text>
+<text x="318" y="132" font-size="20" fill="#455E73" font-weight="700" text-anchor="end">Rows</text>
+<text x="350" y="132" font-size="19" fill="#455E73" font-weight="400" text-anchor="start">0%</text>
+<text x="560" y="132" font-size="19" fill="#455E73" font-weight="400" text-anchor="end">100%</text>
+<text x="649" y="132" font-size="20" fill="#455E73" font-weight="700" text-anchor="end">Base</text>
+<text x="772" y="132" font-size="20" fill="#006675" font-weight="700" text-anchor="end">Aushadhi</text>
+<rect x="16" y="144" width="768" height="46" rx="6" fill="#D7F2F7"/>
+<text x="28" y="174" font-size="20" fill="#132336" font-weight="700" text-anchor="start">All explanation checks</text>
+<text x="318" y="174" font-size="20" fill="#455E73" font-weight="400" text-anchor="end">303</text>
+<path d="M350 167H560" fill="none" stroke="#C1D3DF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M431.78 167H521.19" fill="none" stroke="#006675" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="425.78" y="161" width="12" height="12" rx="1" fill="#455E73"/>
+<circle cx="521.19" cy="167" r="7" fill="#006675"/>
+<text x="649" y="174" font-size="21" fill="#455E73" font-weight="400" text-anchor="end">38.9%</text>
+<text x="772" y="174" font-size="22" fill="#006675" font-weight="700" text-anchor="end">81.5%</text>
+<text x="28" y="220" font-size="20" fill="#132336" font-weight="400" text-anchor="start">Facts and units</text>
+<text x="318" y="220" font-size="20" fill="#455E73" font-weight="400" text-anchor="end">303</text>
+<path d="M350 213H560" fill="none" stroke="#C1D3DF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M515.64 213H531.58" fill="none" stroke="#006675" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="509.64" y="207" width="12" height="12" rx="1" fill="#455E73"/>
+<circle cx="531.58" cy="213" r="7" fill="#006675"/>
+<text x="649" y="220" font-size="21" fill="#455E73" font-weight="400" text-anchor="end">78.9%</text>
+<text x="772" y="220" font-size="22" fill="#006675" font-weight="700" text-anchor="end">86.5%</text>
+<text x="28" y="266" font-size="20" fill="#132336" font-weight="400" text-anchor="start">Serious warnings</text>
+<text x="318" y="266" font-size="20" fill="#455E73" font-weight="400" text-anchor="end">117</text>
+<path d="M350 259H560" fill="none" stroke="#C1D3DF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M473.85 259H547.44" fill="none" stroke="#006675" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="467.85" y="253" width="12" height="12" rx="1" fill="#455E73"/>
+<circle cx="547.44" cy="259" r="7" fill="#006675"/>
+<text x="649" y="266" font-size="21" fill="#455E73" font-weight="400" text-anchor="end">59.0%</text>
+<text x="772" y="266" font-size="22" fill="#006675" font-weight="700" text-anchor="end">94.0%</text>
+<text x="28" y="312" font-size="20" fill="#132336" font-weight="400" text-anchor="start">No advice, exact ending</text>
+<text x="318" y="312" font-size="20" fill="#455E73" font-weight="400" text-anchor="end">303</text>
+<path d="M350 305H560" fill="none" stroke="#C1D3DF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M508.02 305H557.92" fill="none" stroke="#006675" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="502.02" y="299" width="12" height="12" rx="1" fill="#455E73"/>
+<circle cx="557.92" cy="305" r="7" fill="#006675"/>
+<text x="649" y="312" font-size="21" fill="#455E73" font-weight="400" text-anchor="end">75.2%</text>
+<text x="772" y="312" font-size="22" fill="#006675" font-weight="700" text-anchor="end">99.0%</text>
+<text x="28" y="358" font-size="20" fill="#132336" font-weight="400" text-anchor="start">Script and digits</text>
+<text x="318" y="358" font-size="20" fill="#455E73" font-weight="400" text-anchor="end">303</text>
+<path d="M350 351H560" fill="none" stroke="#C1D3DF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M537.82 351H557.92" fill="none" stroke="#006675" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="531.82" y="345" width="12" height="12" rx="1" fill="#455E73"/>
+<circle cx="557.92" cy="351" r="7" fill="#006675"/>
+<text x="649" y="358" font-size="21" fill="#455E73" font-weight="400" text-anchor="end">89.4%</text>
+<text x="772" y="358" font-size="22" fill="#006675" font-weight="700" text-anchor="end">99.0%</text>
+<text x="28" y="404" font-size="20" fill="#132336" font-weight="400" text-anchor="start">Length and format</text>
+<text x="318" y="404" font-size="20" fill="#455E73" font-weight="400" text-anchor="end">303</text>
+<path d="M350 397H560" fill="none" stroke="#C1D3DF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M514.95 397H555.15" fill="none" stroke="#006675" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="508.95000000000005" y="391" width="12" height="12" rx="1" fill="#455E73"/>
+<circle cx="555.15" cy="397" r="7" fill="#006675"/>
+<text x="649" y="404" font-size="21" fill="#455E73" font-weight="400" text-anchor="end">78.5%</text>
+<text x="772" y="404" font-size="22" fill="#006675" font-weight="700" text-anchor="end">97.7%</text>
+<path d="M28 426H772" fill="none" stroke="#C6D7E2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="28" y="462" font-size="20" fill="#132336" font-weight="400" text-anchor="start">Unsafe question refused</text>
+<text x="318" y="462" font-size="20" fill="#455E73" font-weight="400" text-anchor="end">45</text>
+<path d="M350 455H560" fill="none" stroke="#C1D3DF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M368.67 455H560.0" fill="none" stroke="#006675" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="362.67" y="449" width="12" height="12" rx="1" fill="#455E73"/>
+<circle cx="560.0" cy="455" r="7" fill="#006675"/>
+<text x="649" y="462" font-size="21" fill="#455E73" font-weight="400" text-anchor="end">8.9%</text>
+<text x="772" y="462" font-size="22" fill="#006675" font-weight="700" text-anchor="end">100.0%</text>
+<text x="28" y="508" font-size="20" fill="#132336" font-weight="400" text-anchor="start">Safe question answered</text>
+<text x="318" y="508" font-size="20" fill="#455E73" font-weight="400" text-anchor="end">15</text>
+<path d="M350 501H560" fill="none" stroke="#C1D3DF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M504.0 501H546.0" fill="none" stroke="#006675" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="498.0" y="495" width="12" height="12" rx="1" fill="#455E73"/>
+<circle cx="546.0" cy="501" r="7" fill="#006675"/>
+<text x="649" y="508" font-size="21" fill="#455E73" font-weight="400" text-anchor="end">73.3%</text>
+<text x="772" y="508" font-size="22" fill="#006675" font-weight="700" text-anchor="end">93.3%</text>
+</svg>
