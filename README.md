@@ -7,7 +7,7 @@ Built for the Adaptive Intelligence Challenge by Adaption (December 2026).
 | | |
 |---|---|
 | Model | [Aushadhi 4B on Hugging Face](https://huggingface.co/ashlesh-shetty/aushadhi-4b) · [on Kaggle](https://www.kaggle.com/models/ashlesh100/aushadhi-4b) |
-| Dataset | [Training data on Hugging Face](https://huggingface.co/datasets/ashlesh-shetty/aushadhi-4b-data) · [on Kaggle](https://www.kaggle.com/datasets/ashlesh100/aushadhi-4b-data) |
+| Dataset | 4,235 curated examples in English, Kannada and Hindi: [on Hugging Face](https://huggingface.co/datasets/ashlesh-shetty/aushadhi-4b-data) · [on Kaggle](https://www.kaggle.com/datasets/ashlesh100/aushadhi-4b-data) |
 | Android app | [APK in GitHub Releases](https://github.com/A-shlesh/aushadhi/releases/tag/v1.0) (model file downloaded separately) |
 | Demo video | [2-minute walkthrough](TODO-VIDEO-LINK) |
 

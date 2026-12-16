@@ -1,39 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="456" viewBox="0 0 1000 456" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="466" viewBox="0 0 800 466" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <title>How the model was tested</title>
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#213752"/></marker></defs>
-<rect width="1000" height="456" rx="12" fill="#F7F9FB"/>
-<text x="36" y="46" font-size="25" font-weight="700" fill="#213752" text-anchor="start">How the model was tested</text>
-<text x="36" y="74" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="start">Both models answer the same frozen rows, with the same runtime and sampling settings.</text>
-<rect x="40" y="148" width="262" height="140" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="54" y="176" font-size="16.5" font-weight="700" fill="#213752" text-anchor="start">Frozen test set</text>
-<text x="54" y="200" font-size="15" font-weight="400" fill="#4A5B6E" text-anchor="start">13 medicines kept out of training</text>
-<text x="54" y="221" font-size="15" font-weight="400" fill="#4A5B6E" text-anchor="start">303 explanations, 3 languages</text>
-<text x="54" y="242" font-size="15" font-weight="400" fill="#4A5B6E" text-anchor="start">45 unsafe questions to refuse</text>
-<text x="54" y="263" font-size="15" font-weight="400" fill="#4A5B6E" text-anchor="start">15 safe questions to answer</text>
-<rect x="352" y="106" width="246" height="100" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="366" y="134" font-size="16.5" font-weight="700" fill="#213752" text-anchor="start">Base Qwen3.5 4B</text>
-<text x="366" y="158" font-size="15" font-weight="400" fill="#4A5B6E" text-anchor="start">rules given as the</text>
-<text x="366" y="179" font-size="15" font-weight="400" fill="#4A5B6E" text-anchor="start">system prompt</text>
-<rect x="352" y="230" width="246" height="100" rx="9" fill="#213752" stroke="#213752" stroke-width="1.5"/>
-<text x="366" y="258" font-size="16.5" font-weight="700" fill="#FFFFFF" text-anchor="start">Aushadhi 4B</text>
-<text x="366" y="282" font-size="15" font-weight="400" fill="#D6E6F0" text-anchor="start">same rules, at the start</text>
-<text x="366" y="303" font-size="15" font-weight="400" fill="#D6E6F0" text-anchor="start">of the user message</text>
-<polyline points="302,218 327,218 327,156 349,156" fill="none" stroke="#213752" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#head)"/>
-<polyline points="302,218 327,218 327,280 349,280" fill="none" stroke="#213752" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#head)"/>
-<rect x="650" y="100" width="310" height="112" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="664" y="128" font-size="16.5" font-weight="700" fill="#213752" text-anchor="start">Rule checkers</text>
-<text x="664" y="152" font-size="15" font-weight="400" fill="#4A5B6E" text-anchor="start">explanations passing every check</text>
-<text x="664" y="196" font-size="21" font-weight="700" fill="#213752" text-anchor="start">38.9% to 81.5%</text>
-<rect x="650" y="224" width="310" height="112" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
-<text x="664" y="252" font-size="16.5" font-weight="700" fill="#213752" text-anchor="start">Blind AI judge on Adaption</text>
-<text x="664" y="276" font-size="15" font-weight="400" fill="#4A5B6E" text-anchor="start">150 pairs, each judged in both orders</text>
-<text x="664" y="320" font-size="21" font-weight="700" fill="#213752" text-anchor="start">80.7% won or tied</text>
-<path d="M598 156H624" stroke="#213752" stroke-width="1.8"/>
-<path d="M598 280H624" stroke="#213752" stroke-width="1.8"/>
-<path d="M624 156V280" stroke="#213752" stroke-width="1.8"/>
-<polyline points="624,156 647,156" fill="none" stroke="#213752" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#head)"/>
-<polyline points="624,280 647,280" fill="none" stroke="#213752" stroke-width="1.8" stroke-linejoin="round" marker-end="url(#head)"/>
-<rect x="40" y="364" width="920" height="70" rx="9" fill="#FBF1DC" stroke="#B98A2E" stroke-width="1.5"/>
-<text x="54" y="392" font-size="16.5" font-weight="700" fill="#213752" text-anchor="start">What the rule checkers cannot see: meaning</text>
-<text x="54" y="416" font-size="15" font-weight="400" fill="#4A5B6E" text-anchor="start">A medical term can be wrong while every number is right. Check Kannada and Hindi answers against the English label.</text>
+<rect width="800" height="466" rx="12" fill="#F7F9FB"/>
+<text x="30" y="46" font-size="27" font-weight="700" fill="#213752" text-anchor="start">How the model was tested</text>
+<text x="30" y="76" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">Both models answer the same frozen rows with the same settings.</text>
+<rect x="30" y="142" width="230" height="148" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="44" y="171" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Frozen test set</text>
+<text x="44" y="196" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">13 unseen medicines</text>
+<text x="44" y="219" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">303 explanations</text>
+<text x="44" y="242" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">45 unsafe questions</text>
+<text x="44" y="265" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">15 safe questions</text>
+<rect x="310" y="106" width="200" height="96" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="324" y="135" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Base Qwen3.5 4B</text>
+<text x="324" y="160" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">rules given as the</text>
+<text x="324" y="183" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">system prompt</text>
+<rect x="310" y="230" width="200" height="96" rx="9" fill="#213752" stroke="#213752" stroke-width="1.5"/>
+<text x="324" y="259" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start">Aushadhi 4B</text>
+<text x="324" y="284" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">same rules, in the</text>
+<text x="324" y="307" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">user message</text>
+<polyline points="260,216 285,216 285,154 307,154" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="260,216 285,216 285,278 307,278" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="560" y="106" width="210" height="96" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="574" y="135" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Rule checkers</text>
+<text x="574" y="160" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">numbers, warnings,</text>
+<text x="574" y="183" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">script and format</text>
+<rect x="560" y="218" width="210" height="120" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
+<text x="574" y="247" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Blind AI judge</text>
+<text x="574" y="272" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">150 pairs, each in</text>
+<text x="574" y="295" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">both orders</text>
+<polyline points="510,154 557,154" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="510,278 557,278" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="535,154 535,278" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round"/>
+<text x="574" y="324" font-size="20" font-weight="700" fill="#213752" text-anchor="start">80.7% won or tied</text>
+<rect x="30" y="358" width="740" height="88" rx="9" fill="#FBF1DC" stroke="#B98A2E" stroke-width="1.5"/>
+<text x="44" y="387" font-size="19" font-weight="700" fill="#213752" text-anchor="start">What the rule checkers cannot see: meaning</text>
+<text x="44" y="412" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">A medical term can be wrong while every number is right, so check</text>
+<text x="44" y="435" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">Kannada and Hindi answers against the English label.</text>
 </svg>
