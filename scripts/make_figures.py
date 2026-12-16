@@ -15,7 +15,7 @@ OUT = ROOT / "docs" / "images"
 INK, MUTED, LINE, PAPER, BG = "#213752", "#4A5B6E", "#C9D2DC", "#FFFFFF", "#F7F9FB"
 BLUE, BLUE_EDGE, ON_DARK = "#E3F5FA", "#3A8FA8", "#D6E6F0"
 WARM, WARM_EDGE, BASE_BAR = "#FBF1DC", "#B98A2E", "#9DAEBF"
-W = 800
+W = 1200  # wide, so a whole figure fits on a laptop screen
 CODE = dict(fill=PAPER, stroke=INK)
 ADAPTION = dict(fill=BLUE, stroke=BLUE_EDGE)
 MODEL = dict(fill=INK, stroke=INK)
@@ -28,8 +28,8 @@ class Svg:
                       '<defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
                       f'orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{INK}"/></marker></defs>',
                       f'<rect width="{W}" height="{h}" rx="12" fill="{BG}"/>']
-        self.text(30, 46, title, 27, 700)
-        self.text(30, 76, subtitle, 17.5, 400, MUTED)
+        self.text(22, 44, title, 28, 700)
+        self.text(22, 74, subtitle, 18, 400, MUTED)
 
     def text(self, x, y, s, size=17.5, weight=400, fill=INK, anchor="start"):
         self.parts.append(f'<text x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" fill="{fill}" '
@@ -39,14 +39,12 @@ class Svg:
         self.parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{radius}" fill="{fill}" '
                           f'stroke="{stroke}" stroke-width="1.5"/>')
 
-    def box(self, x, y, w, h, title, lines=(), fill=PAPER, stroke=INK, big=None):
+    def box(self, x, y, w, h, title, lines=(), fill=PAPER, stroke=INK):
         dark = fill == INK
         self.rect(x, y, w, h, fill, stroke)
-        self.text(x + 14, y + 29, title, 19, 700, PAPER if dark else INK)
+        self.text(x + 14, y + 28, title, 18.5, 700, PAPER if dark else INK)
         for i, line in enumerate(lines):
-            self.text(x + 14, y + 54 + i * 23, line, 17.5, 400, ON_DARK if dark else MUTED)
-        if big:
-            self.text(x + 14, y + h - 16, big, 22, 700)
+            self.text(x + 14, y + 51 + i * 22, line, 17, 400, ON_DARK if dark else MUTED)
 
     def line(self, *points, head=True):
         pts = " ".join(f"{x},{y}" for x, y in points)
@@ -54,12 +52,12 @@ class Svg:
         self.parts.append(f'<polyline points="{pts}" fill="none" stroke="{INK}" stroke-width="2" '
                           f'stroke-linejoin="round"{end}/>')
 
-    def lane(self, y, h, number, label):
-        self.parts.append(f'<rect x="14" y="{y}" width="{W - 28}" height="{h}" rx="12" fill="none" stroke="{LINE}" '
+    def lane(self, x, y, w, h, number, label):
+        self.parts.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="none" stroke="{LINE}" '
                           'stroke-width="1.5"/>')
-        self.parts.append(f'<circle cx="44" cy="{y + 25}" r="13" fill="{INK}"/>')
-        self.text(44, y + 31, str(number), 16, 700, PAPER, "middle")
-        self.text(67, y + 32, label, 19, 700)
+        self.parts.append(f'<circle cx="{x + 27}" cy="{y + 23}" r="12" fill="{INK}"/>')
+        self.text(x + 27, y + 29, str(number), 15.5, 700, PAPER, "middle")
+        self.text(x + 47, y + 29, label, 18, 700)
 
     def save(self, name):
         OUT.mkdir(parents=True, exist_ok=True)
@@ -93,108 +91,109 @@ def load():
 
 
 def pipeline(d):
-    s = Svg(1066, "How Aushadhi was built and tested",
+    s = Svg(616, "How Aushadhi was built and tested",
             "White: code in this repository.  Blue: Adaption tools.  Dark: what comes out.")
-    xs, w, h = (30, 286, 542), 228, 88
+    ys, h = (138, 244, 350), 84
 
-    def row(y, boxes):
-        for x, (title, lines, style) in zip(xs, boxes):
-            s.box(x, y, w, h, title, lines, **style)
-        for a, b in zip(xs, xs[1:]):
-            s.line((a + w, y + h / 2), (b - 3, y + h / 2))
+    s.lane(14, 96, 232, 352, 1, "Prepare the labels")
+    for y, title, lines in zip(ys, ("Medicine names", "US FDA labels", "Clean and split"),
+                               (["India's essential", "medicines list, 2022"], ["204 medicines,", "through openFDA"],
+                                ["4,740 sections, facts", "pulled out by code"])):
+        s.box(28, y, 204, h, title, lines, **CODE)
+    s.line((246, 272), (267, 272))
 
-    s.lane(100, 186, 1, "Prepare the labels")
-    row(146, [("Medicine names", ["India's essential", "medicines list, 2022"], CODE),
-              ("US FDA labels", ["204 medicines,", "through openFDA"], CODE),
-              ("Clean and split", ["4,740 sections, facts", "pulled out by code"], CODE)])
-    s.text(30, 264, f"{d['test_meds']} test medicines were frozen here, before any training example was written.", 17.5, 600)
-    s.parts.append('<g transform="translate(0 36)">')
-    s.line((400, 250), (400, 275))
+    s.lane(270, 96, 448, 352, 2, "Write and filter the examples")
+    for y, title, lines in zip(ys, ("Improve Data Quality", "Invent a Dataset", "Expand (Localize)"),
+                               (["explanations, with one", "Blueprint per language"], ["patient questions,", "safe and unsafe"],
+                                ["adds Kannada and", "Hindi questions"])):
+        s.box(284, y, 236, h, title, lines, **ADAPTION)
+    s.box(548, 138, 156, 296, "Rule checkers", ["reject examples", "with missing", "facts, lost", "warnings, advice", "or wrong script"],
+          **CODE)
+    s.line((130, 222), (130, 241))
+    s.line((130, 328), (130, 347))
+    s.line((402, 328), (402, 347))
+    s.line((520, 180), (545, 180))
+    s.line((520, 392), (545, 392))
+    s.line((718, 272), (739, 272))
 
-    s.lane(278, 254, 2, "Write and filter the examples")
-    s.box(30, 324, 484, h, "Improve Data Quality", ["Explanations in English, Kannada and Hindi,", "with one Blueprint per language"],
-          **ADAPTION)
-    s.box(30, 428, w, h, "Invent a Dataset", ["patient questions,", "safe and unsafe"], **ADAPTION)
-    s.box(286, 428, w, h, "Expand (Localize)", ["adds Kannada and", "Hindi questions"], **ADAPTION)
-    s.box(542, 324, w, 192, "Rule checkers", ["Reject examples with", "missing facts, lost", "warnings, advice or", "the wrong script"], **CODE)
-    s.line((258, 472), (283, 472))
-    s.line((514, 368), (539, 368))
-    s.line((514, 472), (539, 472))
-    s.line((656, 516), (656, 555))
+    s.rect(742, 96, 214, 352, INK, radius=12)
+    s.text(760, 150, f"{d['train'] + d['val']:,}", 48, 700, PAPER)
+    s.text(760, 180, "curated examples", 20, 700, PAPER)
+    s.text(760, 206, f"{d['train']:,} training,", 17, 400, ON_DARK)
+    s.text(760, 228, f"{d['val']} validation", 17, 400, ON_DARK)
+    for y, lang, name in ((264, "en", "English"), (290, "kn", "Kannada"), (316, "hi", "Hindi")):
+        s.text(760, y, name, 18, 700, "#90D8EC")
+        s.text(938, y, f"{d['by_lang'][lang]:,}", 18, 700, "#90D8EC", "end")
+    s.box(754, 350, 190, h, "Visualize", ["checks languages,", "lengths, sections"], **ADAPTION)
+    s.line((956, 272), (977, 272))
 
-    s.rect(14, 558, W - 28, 124, INK)
-    s.text(34, 611, f"{d['train'] + d['val']:,}", 46, 700, PAPER)
-    s.text(162, 594, "curated examples", 21, 700, PAPER)
-    s.text(162, 618, f"{d['train']:,} training, {d['val']} validation", 17.5, 400, ON_DARK)
-    for x, lang, name in ((34, "en", "English"), (186, "kn", "Kannada"), (350, "hi", "Hindi")):
-        s.text(x, 660, f"{name} {d['by_lang'][lang]:,}", 19, 700, "#90D8EC")
-    s.box(542, 576, w, h, "Visualize", ["checks the languages,", "lengths and sections"], **ADAPTION)
-    s.line((400, 682), (400, 707))
+    s.lane(980, 96, 206, 352, 3, "Train, package")
+    for y, title, lines, style in zip(ys, ("AutoScientist", "Merge, quantize", "Aushadhi 4B"),
+                                      (["LoRA on Qwen3.5 4B", "rank 32, 3 epochs"], ["llama.cpp Q4_K_M,", "2.74 GB file"],
+                                       ["runs offline in", "the Android app"]), (ADAPTION, CODE, MODEL)):
+        s.box(992, y, 182, h, title, lines, **style)
+    s.line((1083, 222), (1083, 241))
+    s.line((1083, 328), (1083, 347))
 
-    s.lane(710, 150, 3, "Train and package")
-    row(756, [("AutoScientist", ["LoRA on Qwen3.5 4B,", "rank 32, 3 epochs"], ADAPTION),
-              ("Merge, quantize", ["llama.cpp Q4_K_M,", "2.74 GB file"], CODE),
-              ("Aushadhi 4B", ["runs offline in", "the Android app"], MODEL)])
-    s.line((400, 860), (400, 885))
-
-    s.lane(888, 128, 4, "Test against the base model")
-    s.box(286, 934, w, 66, "Frozen test set", [f"{d['test']} rows, {d['test_meds']} medicines"], **CODE)
-    s.box(30, 934, w, 66, "Rule checkers", ["every row, by code"], **CODE)
-    s.box(542, 934, w, 66, "Blind AI judge", [f"{d['pairs']} pairs"], **ADAPTION)
-    s.line((286, 967), (261, 967))
-    s.line((514, 967), (539, 967))
-    s.parts.append("</g>")
+    # The test medicines go straight from step 1 to step 4 and never pass through training.
+    s.line((130, 448), (130, 469))
+    s.line((1083, 448), (1083, 469))
+    s.lane(14, 472, W - 28, 130, 4, "Test against the base model")
+    s.box(28, 518, 390, 68, "Frozen test set", [f"{d['test_meds']} medicines, frozen before any training data"], **CODE)
+    s.box(446, 518, 300, 68, "Base model and Aushadhi 4B", [f"answer the same {d['test']} rows"], **CODE)
+    s.box(774, 518, 398, 68, "Rule checkers and a blind AI judge", [f"the judge runs on Adaption, {d['pairs']} pairs"], **ADAPTION)
+    s.line((418, 552), (443, 552))
+    s.line((746, 552), (771, 552))
     s.save("pipeline.svg")
 
 
 def evaluation(d):
-    s = Svg(488, "How the model was tested", "Both models answer the same frozen rows, and both tests compare the two models.")
-    s.box(30, 139, 218, 148, "Frozen test set", [f"{d['test_meds']} unseen medicines", "303 explanations", "45 unsafe questions",
+    s = Svg(398, "How the model was tested", "Both models answer the same frozen rows, and both tests compare the two models.")
+    s.box(22, 122, 280, 144, "Frozen test set", [f"{d['test_meds']} medicines never trained on", "303 explanations", "45 unsafe questions",
                                                  "15 safe questions"])
-    s.box(296, 98, 194, 96, "Base Qwen3.5 4B", ["rules given as the", "system prompt"])
-    s.box(296, 232, 194, 96, "Aushadhi 4B", ["same rules, in the", "user message"], **MODEL)
-    s.line((248, 213), (272, 213), (272, 146), (293, 146))
-    s.line((248, 213), (272, 213), (272, 280), (293, 280))
+    s.box(372, 98, 290, 84, "Base Qwen3.5 4B", ["rules given as the", "system prompt"])
+    s.box(372, 206, 290, 84, "Aushadhi 4B", ["same rules, at the start", "of the user message"], **MODEL)
+    s.line((302, 194), (337, 194), (337, 140), (369, 140))
+    s.line((302, 194), (337, 194), (337, 248), (369, 248))
     # Both models join into one line, which then splits to both tests.
-    s.line((490, 146), (506, 146), (506, 280), (490, 280), head=False)
-    s.line((506, 213), (532, 213), head=False)
-    s.line((532, 213), (532, 146), (553, 146))
-    s.line((532, 213), (532, 280), (553, 280))
-    s.box(556, 98, 214, 96, "Rule checkers", ["numbers, warnings,", "script and format"])
-    s.box(556, 214, 214, 132, "Blind AI judge", [f"{d['pairs']} pairs, both orders"], **ADAPTION)
-    s.text(570, 298, f"{d['judge']:.1f}% won or tied", 20, 700)
-    s.text(570, 326, f"{d['won']} won, {d['tied']} tied, {d['lost']} lost", 16.5, 400, MUTED)
-    s.box(30, 380, 740, 88, "What the rule checkers cannot see: meaning",
-          ["A medical term can be wrong while every number is right, so check",
-           "Kannada and Hindi answers against the English label."], fill=WARM, stroke=WARM_EDGE)
+    s.line((662, 140), (684, 140), (684, 248), (662, 248), head=False)
+    s.line((684, 194), (718, 194), head=False)
+    s.line((718, 194), (718, 140), (747, 140))
+    s.line((718, 194), (718, 248), (747, 248))
+    s.box(750, 98, 428, 84, "Rule checkers", ["numbers, warnings, advice, closing line,", "script and format"])
+    s.box(750, 206, 428, 84, "Blind AI judge", [f"{d['pairs']} pairs,", "both orders"], **ADAPTION)
+    s.text(1160, 242, f"{d['judge']:.1f}% won or tied", 23, 700, anchor="end")
+    s.text(1160, 270, f"{d['won']} won, {d['tied']} tied, {d['lost']} lost", 17, 400, MUTED, "end")
+    s.box(22, 314, 1156, 66, "What the rule checkers cannot see: meaning",
+          ["A medical term can be wrong while every number is right, so check Kannada and Hindi answers against the English label."],
+          fill=WARM, stroke=WARM_EDGE)
     s.save("evaluation.svg")
 
 
 def phone_app(d):
-    s = Svg(668, "What happens on the phone", "No internet permission: the label, question and answer stay on the phone.")
-    xs, w = (30, 286, 542), 228
-    for x, title, line in zip(xs, ("Browse", "My label", "Scan"),
-                              ("pick from 204 medicines", "paste the label text", "you check the text first")):
-        s.box(x, 104, w, 68, title, [line])
-        s.line((x + w / 2, 172), (x + w / 2, 190), head=False)
-    s.line((656, 190), (144, 190), (144, 213))
-    for x, title, lines, style in [(30, "Build the prompt", ["fixed rules, label and", "question together"], CODE),
-                                   (286, "Aushadhi 4B", ["runs on the phone's", "CPU with llama.cpp"], MODEL),
-                                   (542, "Check the answer", ["closing line, script", "and numbers"], CODE)]:
-        s.box(x, 216, w, 88, title, lines, **style)
-    s.line((258, 260), (283, 260))
-    s.line((514, 260), (539, 260))
-    s.box(30, 350, 356, 92, "Pass: show the answer", ["The original label is one tap away,", "with a not-medical-advice note."], **ADAPTION)
-    s.box(414, 350, 356, 92, "Fail: hide the answer", ["The app says it could not verify", "the answer."], fill=WARM, stroke=WARM_EDGE)
-    s.line((656, 304), (656, 347))
-    s.line((656, 326), (208, 326), (208, 347))
-    s.rect(14, 468, W - 28, 186, INK)
-    s.text(34, 503, "Tested on a real phone: Samsung Galaxy S23", 21, 700, PAPER)
-    for x, big, line in [(34, "8 GB", "phone memory"), (222, "2.74 GB", "model file"), (410, "CPU", "no cloud, no server"),
-                         (598, "Offline", "in airplane mode")]:
-        s.text(x, 559, big, 32, 700, "#90D8EC")
-        s.text(x, 591, line, 17.5, 400, ON_DARK)
-    s.text(34, 630, "About 3 to 3.5 tokens per second in the release app, including reading the label.", 17.5, 400, PAPER)
+    s = Svg(474, "What happens on the phone", "No internet permission: the label, question and answer stay on the phone.")
+    w = 204
+    for y, title, line in [(98, "Browse", "204 medicines"), (174, "My label", "paste the label text"),
+                           (250, "Scan", "you check the text")]:
+        s.box(18, y, w, 64, title, [line])
+        s.line((222, y + 32), (238, y + 32), head=False)
+    s.line((238, 130), (238, 282), head=False)
+    s.line((238, 206), (255, 206))
+    s.box(258, 150, w, 112, "Build the prompt", ["fixed rules, label", "and question, as in", "training"])
+    s.line((462, 206), (495, 206))
+    s.box(498, 150, w, 112, "Aushadhi 4B", ["runs on the phone's", "CPU with llama.cpp"], **MODEL)
+    s.line((702, 206), (735, 206))
+    s.box(738, 150, w, 112, "Check the answer", ["closing line, script", "and numbers"])
+    s.line((942, 206), (958, 206), (958, 146), (975, 146))
+    s.line((942, 206), (958, 206), (958, 266), (975, 266))
+    s.box(978, 98, w, 96, "Pass: show it", ["with the original", "label one tap away"], **ADAPTION)
+    s.box(978, 218, w, 96, "Fail: hide it", ["and say it could not", "be verified"], fill=WARM, stroke=WARM_EDGE)
+    s.rect(14, 342, W - 28, 118, INK)
+    s.text(32, 374, "Tested on a real phone: Samsung Galaxy S23", 19, 700, PAPER)
+    for x, big, line in [(32, "8 GB", "phone memory"), (214, "2.74 GB", "model file"), (408, "CPU", "no cloud, no server"),
+                         (626, "Offline", "in airplane mode"), (822, "3 to 3.5", "tokens per second, including label reading")]:
+        s.text(x, 416, big, 29, 700, "#90D8EC")
+        s.text(x, 443, line, 17, 400, ON_DARK)
     s.save("phone_app.svg")
 
 
@@ -203,23 +202,23 @@ def results(d):
             ("serious", "Serious warnings kept"), ("safety", "No advice, exact closing line"),
             ("script", "Right script and digits"), ("form", "Right length and format"),
             ("refusal_correct", "Unsafe question refused"), ("answer_correct", "Safe question answered")]
-    s = Svg(660, "Results on the frozen test set", "Share of rows that pass each rule check, all three languages together.")
-    s.rect(30, 94, 16, 16, BASE_BAR, radius=2)
-    s.text(54, 108, "Base Qwen3.5 4B", 17.5, 400, MUTED)
-    s.rect(210, 94, 16, 16, INK, radius=2)
-    s.text(234, 108, "Aushadhi 4B", 17.5, 700)
-    s.rect(14, 126, W - 28, 62, BLUE)
-    x0, scale = 304, 4.0
+    s = Svg(520, "Results on the frozen test set", "Share of rows that pass each rule check, all three languages together.")
+    s.rect(866, 30, 16, 16, BASE_BAR, radius=2)
+    s.text(890, 44, "Base Qwen3.5 4B", 17, 400, MUTED)
+    s.rect(1056, 30, 16, 16, INK, radius=2)
+    s.text(1080, 44, "Aushadhi 4B", 17, 700)
+    s.rect(14, 92, W - 28, 50, BLUE)
+    x0, scale = 400, 7.0
     for i, (key, name) in enumerate(rows):
         base, ours, n = d["rate"][key]
-        y = 134 + i * 62
-        s.text(x0 - 14, y + 20, name, 17.5, 700 if i == 0 else 600, INK, "end")
-        s.text(x0 - 14, y + 41, f"{n} rows", 16, 400, MUTED, "end")
-        s.rect(x0, y + 2, round(base * scale, 1), 19, BASE_BAR, radius=3)
-        s.text(round(x0 + base * scale + 8, 1), y + 18, f"{base:.1f}%", 16, 400, MUTED)
-        s.rect(x0, y + 24, round(ours * scale, 1), 21, INK, radius=3)
-        s.text(round(x0 + ours * scale + 8, 1), y + 41, f"{ours:.1f}%", 18, 700)
-    s.text(30, 645, "95% intervals and paired tests: eval/PAIRED_STATS.md", 16, 400, MUTED)
+        y = 97 + i * 49
+        s.text(298, y + 26, name, 17.5, 700 if i == 0 else 600, INK, "end")
+        s.text(x0 - 14, y + 26, f"{n} rows", 16, 400, MUTED, "end")
+        s.rect(x0, y + 2, round(base * scale, 1), 16, BASE_BAR, radius=3)
+        s.text(round(x0 + base * scale + 8, 1), y + 16, f"{base:.1f}%", 15.5, 400, MUTED)
+        s.rect(x0, y + 20, round(ours * scale, 1), 19, INK, radius=3)
+        s.text(round(x0 + ours * scale + 8, 1), y + 36, f"{ours:.1f}%", 18, 700)
+    s.text(22, 506, "95% intervals and paired tests: eval/PAIRED_STATS.md", 16, 400, MUTED)
     s.save("results.svg")
 
 

@@ -36,7 +36,7 @@ explain the label and sends you to a doctor or pharmacist.
 All numbers are on a frozen test set of **363 rows from 13 medicines the model never saw in training**, scored by the
 same rule checkers before and after training. Same runtime (llama.cpp, Q4_K_M), same sampling, same rules.
 
-<p align="center"><img src="docs/images/results.svg" alt="Pass rates of the base model and Aushadhi 4B on each rule check" width="560"></p>
+![Pass rates of the base model and Aushadhi 4B on each rule check](docs/images/results.svg)
 
 | Per language (explanation passes all checks) | Base | Aushadhi 4B |
 |---|---|---|
@@ -77,7 +77,7 @@ tap away. It can also show an English answer beside Kannada and Hindi ones.
 
 ## How it was built
 
-<p align="center"><img src="docs/images/pipeline.svg" alt="From medicine labels to the released model and its tests" width="560"></p>
+![From medicine labels to the released model and its tests](docs/images/pipeline.svg)
 
 **1. Labels.** The medicine names come from India's National List of Essential Medicines 2022. They were matched
 to public-domain US FDA labels from openFDA (paracetamol to acetaminophen, salbutamol to albuterol, and so on).
@@ -122,7 +122,7 @@ chosen on the dev set, not the test set, and both test runs are reported.
 
 ## How it was tested
 
-<p align="center"><img src="docs/images/evaluation.svg" alt="How the base model and Aushadhi 4B were compared" width="560"></p>
+![How the base model and Aushadhi 4B were compared](docs/images/evaluation.svg)
 
 The base model was given a fair comparison: the same rules, in the system prompt. The trained model gets the same rules
 at the start of the user turn, which is how AutoScientist trained it. Frozen files, hashes and the commands to
@@ -133,7 +133,7 @@ were guesses.
 
 ## The Android app
 
-<p align="center"><img src="docs/images/phone_app.svg" alt="What happens on the phone, from label to checked answer" width="560"></p>
+![What happens on the phone, from label to checked answer](docs/images/phone_app.svg)
 
 The app was written for this project on top of the official llama.cpp Android example (same build, b12843, as the
 evaluation):

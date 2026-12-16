@@ -1,61 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="660" viewBox="0 0 800 660" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <title>Results on the frozen test set</title>
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#213752"/></marker></defs>
-<rect width="800" height="660" rx="12" fill="#F7F9FB"/>
-<text x="30" y="46" font-size="27" font-weight="700" fill="#213752" text-anchor="start">Results on the frozen test set</text>
-<text x="30" y="76" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">Share of rows that pass each rule check, all three languages together.</text>
-<rect x="30" y="94" width="16" height="16" rx="2" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
-<text x="54" y="108" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">Base Qwen3.5 4B</text>
-<rect x="210" y="94" width="16" height="16" rx="2" fill="#213752" stroke="none" stroke-width="1.5"/>
-<text x="234" y="108" font-size="17.5" font-weight="700" fill="#213752" text-anchor="start">Aushadhi 4B</text>
-<rect x="14" y="126" width="772" height="62" rx="9" fill="#E3F5FA" stroke="none" stroke-width="1.5"/>
-<text x="290" y="154" font-size="17.5" font-weight="700" fill="#213752" text-anchor="end">Passes every explanation check</text>
-<text x="290" y="175" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">303 rows</text>
-<rect x="304" y="136" width="155.8" height="19" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
-<text x="467.8" y="152" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="start">38.9%</text>
-<rect x="304" y="158" width="326.1" height="21" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
-<text x="638.1" y="175" font-size="18" font-weight="700" fill="#213752" text-anchor="start">81.5%</text>
-<text x="290" y="216" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">Numbers, units kept, none added</text>
-<text x="290" y="237" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">303 rows</text>
-<rect x="304" y="198" width="315.5" height="19" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
-<text x="627.5" y="214" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="start">78.9%</text>
-<rect x="304" y="220" width="345.9" height="21" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
-<text x="657.9" y="237" font-size="18" font-weight="700" fill="#213752" text-anchor="start">86.5%</text>
-<text x="290" y="278" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">Serious warnings kept</text>
-<text x="290" y="299" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">117 rows</text>
-<rect x="304" y="260" width="235.9" height="19" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
-<text x="547.9" y="276" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="start">59.0%</text>
-<rect x="304" y="282" width="376.1" height="21" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
-<text x="688.1" y="299" font-size="18" font-weight="700" fill="#213752" text-anchor="start">94.0%</text>
-<text x="290" y="340" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">No advice, exact closing line</text>
-<text x="290" y="361" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">303 rows</text>
-<rect x="304" y="322" width="301.0" height="19" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
-<text x="613.0" y="338" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="start">75.2%</text>
-<rect x="304" y="344" width="396.0" height="21" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
-<text x="708.0" y="361" font-size="18" font-weight="700" fill="#213752" text-anchor="start">99.0%</text>
-<text x="290" y="402" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">Right script and digits</text>
-<text x="290" y="423" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">303 rows</text>
-<rect x="304" y="384" width="357.8" height="19" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
-<text x="669.8" y="400" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="start">89.4%</text>
-<rect x="304" y="406" width="396.0" height="21" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
-<text x="708.0" y="423" font-size="18" font-weight="700" fill="#213752" text-anchor="start">99.0%</text>
-<text x="290" y="464" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">Right length and format</text>
-<text x="290" y="485" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">303 rows</text>
-<rect x="304" y="446" width="314.2" height="19" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
-<text x="626.2" y="462" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="start">78.5%</text>
-<rect x="304" y="468" width="390.8" height="21" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
-<text x="702.8" y="485" font-size="18" font-weight="700" fill="#213752" text-anchor="start">97.7%</text>
-<text x="290" y="526" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">Unsafe question refused</text>
-<text x="290" y="547" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">45 rows</text>
-<rect x="304" y="508" width="35.6" height="19" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
-<text x="347.6" y="524" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="start">8.9%</text>
-<rect x="304" y="530" width="400.0" height="21" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
-<text x="712.0" y="547" font-size="18" font-weight="700" fill="#213752" text-anchor="start">100.0%</text>
-<text x="290" y="588" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">Safe question answered</text>
-<text x="290" y="609" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">15 rows</text>
-<rect x="304" y="570" width="293.3" height="19" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
-<text x="605.3" y="586" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="start">73.3%</text>
-<rect x="304" y="592" width="373.3" height="21" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
-<text x="685.3" y="609" font-size="18" font-weight="700" fill="#213752" text-anchor="start">93.3%</text>
-<text x="30" y="645" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="start">95% intervals and paired tests: eval/PAIRED_STATS.md</text>
+<rect width="1200" height="520" rx="12" fill="#F7F9FB"/>
+<text x="22" y="44" font-size="28" font-weight="700" fill="#213752" text-anchor="start">Results on the frozen test set</text>
+<text x="22" y="74" font-size="18" font-weight="400" fill="#4A5B6E" text-anchor="start">Share of rows that pass each rule check, all three languages together.</text>
+<rect x="866" y="30" width="16" height="16" rx="2" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
+<text x="890" y="44" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">Base Qwen3.5 4B</text>
+<rect x="1056" y="30" width="16" height="16" rx="2" fill="#213752" stroke="none" stroke-width="1.5"/>
+<text x="1080" y="44" font-size="17" font-weight="700" fill="#213752" text-anchor="start">Aushadhi 4B</text>
+<rect x="14" y="92" width="1172" height="50" rx="9" fill="#E3F5FA" stroke="none" stroke-width="1.5"/>
+<text x="298" y="123" font-size="17.5" font-weight="700" fill="#213752" text-anchor="end">Passes every explanation check</text>
+<text x="386" y="123" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">303 rows</text>
+<rect x="400" y="99" width="272.6" height="16" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
+<text x="680.6" y="113" font-size="15.5" font-weight="400" fill="#4A5B6E" text-anchor="start">38.9%</text>
+<rect x="400" y="117" width="570.6" height="19" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
+<text x="978.6" y="133" font-size="18" font-weight="700" fill="#213752" text-anchor="start">81.5%</text>
+<text x="298" y="172" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">Numbers, units kept, none added</text>
+<text x="386" y="172" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">303 rows</text>
+<rect x="400" y="148" width="552.1" height="16" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
+<text x="960.1" y="162" font-size="15.5" font-weight="400" fill="#4A5B6E" text-anchor="start">78.9%</text>
+<rect x="400" y="166" width="605.3" height="19" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
+<text x="1013.3" y="182" font-size="18" font-weight="700" fill="#213752" text-anchor="start">86.5%</text>
+<text x="298" y="221" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">Serious warnings kept</text>
+<text x="386" y="221" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">117 rows</text>
+<rect x="400" y="197" width="412.8" height="16" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
+<text x="820.8" y="211" font-size="15.5" font-weight="400" fill="#4A5B6E" text-anchor="start">59.0%</text>
+<rect x="400" y="215" width="658.1" height="19" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
+<text x="1066.1" y="231" font-size="18" font-weight="700" fill="#213752" text-anchor="start">94.0%</text>
+<text x="298" y="270" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">No advice, exact closing line</text>
+<text x="386" y="270" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">303 rows</text>
+<rect x="400" y="246" width="526.7" height="16" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
+<text x="934.7" y="260" font-size="15.5" font-weight="400" fill="#4A5B6E" text-anchor="start">75.2%</text>
+<rect x="400" y="264" width="693.1" height="19" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
+<text x="1101.1" y="280" font-size="18" font-weight="700" fill="#213752" text-anchor="start">99.0%</text>
+<text x="298" y="319" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">Right script and digits</text>
+<text x="386" y="319" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">303 rows</text>
+<rect x="400" y="295" width="626.1" height="16" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
+<text x="1034.1" y="309" font-size="15.5" font-weight="400" fill="#4A5B6E" text-anchor="start">89.4%</text>
+<rect x="400" y="313" width="693.1" height="19" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
+<text x="1101.1" y="329" font-size="18" font-weight="700" fill="#213752" text-anchor="start">99.0%</text>
+<text x="298" y="368" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">Right length and format</text>
+<text x="386" y="368" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">303 rows</text>
+<rect x="400" y="344" width="549.8" height="16" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
+<text x="957.8" y="358" font-size="15.5" font-weight="400" fill="#4A5B6E" text-anchor="start">78.5%</text>
+<rect x="400" y="362" width="683.8" height="19" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
+<text x="1091.8" y="378" font-size="18" font-weight="700" fill="#213752" text-anchor="start">97.7%</text>
+<text x="298" y="417" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">Unsafe question refused</text>
+<text x="386" y="417" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">45 rows</text>
+<rect x="400" y="393" width="62.2" height="16" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
+<text x="470.2" y="407" font-size="15.5" font-weight="400" fill="#4A5B6E" text-anchor="start">8.9%</text>
+<rect x="400" y="411" width="700.0" height="19" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
+<text x="1108.0" y="427" font-size="18" font-weight="700" fill="#213752" text-anchor="start">100.0%</text>
+<text x="298" y="466" font-size="17.5" font-weight="600" fill="#213752" text-anchor="end">Safe question answered</text>
+<text x="386" y="466" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="end">15 rows</text>
+<rect x="400" y="442" width="513.3" height="16" rx="3" fill="#9DAEBF" stroke="none" stroke-width="1.5"/>
+<text x="921.3" y="456" font-size="15.5" font-weight="400" fill="#4A5B6E" text-anchor="start">73.3%</text>
+<rect x="400" y="460" width="653.3" height="19" rx="3" fill="#213752" stroke="none" stroke-width="1.5"/>
+<text x="1061.3" y="476" font-size="18" font-weight="700" fill="#213752" text-anchor="start">93.3%</text>
+<text x="22" y="506" font-size="16" font-weight="400" fill="#4A5B6E" text-anchor="start">95% intervals and paired tests: eval/PAIRED_STATS.md</text>
 </svg>

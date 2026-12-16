@@ -1,101 +1,104 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1066" viewBox="0 0 800 1066" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="616" viewBox="0 0 1200 616" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <title>How Aushadhi was built and tested</title>
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#213752"/></marker></defs>
-<rect width="800" height="1066" rx="12" fill="#F7F9FB"/>
-<text x="30" y="46" font-size="27" font-weight="700" fill="#213752" text-anchor="start">How Aushadhi was built and tested</text>
-<text x="30" y="76" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">White: code in this repository.  Blue: Adaption tools.  Dark: what comes out.</text>
-<rect x="14" y="100" width="772" height="186" rx="12" fill="none" stroke="#C9D2DC" stroke-width="1.5"/>
-<circle cx="44" cy="125" r="13" fill="#213752"/>
-<text x="44" y="131" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
-<text x="67" y="132" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Prepare the labels</text>
-<rect x="30" y="146" width="228" height="88" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="44" y="175" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Medicine names</text>
-<text x="44" y="200" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">India's essential</text>
-<text x="44" y="223" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">medicines list, 2022</text>
-<rect x="286" y="146" width="228" height="88" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="300" y="175" font-size="19" font-weight="700" fill="#213752" text-anchor="start">US FDA labels</text>
-<text x="300" y="200" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">204 medicines,</text>
-<text x="300" y="223" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">through openFDA</text>
-<rect x="542" y="146" width="228" height="88" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="556" y="175" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Clean and split</text>
-<text x="556" y="200" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">4,740 sections, facts</text>
-<text x="556" y="223" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">pulled out by code</text>
-<polyline points="258,190.0 283,190.0" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<polyline points="514,190.0 539,190.0" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<text x="30" y="264" font-size="17.5" font-weight="600" fill="#213752" text-anchor="start">13 test medicines were frozen here, before any training example was written.</text>
-<g transform="translate(0 36)">
-<polyline points="400,250 400,275" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<rect x="14" y="278" width="772" height="254" rx="12" fill="none" stroke="#C9D2DC" stroke-width="1.5"/>
-<circle cx="44" cy="303" r="13" fill="#213752"/>
-<text x="44" y="309" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
-<text x="67" y="310" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Write and filter the examples</text>
-<rect x="30" y="324" width="484" height="88" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
-<text x="44" y="353" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Improve Data Quality</text>
-<text x="44" y="378" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">Explanations in English, Kannada and Hindi,</text>
-<text x="44" y="401" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">with one Blueprint per language</text>
-<rect x="30" y="428" width="228" height="88" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
-<text x="44" y="457" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Invent a Dataset</text>
-<text x="44" y="482" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">patient questions,</text>
-<text x="44" y="505" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">safe and unsafe</text>
-<rect x="286" y="428" width="228" height="88" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
-<text x="300" y="457" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Expand (Localize)</text>
-<text x="300" y="482" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">adds Kannada and</text>
-<text x="300" y="505" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">Hindi questions</text>
-<rect x="542" y="324" width="228" height="192" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="556" y="353" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Rule checkers</text>
-<text x="556" y="378" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">Reject examples with</text>
-<text x="556" y="401" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">missing facts, lost</text>
-<text x="556" y="424" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">warnings, advice or</text>
-<text x="556" y="447" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">the wrong script</text>
-<polyline points="258,472 283,472" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<polyline points="514,368 539,368" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<polyline points="514,472 539,472" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<polyline points="656,516 656,555" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<rect x="14" y="558" width="772" height="124" rx="9" fill="#213752" stroke="none" stroke-width="1.5"/>
-<text x="34" y="611" font-size="46" font-weight="700" fill="#FFFFFF" text-anchor="start">4,235</text>
-<text x="162" y="594" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start">curated examples</text>
-<text x="162" y="618" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">4,011 training, 224 validation</text>
-<text x="34" y="660" font-size="19" font-weight="700" fill="#90D8EC" text-anchor="start">English 1,440</text>
-<text x="186" y="660" font-size="19" font-weight="700" fill="#90D8EC" text-anchor="start">Kannada 1,440</text>
-<text x="350" y="660" font-size="19" font-weight="700" fill="#90D8EC" text-anchor="start">Hindi 1,355</text>
-<rect x="542" y="576" width="228" height="88" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
-<text x="556" y="605" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Visualize</text>
-<text x="556" y="630" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">checks the languages,</text>
-<text x="556" y="653" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">lengths and sections</text>
-<polyline points="400,682 400,707" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<rect x="14" y="710" width="772" height="150" rx="12" fill="none" stroke="#C9D2DC" stroke-width="1.5"/>
-<circle cx="44" cy="735" r="13" fill="#213752"/>
-<text x="44" y="741" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
-<text x="67" y="742" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Train and package</text>
-<rect x="30" y="756" width="228" height="88" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
-<text x="44" y="785" font-size="19" font-weight="700" fill="#213752" text-anchor="start">AutoScientist</text>
-<text x="44" y="810" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">LoRA on Qwen3.5 4B,</text>
-<text x="44" y="833" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">rank 32, 3 epochs</text>
-<rect x="286" y="756" width="228" height="88" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="300" y="785" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Merge, quantize</text>
-<text x="300" y="810" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">llama.cpp Q4_K_M,</text>
-<text x="300" y="833" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">2.74 GB file</text>
-<rect x="542" y="756" width="228" height="88" rx="9" fill="#213752" stroke="#213752" stroke-width="1.5"/>
-<text x="556" y="785" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start">Aushadhi 4B</text>
-<text x="556" y="810" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">runs offline in</text>
-<text x="556" y="833" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">the Android app</text>
-<polyline points="258,800.0 283,800.0" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<polyline points="514,800.0 539,800.0" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<polyline points="400,860 400,885" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<rect x="14" y="888" width="772" height="128" rx="12" fill="none" stroke="#C9D2DC" stroke-width="1.5"/>
-<circle cx="44" cy="913" r="13" fill="#213752"/>
-<text x="44" y="919" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
-<text x="67" y="920" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Test against the base model</text>
-<rect x="286" y="934" width="228" height="66" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="300" y="963" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Frozen test set</text>
-<text x="300" y="988" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">363 rows, 13 medicines</text>
-<rect x="30" y="934" width="228" height="66" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="44" y="963" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Rule checkers</text>
-<text x="44" y="988" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">every row, by code</text>
-<rect x="542" y="934" width="228" height="66" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
-<text x="556" y="963" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Blind AI judge</text>
-<text x="556" y="988" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">150 pairs</text>
-<polyline points="286,967 261,967" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<polyline points="514,967 539,967" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-</g>
+<rect width="1200" height="616" rx="12" fill="#F7F9FB"/>
+<text x="22" y="44" font-size="28" font-weight="700" fill="#213752" text-anchor="start">How Aushadhi was built and tested</text>
+<text x="22" y="74" font-size="18" font-weight="400" fill="#4A5B6E" text-anchor="start">White: code in this repository.  Blue: Adaption tools.  Dark: what comes out.</text>
+<rect x="14" y="96" width="232" height="352" rx="12" fill="none" stroke="#C9D2DC" stroke-width="1.5"/>
+<circle cx="41" cy="119" r="12" fill="#213752"/>
+<text x="41" y="125" font-size="15.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="61" y="125" font-size="18" font-weight="700" fill="#213752" text-anchor="start">Prepare the labels</text>
+<rect x="28" y="138" width="204" height="84" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="42" y="166" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Medicine names</text>
+<text x="42" y="189" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">India's essential</text>
+<text x="42" y="211" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">medicines list, 2022</text>
+<rect x="28" y="244" width="204" height="84" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="42" y="272" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">US FDA labels</text>
+<text x="42" y="295" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">204 medicines,</text>
+<text x="42" y="317" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">through openFDA</text>
+<rect x="28" y="350" width="204" height="84" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="42" y="378" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Clean and split</text>
+<text x="42" y="401" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">4,740 sections, facts</text>
+<text x="42" y="423" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">pulled out by code</text>
+<polyline points="246,272 267,272" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="270" y="96" width="448" height="352" rx="12" fill="none" stroke="#C9D2DC" stroke-width="1.5"/>
+<circle cx="297" cy="119" r="12" fill="#213752"/>
+<text x="297" y="125" font-size="15.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="317" y="125" font-size="18" font-weight="700" fill="#213752" text-anchor="start">Write and filter the examples</text>
+<rect x="284" y="138" width="236" height="84" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
+<text x="298" y="166" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Improve Data Quality</text>
+<text x="298" y="189" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">explanations, with one</text>
+<text x="298" y="211" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">Blueprint per language</text>
+<rect x="284" y="244" width="236" height="84" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
+<text x="298" y="272" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Invent a Dataset</text>
+<text x="298" y="295" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">patient questions,</text>
+<text x="298" y="317" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">safe and unsafe</text>
+<rect x="284" y="350" width="236" height="84" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
+<text x="298" y="378" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Expand (Localize)</text>
+<text x="298" y="401" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">adds Kannada and</text>
+<text x="298" y="423" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">Hindi questions</text>
+<rect x="548" y="138" width="156" height="296" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="562" y="166" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Rule checkers</text>
+<text x="562" y="189" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">reject examples</text>
+<text x="562" y="211" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">with missing</text>
+<text x="562" y="233" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">facts, lost</text>
+<text x="562" y="255" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">warnings, advice</text>
+<text x="562" y="277" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">or wrong script</text>
+<polyline points="130,222 130,241" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="130,328 130,347" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="402,328 402,347" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="520,180 545,180" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="520,392 545,392" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="718,272 739,272" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="742" y="96" width="214" height="352" rx="12" fill="#213752" stroke="none" stroke-width="1.5"/>
+<text x="760" y="150" font-size="48" font-weight="700" fill="#FFFFFF" text-anchor="start">4,235</text>
+<text x="760" y="180" font-size="20" font-weight="700" fill="#FFFFFF" text-anchor="start">curated examples</text>
+<text x="760" y="206" font-size="17" font-weight="400" fill="#D6E6F0" text-anchor="start">4,011 training,</text>
+<text x="760" y="228" font-size="17" font-weight="400" fill="#D6E6F0" text-anchor="start">224 validation</text>
+<text x="760" y="264" font-size="18" font-weight="700" fill="#90D8EC" text-anchor="start">English</text>
+<text x="938" y="264" font-size="18" font-weight="700" fill="#90D8EC" text-anchor="end">1,440</text>
+<text x="760" y="290" font-size="18" font-weight="700" fill="#90D8EC" text-anchor="start">Kannada</text>
+<text x="938" y="290" font-size="18" font-weight="700" fill="#90D8EC" text-anchor="end">1,440</text>
+<text x="760" y="316" font-size="18" font-weight="700" fill="#90D8EC" text-anchor="start">Hindi</text>
+<text x="938" y="316" font-size="18" font-weight="700" fill="#90D8EC" text-anchor="end">1,355</text>
+<rect x="754" y="350" width="190" height="84" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
+<text x="768" y="378" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Visualize</text>
+<text x="768" y="401" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">checks languages,</text>
+<text x="768" y="423" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">lengths, sections</text>
+<polyline points="956,272 977,272" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="980" y="96" width="206" height="352" rx="12" fill="none" stroke="#C9D2DC" stroke-width="1.5"/>
+<circle cx="1007" cy="119" r="12" fill="#213752"/>
+<text x="1007" y="125" font-size="15.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="1027" y="125" font-size="18" font-weight="700" fill="#213752" text-anchor="start">Train, package</text>
+<rect x="992" y="138" width="182" height="84" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
+<text x="1006" y="166" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">AutoScientist</text>
+<text x="1006" y="189" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">LoRA on Qwen3.5 4B</text>
+<text x="1006" y="211" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">rank 32, 3 epochs</text>
+<rect x="992" y="244" width="182" height="84" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="1006" y="272" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Merge, quantize</text>
+<text x="1006" y="295" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">llama.cpp Q4_K_M,</text>
+<text x="1006" y="317" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">2.74 GB file</text>
+<rect x="992" y="350" width="182" height="84" rx="9" fill="#213752" stroke="#213752" stroke-width="1.5"/>
+<text x="1006" y="378" font-size="18.5" font-weight="700" fill="#FFFFFF" text-anchor="start">Aushadhi 4B</text>
+<text x="1006" y="401" font-size="17" font-weight="400" fill="#D6E6F0" text-anchor="start">runs offline in</text>
+<text x="1006" y="423" font-size="17" font-weight="400" fill="#D6E6F0" text-anchor="start">the Android app</text>
+<polyline points="1083,222 1083,241" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="1083,328 1083,347" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="130,448 130,469" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="1083,448 1083,469" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="14" y="472" width="1172" height="130" rx="12" fill="none" stroke="#C9D2DC" stroke-width="1.5"/>
+<circle cx="41" cy="495" r="12" fill="#213752"/>
+<text x="41" y="501" font-size="15.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="61" y="501" font-size="18" font-weight="700" fill="#213752" text-anchor="start">Test against the base model</text>
+<rect x="28" y="518" width="390" height="68" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="42" y="546" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Frozen test set</text>
+<text x="42" y="569" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">13 medicines, frozen before any training data</text>
+<rect x="446" y="518" width="300" height="68" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="460" y="546" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Base model and Aushadhi 4B</text>
+<text x="460" y="569" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">answer the same 363 rows</text>
+<rect x="774" y="518" width="398" height="68" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
+<text x="788" y="546" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Rule checkers and a blind AI judge</text>
+<text x="788" y="569" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">the judge runs on Adaption, 150 pairs</text>
+<polyline points="418,552 443,552" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="746,552 771,552" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
 </svg>

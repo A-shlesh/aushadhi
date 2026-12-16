@@ -1,55 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="668" viewBox="0 0 800 668" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="474" viewBox="0 0 1200 474" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <title>What happens on the phone</title>
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#213752"/></marker></defs>
-<rect width="800" height="668" rx="12" fill="#F7F9FB"/>
-<text x="30" y="46" font-size="27" font-weight="700" fill="#213752" text-anchor="start">What happens on the phone</text>
-<text x="30" y="76" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">No internet permission: the label, question and answer stay on the phone.</text>
-<rect x="30" y="104" width="228" height="68" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="44" y="133" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Browse</text>
-<text x="44" y="158" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">pick from 204 medicines</text>
-<polyline points="144.0,172 144.0,190" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round"/>
-<rect x="286" y="104" width="228" height="68" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="300" y="133" font-size="19" font-weight="700" fill="#213752" text-anchor="start">My label</text>
-<text x="300" y="158" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">paste the label text</text>
-<polyline points="400.0,172 400.0,190" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round"/>
-<rect x="542" y="104" width="228" height="68" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="556" y="133" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Scan</text>
-<text x="556" y="158" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">you check the text first</text>
-<polyline points="656.0,172 656.0,190" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round"/>
-<polyline points="656,190 144,190 144,213" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<rect x="30" y="216" width="228" height="88" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="44" y="245" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Build the prompt</text>
-<text x="44" y="270" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">fixed rules, label and</text>
-<text x="44" y="293" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">question together</text>
-<rect x="286" y="216" width="228" height="88" rx="9" fill="#213752" stroke="#213752" stroke-width="1.5"/>
-<text x="300" y="245" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start">Aushadhi 4B</text>
-<text x="300" y="270" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">runs on the phone's</text>
-<text x="300" y="293" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">CPU with llama.cpp</text>
-<rect x="542" y="216" width="228" height="88" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
-<text x="556" y="245" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Check the answer</text>
-<text x="556" y="270" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">closing line, script</text>
-<text x="556" y="293" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">and numbers</text>
-<polyline points="258,260 283,260" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<polyline points="514,260 539,260" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<rect x="30" y="350" width="356" height="92" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
-<text x="44" y="379" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Pass: show the answer</text>
-<text x="44" y="404" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">The original label is one tap away,</text>
-<text x="44" y="427" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">with a not-medical-advice note.</text>
-<rect x="414" y="350" width="356" height="92" rx="9" fill="#FBF1DC" stroke="#B98A2E" stroke-width="1.5"/>
-<text x="428" y="379" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Fail: hide the answer</text>
-<text x="428" y="404" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">The app says it could not verify</text>
-<text x="428" y="427" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">the answer.</text>
-<polyline points="656,304 656,347" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<polyline points="656,326 208,326 208,347" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<rect x="14" y="468" width="772" height="186" rx="9" fill="#213752" stroke="none" stroke-width="1.5"/>
-<text x="34" y="503" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start">Tested on a real phone: Samsung Galaxy S23</text>
-<text x="34" y="559" font-size="32" font-weight="700" fill="#90D8EC" text-anchor="start">8 GB</text>
-<text x="34" y="591" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">phone memory</text>
-<text x="222" y="559" font-size="32" font-weight="700" fill="#90D8EC" text-anchor="start">2.74 GB</text>
-<text x="222" y="591" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">model file</text>
-<text x="410" y="559" font-size="32" font-weight="700" fill="#90D8EC" text-anchor="start">CPU</text>
-<text x="410" y="591" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">no cloud, no server</text>
-<text x="598" y="559" font-size="32" font-weight="700" fill="#90D8EC" text-anchor="start">Offline</text>
-<text x="598" y="591" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">in airplane mode</text>
-<text x="34" y="630" font-size="17.5" font-weight="400" fill="#FFFFFF" text-anchor="start">About 3 to 3.5 tokens per second in the release app, including reading the label.</text>
+<rect width="1200" height="474" rx="12" fill="#F7F9FB"/>
+<text x="22" y="44" font-size="28" font-weight="700" fill="#213752" text-anchor="start">What happens on the phone</text>
+<text x="22" y="74" font-size="18" font-weight="400" fill="#4A5B6E" text-anchor="start">No internet permission: the label, question and answer stay on the phone.</text>
+<rect x="18" y="98" width="204" height="64" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="32" y="126" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Browse</text>
+<text x="32" y="149" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">204 medicines</text>
+<polyline points="222,130 238,130" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round"/>
+<rect x="18" y="174" width="204" height="64" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="32" y="202" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">My label</text>
+<text x="32" y="225" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">paste the label text</text>
+<polyline points="222,206 238,206" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round"/>
+<rect x="18" y="250" width="204" height="64" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="32" y="278" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Scan</text>
+<text x="32" y="301" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">you check the text</text>
+<polyline points="222,282 238,282" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="238,130 238,282" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round"/>
+<polyline points="238,206 255,206" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="258" y="150" width="204" height="112" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="272" y="178" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Build the prompt</text>
+<text x="272" y="201" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">fixed rules, label</text>
+<text x="272" y="223" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">and question, as in</text>
+<text x="272" y="245" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">training</text>
+<polyline points="462,206 495,206" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="498" y="150" width="204" height="112" rx="9" fill="#213752" stroke="#213752" stroke-width="1.5"/>
+<text x="512" y="178" font-size="18.5" font-weight="700" fill="#FFFFFF" text-anchor="start">Aushadhi 4B</text>
+<text x="512" y="201" font-size="17" font-weight="400" fill="#D6E6F0" text-anchor="start">runs on the phone's</text>
+<text x="512" y="223" font-size="17" font-weight="400" fill="#D6E6F0" text-anchor="start">CPU with llama.cpp</text>
+<polyline points="702,206 735,206" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="738" y="150" width="204" height="112" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
+<text x="752" y="178" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Check the answer</text>
+<text x="752" y="201" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">closing line, script</text>
+<text x="752" y="223" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">and numbers</text>
+<polyline points="942,206 958,206 958,146 975,146" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<polyline points="942,206 958,206 958,266 975,266" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<rect x="978" y="98" width="204" height="96" rx="9" fill="#E3F5FA" stroke="#3A8FA8" stroke-width="1.5"/>
+<text x="992" y="126" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Pass: show it</text>
+<text x="992" y="149" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">with the original</text>
+<text x="992" y="171" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">label one tap away</text>
+<rect x="978" y="218" width="204" height="96" rx="9" fill="#FBF1DC" stroke="#B98A2E" stroke-width="1.5"/>
+<text x="992" y="246" font-size="18.5" font-weight="700" fill="#213752" text-anchor="start">Fail: hide it</text>
+<text x="992" y="269" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">and say it could not</text>
+<text x="992" y="291" font-size="17" font-weight="400" fill="#4A5B6E" text-anchor="start">be verified</text>
+<rect x="14" y="342" width="1172" height="118" rx="9" fill="#213752" stroke="none" stroke-width="1.5"/>
+<text x="32" y="374" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="start">Tested on a real phone: Samsung Galaxy S23</text>
+<text x="32" y="416" font-size="29" font-weight="700" fill="#90D8EC" text-anchor="start">8 GB</text>
+<text x="32" y="443" font-size="17" font-weight="400" fill="#D6E6F0" text-anchor="start">phone memory</text>
+<text x="214" y="416" font-size="29" font-weight="700" fill="#90D8EC" text-anchor="start">2.74 GB</text>
+<text x="214" y="443" font-size="17" font-weight="400" fill="#D6E6F0" text-anchor="start">model file</text>
+<text x="408" y="416" font-size="29" font-weight="700" fill="#90D8EC" text-anchor="start">CPU</text>
+<text x="408" y="443" font-size="17" font-weight="400" fill="#D6E6F0" text-anchor="start">no cloud, no server</text>
+<text x="626" y="416" font-size="29" font-weight="700" fill="#90D8EC" text-anchor="start">Offline</text>
+<text x="626" y="443" font-size="17" font-weight="400" fill="#D6E6F0" text-anchor="start">in airplane mode</text>
+<text x="822" y="416" font-size="29" font-weight="700" fill="#90D8EC" text-anchor="start">3 to 3.5</text>
+<text x="822" y="443" font-size="17" font-weight="400" fill="#D6E6F0" text-anchor="start">tokens per second, including label reading</text>
 </svg>
