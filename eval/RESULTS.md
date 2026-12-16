@@ -170,6 +170,14 @@ From reading the judge's notes (not a formal count):
 - **Kannada and Hindi:** some are small too, like a typo, but many change a medical term. For example, copper became
   cobalt and conjunctivitis became jaundice.
 
+**Likely reasons** (our reading, not tested separately):
+
+- **English:** the model is trained to be short and plain, so it simplifies or drops details. Its answers on these rows
+  are shorter than the base model's (median 82 words against 101).
+- **Kannada and Hindi:** the rules ask for medical terms in the native script, not in English letters. A small 4B model
+  does not know many rare medical words in these languages, so it sometimes picks or builds a wrong one.
+- **Not caught by our checks:** the rule checkers test numbers, warnings, script and form, not the meaning of a word.
+
 Always check the original English label, which the app keeps one tap away.
 
 **Human sheet:** the same 150 pairs were also given to the builder as a blind sheet (`eval/preference_phase5_test.md`),

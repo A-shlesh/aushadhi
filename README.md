@@ -71,7 +71,8 @@ Full write-up, both test runs and side-by-side examples: [`eval/RESULTS.md`](eva
 The checkers look at numbers, warnings, script, the closing line and form. **They cannot tell if a sentence means the
 right thing.** The AI judge still found meaning slips in many answers from both models, mostly medical terms in
 Kannada and Hindi (counts in [`eval/RESULTS.md`](eval/RESULTS.md)). Some of these slips are small, like a typo or an
-added medicine name, but some change a medical term. Always check the original English label, which the app keeps one
+added medicine name, but some change a medical term. The likely reason: a small 4B model does not know many rare medical
+words in Kannada and Hindi, and the rules ask for them in the native script. Always check the original English label, which the app keeps one
 tap away. It can also show an English answer beside Kannada and Hindi ones.
 
 ## How I built it
