@@ -8,6 +8,7 @@ Run from the repo root:  python -I app/build_data.py  then  python app/build_sta
 import gzip
 import json
 import os
+import re
 
 import app
 from markdown_it import MarkdownIt  # installed with gradio
@@ -38,7 +39,15 @@ def main():
     assert {a["chunk_id"] for a in answers} <= shown
     about = {x: app.HOW_BUILT if x == "en" else
              "\n\n".join(app.ui(x, k) for k in ("about_work", "about_limits", "evaluation_note")) for x in LANGS}
-    data = {"strings": app.UI["strings"], "medicines": medicines, "answers": answers, "safety": md.render(app.SAFETY),
+    # This page has no star marks and shows one language at a time, so the two lines about those are dropped or reworded.
+    for old, new in ((" (marked ★)", ""), ("The English version beside it is a separate explanation, not a check of the "
+                                            "Kannada/Hindi text. ", "")):
+        pattern = r"\s+".join(re.escape(w) for w in old.split())
+        assert len(re.findall(pattern, about["en"])) == 1, old
+        about["en"] = re.sub(r"\s*" + pattern, new, about["en"])
+    strings = {k: [x.replace(" (★)", "") for x in v] for k, v in app.UI["strings"].items()
+               if k not in ("saved", "live", "separate", "unavailable", "hint", "optional", "ask_long")}
+    data = {"strings": strings, "medicines": medicines, "answers": answers, "safety": md.render(app.SAFETY),
             "notice": {x: md.render(app.SAVED_NOTICE[x]) for x in LANGS},
             "about": {x: md.render(about[x]) for x in LANGS}}
     raw = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode("utf-8")

@@ -5,79 +5,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aushadhi · ಔಷಧಿ · औषधि</title>
 <style>
-:root {color-scheme: light dark; --bg:#f7f8f6; --card:#fff; --text:#1d2420; --soft:#59635d; --line:#d5dbd6;
-  --accent:#1f6f54; --on:#fff; --info:#e3f0f4; --infoline:#2f7f98; --warn:#fbeedd; --warnline:#b45309; --link:#1a5fa8;}
-@media (prefers-color-scheme: dark) {:root {--bg:#121614; --card:#1b211e; --text:#e8ece9; --soft:#a5b0aa;
-  --line:#36403b; --accent:#62c3a0; --on:#0d1a15; --info:#17303a; --infoline:#58a9c2; --warn:#33240f;
-  --warnline:#e09a45; --link:#8fc3f5;}}
+:root {color-scheme: light; --text:#1a1a1a; --soft:#4d4d4d; --line:#d8d8d8; --accent:#0b5c6b; --warn:#7a2a08;}
 * {box-sizing:border-box}
-body {margin:0; background:var(--bg); color:var(--text); font:16px/1.6 "Noto Sans","Noto Sans Kannada",
-  "Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;}
-main {max-width:1080px; margin:0 auto; padding:20px 16px 48px;}
-h1 {font-size:1.6rem; line-height:1.35; margin:0 0 14px;}
-a {color:var(--link)}
-.box {border-left:4px solid var(--infoline); background:var(--info); padding:10px 14px; margin:12px 0; border-radius:4px;}
-.box.warn {border-color:var(--warnline); background:var(--warn);}
-.box p {margin:0 0 6px} .box p:last-child {margin:0}
-.langs {display:flex; flex-wrap:wrap; gap:8px; border:0; padding:0; margin:0;}
-.langs legend {font-size:.9rem; color:var(--soft); padding:0 0 4px;}
-.langs label {border:1px solid var(--line); background:var(--card); border-radius:6px; padding:8px 14px; cursor:pointer;}
-.langs label:has(:checked) {border-color:var(--accent); box-shadow:inset 0 0 0 1px var(--accent);}
-.layout {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:20px; margin-top:14px;}
-.controls label.f {display:block; font-size:.9rem; color:var(--soft); margin-bottom:12px;}
-select {display:block; width:100%; margin-top:4px; padding:10px; font:inherit; color:var(--text);
-  background:var(--card); border:1px solid var(--line); border-radius:6px;}
-.check {display:flex; gap:8px; align-items:center; margin:4px 0 14px;}
-button {width:100%; padding:12px; font:inherit; font-weight:600; color:var(--on); background:var(--accent); border:0;
-  border-radius:6px; cursor:pointer;}
-:focus-visible {outline:3px solid var(--infoline); outline-offset:2px;}
-.answers {display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px;}
-.panel {background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px; min-width:0;}
-.panel h2 {font-size:.9rem; font-weight:600; color:var(--soft); margin:0 0 6px;}
+body {margin:0; background:#fff; color:var(--text); font:16px/1.6 "Noto Sans","Noto Sans Kannada",
+  "Noto Sans Devanagari","Nirmala UI",system-ui,-apple-system,"Segoe UI",sans-serif;}
+main {max-width:960px; margin:0 auto; padding:24px 16px 56px;}
+a {color:var(--accent)}
+header {display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px 24px;
+  padding-bottom:16px; border-bottom:1px solid var(--line);}
+h1 {font-size:1.7rem; font-weight:600; line-height:1.3; margin:0; max-width:34em;}
+.langs {display:flex; border:0; padding:0; margin:0;}
+.langs legend {position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+.langs label {display:flex; align-items:center; min-height:44px; padding:0 14px; cursor:pointer; color:var(--soft);
+  border-bottom:2px solid transparent;}
+.langs input {position:absolute; opacity:0; width:1px; height:1px;}
+.langs label:has(:checked) {color:var(--accent); font-weight:600; border-bottom-color:var(--accent);}
+.langs label:has(:focus-visible) {outline:2px solid var(--accent); outline-offset:-2px;}
+#notice, #caution {font-size:1rem; line-height:1.6; margin:16px 0 0; max-width:65ch;}
+#notice p {margin:0 0 6px} #notice p:last-child {margin:0}
+#caution {font-weight:700; color:var(--warn);}
+.controls {display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px 16px; margin-top:24px;}
+.controls label.f {display:block; font-size:.9rem; color:var(--soft);}
+select {display:block; width:100%; min-height:44px; margin-top:4px; padding:8px; font:inherit; color:var(--text);
+  background:#fff; border:1px solid #8a8a8a; border-radius:4px;}
+.check {display:flex; gap:10px; align-items:center; min-height:44px; margin-top:4px;}
+.check input {width:20px; height:20px; accent-color:var(--accent);}
+:focus-visible {outline:2px solid var(--accent); outline-offset:2px;}
+.answers {display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:24px; margin-top:24px;}
+.panel {min-width:0;}
+.panel h2 {font-size:.9rem; font-weight:600; color:var(--soft); margin:0 0 8px;}
 .panel div {white-space:pre-wrap; overflow-wrap:anywhere;}
-.main {border-color:var(--accent)}
-#source {margin-top:16px} #source div {max-height:300px; overflow:auto; font-size:.95rem;}
-#status {margin:0 0 10px; min-height:1.6em; font-weight:600;}
-.small {color:var(--soft); font-size:.9rem;}
-details {margin-top:24px; background:var(--card); border:1px solid var(--line); border-radius:8px; padding:12px 14px;}
-summary {cursor:pointer; font-weight:600;}
+#ours div, #base div {font-size:1.15rem; line-height:1.7; max-width:65ch;}
+#ours div:lang(kn), #base div:lang(kn), #ours div:lang(hi), #base div:lang(hi) {line-height:1.9;}
+#status {margin:16px 0 0; min-height:1.6em; font-size:.9rem; color:var(--soft);}
+#source {margin-top:24px; padding-top:16px; border-top:1px solid var(--line); color:var(--soft);}
+#source div {font-size:.95rem; line-height:1.6; max-height:300px; overflow:auto; max-width:75ch;}
+details {margin-top:32px; border-top:1px solid var(--line); padding-top:12px;}
+summary {cursor:pointer; font-weight:600; min-height:44px; display:flex; align-items:center;}
 #about {overflow-x:auto}
-table {border-collapse:collapse; font-size:.9rem; min-width:620px;} th,td {border:1px solid var(--line); padding:6px 8px; text-align:left;}
+table {border-collapse:collapse; font-size:.9rem; min-width:620px;}
+th,td {border-bottom:1px solid var(--line); padding:6px 8px; text-align:left;}
 [hidden] {display:none !important}
-@media (max-width:760px) {.layout {grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px) {.controls, .answers {grid-template-columns:minmax(0,1fr)} h1 {font-size:1.45rem}
+  .langs label {padding:0 12px}}
 </style>
 </head>
 <body>
 <main>
+<header>
 <h1 id="title">Aushadhi</h1>
 <fieldset class="langs"><legend>Language · ಭಾಷೆ · भाषा</legend>
 <label><input type="radio" name="lang" value="en" checked> English</label>
 <label><input type="radio" name="lang" value="kn"> ಕನ್ನಡ</label>
 <label><input type="radio" name="lang" value="hi"> हिन्दी</label></fieldset>
-<div class="box" id="notice"><p><strong>Saved model output.</strong></p></div>
-<div class="box warn" id="caution"></div>
-<p class="small" id="mode"></p>
-<div class="layout">
+</header>
+<div id="notice"><p><strong>Saved model output.</strong></p></div>
+<div id="caution"></div>
 <div class="controls">
 <label class="f"><span id="l-med"></span><select id="med"></select></label>
 <label class="f"><span id="l-sec"></span><select id="sec"></select></label>
 <label class="f" id="f-part"><span id="l-part"></span><select id="part"></select></label>
 <label class="f" id="f-q"><span id="l-q"></span><select id="q"></select></label>
+</div>
 <label class="check"><input type="checkbox" id="compare"> <span id="l-compare"></span></label>
-<button id="go" type="button"></button>
-<section class="panel" id="source"><h2></h2><div></div></section>
-</div>
-<div>
-<p id="status" role="status">Loading the saved answers…</p>
 <div class="answers">
-<section class="panel main" id="ours"><h2></h2><div></div></section>
-<section class="panel" id="ours-en" hidden><h2></h2><div lang="en"></div></section>
+<section class="panel" id="ours"><h2></h2><div></div></section>
 <section class="panel" id="base" hidden><h2></h2><div></div></section>
-<section class="panel" id="base-en" hidden><h2></h2><div lang="en"></div></section>
 </div>
-<p class="small" id="separate" hidden></p>
-</div>
-</div>
+<p id="status" role="status">Loading the saved answers…</p>
+<section class="panel" id="source"><h2></h2><div></div></section>
 <details><summary>Aushadhi · 4B</summary><div id="about"></div></details>
 </main>
 <script>
@@ -87,7 +83,6 @@ let D, lang = "en";
 const t = key => D.strings[key][LANGS.indexOf(lang)];
 const med = () => D.medicines.find(m => m.id === $("med").value);
 const passage = () => med().passages.find(p => p.id === $("part").value);
-const star = p => p.prepared ? "" : " ★";
 function fill(el, options, keep) {
   el.replaceChildren(...options.map(([label, value]) => new Option(label, value)));
   if (options.some(o => o[1] === keep)) el.value = keep;
@@ -97,27 +92,20 @@ function panel(id, title, text) {
   $(id).querySelector("h2").textContent = title;
   $(id).querySelector("div").textContent = text ?? "";
 }
-function clear() {
-  const p = passage();
-  panel("ours", t("explanation") + (p.prepared ? "" : " · Aushadhi 4B"), "");
-  for (const id of ["ours-en", "base", "base-en"]) panel(id, "", null);
-  $("separate").hidden = true;
-  $("status").textContent = "";
-}
 function pickPart(keep) {
   const rows = med().passages.filter(p => p.section === $("sec").value);
-  fill($("part"), rows.map(p => [`${t("part")} ${p.part}/${p.parts}${star(p)} · ${p.text.slice(0, 52)}…`, p.id]), keep);
+  fill($("part"), rows.map(p => [`${t("part")} ${p.part}/${p.parts} · ${p.text.slice(0, 52)}…`, p.id]), keep);
   $("f-part").hidden = rows.length < 2;
   const p = passage();
   const qs = D.answers.filter(a => a.chunk_id === p.id && a.lang === lang && a.question).map(a => [a.question, a.question]);
   fill($("q"), [[t("blank"), ""], ...qs]);
   $("f-q").hidden = !qs.length;
   panel("source", t("us_excerpt"), p.text);
-  clear();
+  explain();
 }
 function pickSection(keep, part) {
   const seen = new Map();
-  for (const p of med().passages) if (!seen.has(p.section)) seen.set(p.section, t("section_" + p.section) + star(p));
+  for (const p of med().passages) if (!seen.has(p.section)) seen.set(p.section, t("section_" + p.section));
   fill($("sec"), [...seen].map(([k, label]) => [label, k]), keep);
   pickPart(part);
 }
@@ -129,33 +117,30 @@ function show(first) {
   $("caution").textContent = t("caution") + " " + t("us_note");
   $("about").innerHTML = (lang === "en" ? D.safety : "") + D.about[lang];
   document.querySelectorAll("#notice a, #about a").forEach(a => {a.target = "_blank"; a.rel = "noopener";});
-  $("mode").textContent = t("saved");
   for (const [id, key] of [["l-med", "medicine"], ["l-sec", "choose_section"], ["l-part", "which_part"],
-    ["l-q", "example"], ["l-compare", "compare"], ["go", "explain"], ["separate", "separate"]]) $(id).textContent = t(key);
-  fill($("med"), D.medicines.map(m => [m.name + (lang !== "en" && m.native ? " · " + m.native[lang === "kn" ? 0 : 1] : "")
-    + (m.test ? " ★" : ""), m.id]), now.med);
+    ["l-q", "example"]]) $(id).textContent = t(key);
+  $("l-compare").textContent = t("compare").replace(" (★)", "");
+  fill($("med"), D.medicines.map(m => [m.name + (lang !== "en" && m.native ? " · " + m.native[lang === "kn" ? 0 : 1] : ""), m.id]), now.med);
   pickSection(now.sec, now.part);
 }
 function explain() {
-  const p = passage(), question = $("q").value, compare = $("compare").checked, other = lang !== "en";
-  clear();
+  const p = passage(), question = $("q").value, compare = $("compare").checked;
+  panel("base", "", null);
+  $("status").textContent = "";
   if (p.prepared) {
     panel("ours", t("explanation"), p.prepared[lang]);
-    if (other) panel("ours-en", "English", p.prepared.en);
     $("status").textContent = t("prepared") + " · " + t("prepared_note");
     return;
   }
+  panel("ours", t("explanation") + " · Aushadhi 4B", "");
   const a = D.answers.find(x => x.chunk_id === p.id && x.lang === lang && (x.question || "").trim() === question.trim());
   if (!a) {$("status").textContent = t("unavailable"); return;}
-  const en = other ? D.answers.find(x => x.id === a.id.replace(/\.[^.]+$/, ".en")) : null;
   let status = t("mode");
   if (!a.ours_pass) status += " · " + t("failed");
   if (compare && !a.base_pass) status += " · " + t("base") + " — " + t("failed");
   $("status").textContent = status;
   panel("ours", t("explanation") + " · Aushadhi 4B", a.ours);
-  if (en) {panel("ours-en", "English · Aushadhi 4B", en.ours); $("separate").hidden = false;}
   if (compare) panel("base", t("base") + " · Qwen3.5 4B", a.base);
-  if (compare && en) panel("base-en", t("base") + " · English", en.base);
 }
 async function load() {  // the server does not compress files, so a gzip copy is used when the browser can open it
   if (window.DecompressionStream) {
@@ -174,12 +159,8 @@ load().then(d => {
   $("med").addEventListener("change", () => pickSection());
   $("sec").addEventListener("change", () => pickPart());
   $("part").addEventListener("change", () => pickPart($("part").value));
-  $("q").addEventListener("change", clear);
-  $("compare").addEventListener("change", clear);
-  $("go").addEventListener("click", () => {
-    explain();
-    if (innerWidth <= 760) $("status").scrollIntoView();  // one column: the answer is below the button
-  });
+  $("q").addEventListener("change", explain);
+  $("compare").addEventListener("change", explain);
   lang = document.querySelector("[name=lang]:checked").value;
   show(true);
 }).catch(() => {$("status").textContent = "The saved answers could not be loaded. Please reload the page.";});
