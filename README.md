@@ -2,6 +2,9 @@
 
 **A 4B model that explains the official label of a medicine in plain English, Kannada or Hindi, on an Android phone, with no internet.**
 
+Aushadhi is for people who can't read medicine labels in English, or who don't always have internet access. They can
+read what the label says in Kannada or Hindi, or in simpler English, right on their phone, even offline.
+
 Built for the Adaptive Intelligence Challenge by Adaption (December 2026).
 
 | | |

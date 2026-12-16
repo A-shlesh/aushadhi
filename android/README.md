@@ -3,6 +3,9 @@
 The offline app for [Aushadhi 4B](../README.md). It runs the model on the phone's CPU with llama.cpp (build b12843,
 the same build used for the evaluation). It has **no internet permission**.
 
+It is for people who can't read medicine labels in English, or who don't always have internet access. They can read
+what the label says in Kannada or Hindi, or in simpler English, right on their phone.
+
 ## What it does
 
 - **Browse:** 204 medicines, A to Z, searchable. Pick a section (uses, dosage, warnings, ...) and a language.

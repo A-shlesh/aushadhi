@@ -35,6 +35,8 @@ The data used to fine-tune [Aushadhi 4B](https://huggingface.co/ashlesh-shetty/a
 plain-language explanation out, in English, Kannada or Hindi. About 15% of rows are patient questions: unsafe ones
 get a fixed refusal, label-only ones get an answer from the label.
 
+The model trained on it is for people who can't read medicine labels in English, or who don't always have internet access.
+
 **Code and every script that built this:** [GitHub](https://github.com/A-shlesh/aushadhi)
 
 > Explanations were written with Adaption's tools and then filtered by code. They were spot-read, not clinically

@@ -23,6 +23,9 @@ A 4B model that explains **one section of an official medicine label** in plain 
 offline on an Android phone. It only restates the label: no personal advice, no dose changes, and every answer ends
 with "ask your doctor or pharmacist". Unsafe personal questions get a fixed, polite refusal.
 
+It is for people who can't read medicine labels in English, or who don't always have internet access. They can read
+what the label says in Kannada or Hindi, or in simpler English, right on their phone, even offline.
+
 Qwen3.5 4B, fine-tuned with a LoRA by Adaption's AutoScientist on 4,011 checked rows, merged and quantized to 4-bit
 GGUF for llama.cpp.
 

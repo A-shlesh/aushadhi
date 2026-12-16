@@ -13,7 +13,8 @@ short_description: Medicine labels explained in English, Kannada and Hindi
 # Aushadhi · ಔಷಧಿ · औषधि
 
 Official medicine labels explained in plain English, Kannada and Hindi by a 4B model that also runs offline on an
-Android phone.
+Android phone. The phone app is for people who can't read medicine labels in English, or who don't always have internet
+access.
 
 **Explains the official label only. Not medical advice.** Labels are US FDA labels; doses and brands can differ in
 India. Kannada/Hindi explanations can contain wrong medical terms: check with your doctor or pharmacist.
