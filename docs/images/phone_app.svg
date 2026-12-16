@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="632" viewBox="0 0 800 632" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="668" viewBox="0 0 800 668" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <title>What happens on the phone</title>
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#213752"/></marker></defs>
-<rect width="800" height="632" rx="12" fill="#F7F9FB"/>
+<rect width="800" height="668" rx="12" fill="#F7F9FB"/>
 <text x="30" y="46" font-size="27" font-weight="700" fill="#213752" text-anchor="start">What happens on the phone</text>
 <text x="30" y="76" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">No internet permission: the label, question and answer stay on the phone.</text>
 <rect x="30" y="104" width="228" height="68" rx="9" fill="#FFFFFF" stroke="#213752" stroke-width="1.5"/>
@@ -41,7 +41,7 @@
 <text x="428" y="427" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">the answer.</text>
 <polyline points="656,304 656,347" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
 <polyline points="656,326 208,326 208,347" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
-<rect x="14" y="468" width="772" height="150" rx="9" fill="#213752" stroke="none" stroke-width="1.5"/>
+<rect x="14" y="468" width="772" height="186" rx="9" fill="#213752" stroke="none" stroke-width="1.5"/>
 <text x="34" y="503" font-size="21" font-weight="700" fill="#FFFFFF" text-anchor="start">Tested on a real phone: Samsung Galaxy S23</text>
 <text x="34" y="559" font-size="32" font-weight="700" fill="#90D8EC" text-anchor="start">8 GB</text>
 <text x="34" y="591" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">phone memory</text>
@@ -51,4 +51,5 @@
 <text x="410" y="591" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">no cloud, no server</text>
 <text x="598" y="559" font-size="32" font-weight="700" fill="#90D8EC" text-anchor="start">Offline</text>
 <text x="598" y="591" font-size="17.5" font-weight="400" fill="#D6E6F0" text-anchor="start">in airplane mode</text>
+<text x="34" y="630" font-size="17.5" font-weight="400" fill="#FFFFFF" text-anchor="start">About 3 to 3.5 tokens per second in the release app, including reading the label.</text>
 </svg>

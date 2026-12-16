@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1030" viewBox="0 0 800 1030" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1066" viewBox="0 0 800 1066" role="img" font-family="Segoe UI, Helvetica, Arial, sans-serif">
 <title>How Aushadhi was built and tested</title>
 <defs><marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#213752"/></marker></defs>
-<rect width="800" height="1030" rx="12" fill="#F7F9FB"/>
+<rect width="800" height="1066" rx="12" fill="#F7F9FB"/>
 <text x="30" y="46" font-size="27" font-weight="700" fill="#213752" text-anchor="start">How Aushadhi was built and tested</text>
 <text x="30" y="76" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">White: code in this repository.  Blue: Adaption tools.  Dark: what comes out.</text>
-<rect x="14" y="100" width="772" height="150" rx="12" fill="none" stroke="#C9D2DC" stroke-width="1.5"/>
+<rect x="14" y="100" width="772" height="186" rx="12" fill="none" stroke="#C9D2DC" stroke-width="1.5"/>
 <circle cx="44" cy="125" r="13" fill="#213752"/>
 <text x="44" y="131" font-size="16" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
 <text x="67" y="132" font-size="19" font-weight="700" fill="#213752" text-anchor="start">Prepare the labels</text>
@@ -22,6 +22,8 @@
 <text x="556" y="223" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">pulled out by code</text>
 <polyline points="258,190.0 283,190.0" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
 <polyline points="514,190.0 539,190.0" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+<text x="30" y="264" font-size="17.5" font-weight="600" fill="#213752" text-anchor="start">13 test medicines were frozen here, before any training example was written.</text>
+<g transform="translate(0 36)">
 <polyline points="400,250 400,275" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
 <rect x="14" y="278" width="772" height="254" rx="12" fill="none" stroke="#C9D2DC" stroke-width="1.5"/>
 <circle cx="44" cy="303" r="13" fill="#213752"/>
@@ -95,4 +97,5 @@
 <text x="556" y="988" font-size="17.5" font-weight="400" fill="#4A5B6E" text-anchor="start">150 pairs</text>
 <polyline points="286,967 261,967" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
 <polyline points="514,967 539,967" fill="none" stroke="#213752" stroke-width="2" stroke-linejoin="round" marker-end="url(#head)"/>
+</g>
 </svg>

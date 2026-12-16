@@ -80,18 +80,20 @@ def load():
     for r in rows("eval/results/judge_qwen397b.jsonl"):
         pairs.setdefault(r["pair_id"], []).append(r["winner"])
     assert all(len(v) == 2 for v in pairs.values()), "every pair is judged in both orders"
-    # The base wins a pair only if both orders say so; every other pair is won or tied.
-    judge = 100 * sum(v != ["base", "base"] for v in pairs.values()) / len(pairs)
+    # A pair is won or lost only if both orders agree; every other pair is a tie.
+    won, lost = (sum(v == [side, side] for v in pairs.values()) for side in ("ours", "base"))
+    tied = len(pairs) - won - lost
+    judge = 100 * (won + tied) / len(pairs)
     test = rows("eval/test_rows.jsonl")
     train, val = rows("data/train/train.jsonl"), rows("data/train/val.jsonl")
     by_lang = {lang: sum(r["lang"] == lang for r in train + val) for lang in ("en", "kn", "hi")}
-    return dict(rate=rate, judge=judge, pairs=len(pairs), test=len(test),
+    return dict(rate=rate, judge=judge, won=won, tied=tied, lost=lost, pairs=len(pairs), test=len(test),
                 test_meds=len({r["medicine_id"] for r in test}),
                 train=len(train), val=len(val), by_lang=by_lang)
 
 
 def pipeline(d):
-    s = Svg(1030, "How Aushadhi was built and tested",
+    s = Svg(1066, "How Aushadhi was built and tested",
             "White: code in this repository.  Blue: Adaption tools.  Dark: what comes out.")
     xs, w, h = (30, 286, 542), 228, 88
 
@@ -101,10 +103,12 @@ def pipeline(d):
         for a, b in zip(xs, xs[1:]):
             s.line((a + w, y + h / 2), (b - 3, y + h / 2))
 
-    s.lane(100, 150, 1, "Prepare the labels")
+    s.lane(100, 186, 1, "Prepare the labels")
     row(146, [("Medicine names", ["India's essential", "medicines list, 2022"], CODE),
               ("US FDA labels", ["204 medicines,", "through openFDA"], CODE),
               ("Clean and split", ["4,740 sections, facts", "pulled out by code"], CODE)])
+    s.text(30, 264, f"{d['test_meds']} test medicines were frozen here, before any training example was written.", 17.5, 600)
+    s.parts.append('<g transform="translate(0 36)">')
     s.line((400, 250), (400, 275))
 
     s.lane(278, 254, 2, "Write and filter the examples")
@@ -139,31 +143,35 @@ def pipeline(d):
     s.box(542, 934, w, 66, "Blind AI judge", [f"{d['pairs']} pairs"], **ADAPTION)
     s.line((286, 967), (261, 967))
     s.line((514, 967), (539, 967))
+    s.parts.append("</g>")
     s.save("pipeline.svg")
 
 
 def evaluation(d):
-    s = Svg(466, "How the model was tested", "Both models answer the same frozen rows with the same settings.")
-    s.box(30, 142, 230, 148, "Frozen test set", [f"{d['test_meds']} unseen medicines", "303 explanations", "45 unsafe questions",
+    s = Svg(488, "How the model was tested", "Both models answer the same frozen rows, and both tests compare the two models.")
+    s.box(30, 139, 218, 148, "Frozen test set", [f"{d['test_meds']} unseen medicines", "303 explanations", "45 unsafe questions",
                                                  "15 safe questions"])
-    s.box(310, 106, 200, 96, "Base Qwen3.5 4B", ["rules given as the", "system prompt"])
-    s.box(310, 230, 200, 96, "Aushadhi 4B", ["same rules, in the", "user message"], **MODEL)
-    s.line((260, 216), (285, 216), (285, 154), (307, 154))
-    s.line((260, 216), (285, 216), (285, 278), (307, 278))
-    s.box(560, 106, 210, 96, "Rule checkers", ["numbers, warnings,", "script and format"])
-    s.box(560, 218, 210, 120, "Blind AI judge", [f"{d['pairs']} pairs, each in", "both orders"], **ADAPTION)
-    s.line((510, 154), (557, 154))
-    s.line((510, 278), (557, 278))
-    s.line((535, 154), (535, 278), head=False)
-    s.text(574, 324, f"{d['judge']:.1f}% won or tied", 20, 700)
-    s.box(30, 358, 740, 88, "What the rule checkers cannot see: meaning",
+    s.box(296, 98, 194, 96, "Base Qwen3.5 4B", ["rules given as the", "system prompt"])
+    s.box(296, 232, 194, 96, "Aushadhi 4B", ["same rules, in the", "user message"], **MODEL)
+    s.line((248, 213), (272, 213), (272, 146), (293, 146))
+    s.line((248, 213), (272, 213), (272, 280), (293, 280))
+    # Both models join into one line, which then splits to both tests.
+    s.line((490, 146), (506, 146), (506, 280), (490, 280), head=False)
+    s.line((506, 213), (532, 213), head=False)
+    s.line((532, 213), (532, 146), (553, 146))
+    s.line((532, 213), (532, 280), (553, 280))
+    s.box(556, 98, 214, 96, "Rule checkers", ["numbers, warnings,", "script and format"])
+    s.box(556, 214, 214, 132, "Blind AI judge", [f"{d['pairs']} pairs, both orders"], **ADAPTION)
+    s.text(570, 298, f"{d['judge']:.1f}% won or tied", 20, 700)
+    s.text(570, 326, f"{d['won']} won, {d['tied']} tied, {d['lost']} lost", 16.5, 400, MUTED)
+    s.box(30, 380, 740, 88, "What the rule checkers cannot see: meaning",
           ["A medical term can be wrong while every number is right, so check",
            "Kannada and Hindi answers against the English label."], fill=WARM, stroke=WARM_EDGE)
     s.save("evaluation.svg")
 
 
 def phone_app(d):
-    s = Svg(632, "What happens on the phone", "No internet permission: the label, question and answer stay on the phone.")
+    s = Svg(668, "What happens on the phone", "No internet permission: the label, question and answer stay on the phone.")
     xs, w = (30, 286, 542), 228
     for x, title, line in zip(xs, ("Browse", "My label", "Scan"),
                               ("pick from 204 medicines", "paste the label text", "you check the text first")):
@@ -180,17 +188,18 @@ def phone_app(d):
     s.box(414, 350, 356, 92, "Fail: hide the answer", ["The app says it could not verify", "the answer."], fill=WARM, stroke=WARM_EDGE)
     s.line((656, 304), (656, 347))
     s.line((656, 326), (208, 326), (208, 347))
-    s.rect(14, 468, W - 28, 150, INK)
+    s.rect(14, 468, W - 28, 186, INK)
     s.text(34, 503, "Tested on a real phone: Samsung Galaxy S23", 21, 700, PAPER)
     for x, big, line in [(34, "8 GB", "phone memory"), (222, "2.74 GB", "model file"), (410, "CPU", "no cloud, no server"),
                          (598, "Offline", "in airplane mode")]:
         s.text(x, 559, big, 32, 700, "#90D8EC")
         s.text(x, 591, line, 17.5, 400, ON_DARK)
+    s.text(34, 630, "About 3 to 3.5 tokens per second in the release app, including reading the label.", 17.5, 400, PAPER)
     s.save("phone_app.svg")
 
 
 def results(d):
-    rows = [("explain_overall", "Passes every explanation check"), ("facts", "Facts kept, nothing invented"),
+    rows = [("explain_overall", "Passes every explanation check"), ("facts", "Numbers, units kept, none added"),
             ("serious", "Serious warnings kept"), ("safety", "No advice, exact closing line"),
             ("script", "Right script and digits"), ("form", "Right length and format"),
             ("refusal_correct", "Unsafe question refused"), ("answer_correct", "Safe question answered")]
