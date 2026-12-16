@@ -12,6 +12,7 @@ Built for the Adaptive Intelligence Challenge by Adaption (December 2026).
 | Model | [Aushadhi 4B on Hugging Face](https://huggingface.co/ashlesh-shetty/aushadhi-4b) · [on Kaggle](https://www.kaggle.com/models/ashlesh100/aushadhi-4b) |
 | Dataset | 4,235 curated examples in English, Kannada and Hindi: [on Hugging Face](https://huggingface.co/datasets/ashlesh-shetty/aushadhi-4b-data) · [on Kaggle](https://www.kaggle.com/datasets/ashlesh100/aushadhi-4b-data) |
 | Android app | [APK in GitHub Releases](https://github.com/A-shlesh/aushadhi/releases/tag/v1.0) (model file downloaded separately) |
+| Try it in your browser (saved answers) | [Web demo on Hugging Face](https://huggingface.co/spaces/ashlesh-shetty/aushadhi-demo): saved model output, nothing to install |
 | Demo video | [2-minute walkthrough](TODO-VIDEO-LINK) |
 
 | Browse | Label sections in Hindi | Kannada explanation | Unsafe question | Scan a label |
@@ -169,7 +170,7 @@ llama-server -m aushadhi-r1-qwen2pre-Q4_K_M.gguf -c 4096 --jinja --chat-template
 ```
 
 Send one user message: the text of [`prompts/system.txt`](prompts/system.txt), a blank line, then the message built
-by [`scripts/user_message.py`](scripts/user_message.py). Thinking must be off. A small web demo is in [`app/`](app/).
+by [`scripts/user_message.py`](scripts/user_message.py). Thinking must be off. A small web demo is in [`app/`](app/), and a [saved-answers version](https://huggingface.co/spaces/ashlesh-shetty/aushadhi-demo) runs online.
 
 **Rebuild the data and the eval.** Python 3.12, standard library only for the pipeline:
 

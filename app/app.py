@@ -273,6 +273,22 @@ SAFETY = ("**Explains the official label only. Not medical advice.** Labels are 
           "differ in India. Kannada/Hindi explanations can contain wrong medical terms: check with your doctor or "
           "pharmacist.")
 
+APP_URL = "https://github.com/A-shlesh/aushadhi/releases/tag/v1.0"
+MODEL_URL = "https://huggingface.co/ashlesh-shetty/aushadhi-4b"
+DATA_URL = "https://huggingface.co/datasets/ashlesh-shetty/aushadhi-4b-data"
+SAVED_NOTICE = {  # shown at the top whenever live mode is off
+    "en": f"**Saved model output.** This page shows answers the model gave earlier. Nothing is generated live here. "
+          f"One example (Paracetamol, Uses) was prepared in advance and is labelled.\n\n"
+          f"**To test your own label,** download the [Android app]({APP_URL}) and the [model file]({MODEL_URL}), or run the "
+          f"model on a computer. The [dataset]({DATA_URL}) is public too.",
+    "kn": f"**ಉಳಿಸಿದ ಮಾಡೆಲ್ ಉತ್ತರಗಳು (Saved model output).** ಇವು ಮಾಡೆಲ್ ಈ ಮೊದಲೇ ನೀಡಿದ ಉತ್ತರಗಳು. ಇಲ್ಲಿ ಹೊಸ ಉತ್ತರ ತಯಾರಾಗುವುದಿಲ್ಲ.\n\n"
+          f"**ನಿಮ್ಮ ಸ್ವಂತ ಲೇಬಲ್ ಪರೀಕ್ಷಿಸಲು** [Android ಆ್ಯಪ್]({APP_URL}) ಮತ್ತು [ಮಾಡೆಲ್ ಫೈಲ್]({MODEL_URL}) ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. "
+          f"[ಡೇಟಾಸೆಟ್]({DATA_URL}) ಕೂಡ ಲಭ್ಯವಿದೆ.",
+    "hi": f"**सहेजे गए मॉडल के जवाब (Saved model output).** ये जवाब मॉडल ने पहले दिए थे। यहाँ नया जवाब नहीं बनता।\n\n"
+          f"**अपना लेबल जाँचने के लिए** [Android ऐप]({APP_URL}) और [मॉडल फ़ाइल]({MODEL_URL}) डाउनलोड करें। "
+          f"[डेटासेट]({DATA_URL}) भी उपलब्ध है।",
+}
+
 ENGLISH_NOTE = ("*English version: the same model explains the same label section in English (for test-set rows, "
                 "its saved English output; for live rows, generated the same way). It is not a translation of the "
                 "text on the left, so wording and details can differ.*")
@@ -319,6 +335,8 @@ CSS = """
 .out textarea, .label textarea {font-family: "Noto Sans", "Noto Sans Kannada", "Noto Sans Devanagari", "Nirmala UI",
   sans-serif; font-size: 16px; line-height: 1.6;}
 .safety {border-left: 4px solid #b45309; padding: 6px 12px; background: rgba(180, 83, 9, 0.08);}
+.saved {border-left: 4px solid #3a8fa8; padding: 6px 12px; background: rgba(58, 143, 168, 0.12);}
+.saved .saved, .safety .safety {border-left: 0; padding: 0; background: none;}
 """
 
 
@@ -448,7 +466,8 @@ def screen(lang, med, sec, part, draft=""):
             gr.update(label=t("compare")), gr.update(value=t("explain")),
             "# Aushadhi · " + t("intro"), t("caution") + " " + t("us_note"),
             t("live" if LIVE else "saved"), t("separate"),
-            HOW_BUILT if lang == "en" else "\n\n".join([t("about_work"), t("about_limits"), t("evaluation_note")]))
+            HOW_BUILT if lang == "en" else "\n\n".join([t("about_work"), t("about_limits"), t("evaluation_note")]),
+            SAVED_NOTICE[lang])
 
 
 def respond(part, lang, question, example, compare):
@@ -486,6 +505,7 @@ def build():
         title = gr.Markdown("# Aushadhi")
         lang = gr.Radio([("English", "en"), ("ಕನ್ನಡ", "kn"), ("हिन्दी", "hi")],
                         value="en", label="Language · ಭಾಷೆ · भाषा")
+        notice = gr.Markdown(SAVED_NOTICE["en"], visible=not LIVE, elem_classes=["saved"])
         caution = gr.Markdown(SAFETY, elem_classes=["safety"])
         mode = gr.Markdown()
         with gr.Row():
@@ -511,7 +531,7 @@ def build():
                     about = gr.Markdown()
         answers = [label, out, out_en, base, base_en, status]
         panels = [sec, part, examples, question, *answers]
-        whole = [*panels, med, compare, btn, title, caution, mode, note, about]
+        whole = [*panels, med, compare, btn, title, caution, mode, note, about, notice]
         inputs = [lang, med, sec, part]
         job = btn.click(respond, [part, lang, question, examples, compare], answers, concurrency_limit=1)
         med.input(lambda l, m: selection(l, m), [lang, med], panels, cancels=[job])
@@ -530,4 +550,5 @@ def build():
 if __name__ == "__main__":
     if LIVE and os.environ.get("AUSHADHI_PRELOAD", "1") == "1":
         threading.Thread(target=get_llm, daemon=True).start()
-    build().queue(default_concurrency_limit=1).launch(server_name=os.environ.get("HOST", "127.0.0.1"), css=CSS)
+    build().queue(default_concurrency_limit=1).launch(
+        server_name=os.environ.get("HOST") or ("0.0.0.0" if os.environ.get("SPACE_ID") else "127.0.0.1"), css=CSS)

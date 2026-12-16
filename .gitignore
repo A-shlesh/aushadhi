@@ -27,6 +27,7 @@ data/train/*.csv
 
 # web demo: built data, live-output cache, local model copy
 app/data/
+app/static/data.json*
 app/cache/
 app/models/
 

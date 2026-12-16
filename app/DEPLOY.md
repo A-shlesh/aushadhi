@@ -1,6 +1,17 @@
 # Deploying the web demo as a Hugging Face Space
 
-The Space is not deployed. The model and dataset are public; the demo runs locally with `python app/app.py`.
+The online demo is live: [ashlesh-shetty/aushadhi-demo](https://huggingface.co/spaces/ashlesh-shetty/aushadhi-demo). It is a free **static** Space (plain web page, saved
+answers only), because Hugging Face now asks for a PRO plan to host Gradio Spaces on free hardware (checked 16 Dec 2026).
+The full Gradio app, with optional live mode, runs locally with `python app/app.py`.
+
+## The online version (`app/static/`)
+1. `python -I app/build_data.py`, then `python app/build_static.py` (needs the Gradio environment). This writes
+   `app/static/data.json` and `data.json.gz` from the same code as the Gradio app: 363 saved test answers with the base
+   model's, 102 label passages, the notices and the results table.
+2. Upload `index.html`, `README.md`, `data.json` and `data.json.gz` from `app/static/` to the Space.
+3. Open the link signed out and check English, Kannada, Hindi, a refusal question and the base-model comparison.
+
+The rest of this file is about the Gradio app, which is **not** deployed.
 
 ## What the Space runs
 - `prepared.json` (fixed public example), `app.py` (Gradio 6.33.0), `ui.json` (localized interface and search names), `requirements.txt`, `README.md` (Space front matter: `sdk: gradio`, `app_file: app.py`).
