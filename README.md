@@ -13,7 +13,7 @@ Built for the Adaptive Intelligence Challenge by Adaption (December 2026).
 | Dataset | 4,235 curated examples in English, Kannada and Hindi: [on Hugging Face](https://huggingface.co/datasets/ashlesh-shetty/aushadhi-4b-data) · [on Kaggle](https://www.kaggle.com/datasets/ashlesh100/aushadhi-4b-data) |
 | Android app | [APK in GitHub Releases](https://github.com/A-shlesh/aushadhi/releases/tag/v1.0) (model file downloaded separately) |
 | Try it in your browser (saved answers) | [Web demo on Hugging Face](https://huggingface.co/spaces/ashlesh-shetty/aushadhi-demo): saved model output, nothing to install |
-| Demo video | [2-minute walkthrough](TODO-VIDEO-LINK) |
+| Demo video | [4-minute walkthrough](https://www.youtube.com/watch?v=u4CK5pquyts) (waiting time is sped up) |
 
 | Browse | Label sections in Hindi | Kannada explanation | Unsafe question | Scan a label |
 |---|---|---|---|---|

@@ -30,7 +30,7 @@ Qwen3.5 4B, fine-tuned with a LoRA by Adaption's AutoScientist on 4,011 checked 
 GGUF for llama.cpp.
 
 **Code, app and full evaluation:** [GitHub](https://github.com/A-shlesh/aushadhi) · **Data:** [dataset](https://huggingface.co/datasets/ashlesh-shetty/aushadhi-4b-data) ·
-**Demo video:** [walkthrough](TODO-VIDEO-LINK)
+**Demo video:** [4-minute walkthrough](https://www.youtube.com/watch?v=u4CK5pquyts) (waiting time is sped up)
 
 > **Not medical advice.** The labels are US FDA labels (brands and doses can differ in India), and Kannada and Hindi
 > explanations can contain wrong medical terms. Check against the English label and with a doctor or pharmacist.
