@@ -161,6 +161,17 @@ The judge also listed meaning errors: at least one in **109** of our explanation
 each). So the trained model is preferred, but both still make medical-term slips, mostly in Kannada and Hindi; the app
 and the cards carry this warning.
 
+**How to read these counts.** A pair is counted if the judge noted even one slip in either pass, so small and serious
+slips count the same. By language (out of 50 each): English 28 (base 18), Kannada 38 (base 48), Hindi 43 (base 47).
+From reading the judge's notes (not a formal count):
+
+- **English:** most are small, such as a simplified or left-out detail or an added medicine name. A few leave out a
+  safety point.
+- **Kannada and Hindi:** some are small too, like a typo, but many change a medical term. For example, copper became
+  cobalt and conjunctivitis became jaundice.
+
+Always check the original English label, which the app keeps one tap away.
+
 **Human sheet:** the same 150 pairs were also given to the builder as a blind sheet (`eval/preference_phase5_test.md`),
 but the reader judged many pairs to be near-identical and their picks partly guessed, so that sheet is **not used as
 evidence**.
