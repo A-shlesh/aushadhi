@@ -181,8 +181,20 @@ python -I scripts/run_eval.py --name aushadhi_4b_qwen2pre
 - **Kannada and Hindi medical terms can be wrong**, even when every number is right (see above).
 - Facts missed the 95% target (86.5%).
 - Scanning reads English text only.
-- On a phone a Kannada or Hindi answer takes about 1.5 to 2.5 minutes, and a long label is explained in pieces.
+- On a phone a Kannada or Hindi answer takes about 1.5 to 2.5 minutes, and longer when the phone is hot. A long label is
+  explained in pieces.
 - No clinical review. This is a reading aid, not a medical device.
+
+## What's next
+
+- **Better Kannada and Hindi medical terms:** build a word list checked by pharmacists, then retrain on it. This is the
+  biggest weakness today.
+- **Keep more facts:** 86.5% now, target 95%. Add more training rows for long, number-heavy sections.
+- **Indian labels:** replace the US label text when an open Indian source exists, or with a manufacturer's permission.
+- **Faster on phones:** try a smaller model, so answers take less time and heat the phone less.
+- **Real-user testing:** have pharmacists and Kannada and Hindi readers check whether people understand the label
+  correctly.
+- **More languages:** Tamil, Telugu and Marathi, using the same steps and checkers.
 
 ## Repository
 
