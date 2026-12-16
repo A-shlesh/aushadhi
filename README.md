@@ -21,13 +21,13 @@ Built for the Adaptive Intelligence Challenge by Adaption (December 2026).
 
 ---
 
-## Why I built this
+## Why Aushadhi exists
 
 Medicine labels are long, technical and almost always in English. Many people in Karnataka and across India read
 Kannada or Hindi far more easily than English, and the people who most need a label explained (older people, people
 far from a pharmacy) often have the worst internet. Kannada is not even on Adaption's list of 242 languages.
 
-So the idea was simple: **the label is the truth; the model just makes it readable, in your language, without
+The idea is simple: **the label is the truth; the model just makes it readable, in your language, without
 internet.** It does not diagnose, it does not suggest doses, and if you ask "can I take two?", it says it can only
 explain the label and sends you to a doctor or pharmacist.
 
@@ -36,7 +36,7 @@ explain the label and sends you to a doctor or pharmacist.
 All numbers are on a frozen test set of **363 rows from 13 medicines the model never saw in training**, scored by the
 same rule checkers before and after training. Same runtime (llama.cpp, Q4_K_M), same sampling, same rules.
 
-![Base vs trained on the frozen test set](docs/images/results.svg)
+![Pass rates of the base model and Aushadhi 4B on each rule check](docs/images/results.svg)
 
 | Per language (explanation passes all checks) | Base | Aushadhi 4B |
 |---|---|---|
@@ -51,8 +51,8 @@ same rule checkers before and after training. Same runtime (llama.cpp, Q4_K_M), 
   **45 of 45** (base: 4 of 45).
 - **Serious warnings dropped** from an explanation: **8** (base: 68).
 - **Hindi in the wrong script**: **1 of 101** (base: 31 of 101).
-- 7 of my 8 targets were met. The miss is **facts: 86.5% against a 95% target**. Most failures are a dropped number or a
-  unit written in words instead of "number + mg".
+- 7 of the 8 checker targets were met. The miss is **facts: 86.5% against a 95% target**. Most failures are a dropped
+  number or a unit written in words instead of "number + mg".
 
 **Blind AI judge** (Qwen 3.5 397B on Adaption, 150 test pairs, each judged twice with the order swapped; a pair counts
 as won only if both orders agree):
@@ -75,12 +75,12 @@ added medicine name, but some change a medical term. The likely reason: a small 
 words in Kannada and Hindi, and the rules ask for them in the native script. Always check the original English label, which the app keeps one
 tap away. It can also show an English answer beside Kannada and Hindi ones.
 
-## How I built it
+## How it was built
 
-![Pipeline](docs/images/pipeline.svg)
+![From medicine labels to the released model and its tests](docs/images/pipeline.svg)
 
-**1. Labels (my code).** I took the medicine names from India's National List of Essential Medicines 2022 and matched
-each one to a public-domain US FDA label from openFDA (paracetamol to acetaminophen, salbutamol to albuterol, and so on).
+**1. Labels.** The medicine names come from India's National List of Essential Medicines 2022. They were matched
+to public-domain US FDA labels from openFDA (paracetamol to acetaminophen, salbutamol to albuterol, and so on).
 204 of the 338 drugs on the list had a usable label. The labels were cleaned (tables, cross-references and
 reporting boilerplate removed, repeated sentences deduped) and split into 4,740 sections of up to 1,200 characters.
 Doses, numbers and serious warnings were pulled out by code so every output can be fact-checked.
@@ -90,51 +90,53 @@ training rows that shared even a one-line boilerplate sentence with a test secti
 
 **3. Writing the training rows (Adaption).**
 
-| Tool | What I used it for | What happened |
+| Tool | Purpose | Outcome |
 |---|---|---|
-| Adaptive Data, Improve Data Quality + Blueprints | Explanations in English, Kannada and Hindi, one rules-only Blueprint per language | 4,572 explanation rows generated; my filter kept 3,563 (77.9%) |
-| Invent a Dataset | 100 patient questions, safe and unsafe | 77 kept after I sorted them by hand |
-| Expand (Localize) | Those questions into Kannada and Hindi | Used for questions only; Expand also translates the prompt column, so prompts are always rebuilt by my code |
+| Adaptive Data, Improve Data Quality + Blueprints | Explanations in English, Kannada and Hindi, one rules-only Blueprint per language | 4,572 explanation rows generated; the filter kept 3,563 (77.9%) |
+| Invent a Dataset | 100 patient questions, safe and unsafe | 77 kept after sorting by hand |
+| Expand (Localize) | Those questions into Kannada and Hindi | Used for questions only; Expand also translates the prompt column, so prompts are always rebuilt by code in this repository |
 | Visualize | Checking the mix of languages, lengths and sections | Screenshots below |
 | AutoScientist | LoRA on Qwen3.5 4B, 3 epochs, rank 32, one round | One round was enough |
 | Hosted model (Qwen 3.5 397B) | Blind judge for the final comparison | 300 calls, 5.1 credits |
-| Forge | Tried twice for questions | Dropped: the questions did not pass my checks |
+| Forge | Tried twice for questions | Dropped: the questions did not pass the checks |
 
-I tested the language routes on 20 of my checked gold sections first. For explanations, Improve Data Quality in direct
+The language routes were first tested on 20 checked gold sections. For explanations, Improve Data Quality in direct
 mode with a rules-only Blueprint beat Expand: Kannada 15/20 vs 13/20 with Localize, Hindi 16/20 vs 11/20 with
-Translate, on my checkers. So Expand was kept for questions.
+Translate, on the rule checkers. So Expand was kept for questions.
 
 | Languages | Lengths | Sections |
 |---|---|---|
 | ![Visualize: language](docs/images/adaption/01_language.png) | ![Visualize: length](docs/images/adaption/02_length.png) | ![Visualize: section](docs/images/adaption/03_section.png) |
 
-**4. Filtering (my code).** Every generated row went through the frozen checkers plus stricter training rules
+**4. Filtering.** Every generated row went through the frozen checkers plus stricter training rules
 (Latin words in Kannada/Hindi, sentence length, personal advice), then dedupe. Final set: **4,011 training + 224
 validation rows** (English 1,440, Kannada 1,440, Hindi 1,355; 3,587 explanations, 445 refusals, 203 answers), from 191
-medicines. Before trusting the checkers I measured them on held-out lines with injected errors: they caught 90.2% of
+medicines. The checkers themselves were first measured on held-out lines with injected errors: they caught 90.2% of
 errors and failed 0 of 108 good lines.
 
-**5. Training and the phone file.** AutoScientist trained a LoRA on Qwen3.5 4B. I merged it on my laptop and made a
-4-bit GGUF with llama.cpp (2.74 GB). One detail mattered: AutoScientist tokenizes Kannada and Hindi with the older
+**5. Training and the phone file.** AutoScientist trained a LoRA on Qwen3.5 4B. It was merged on a laptop and
+converted to a 4-bit GGUF with llama.cpp (2.74 GB). One detail mattered: AutoScientist tokenizes Kannada and Hindi with the older
 Qwen2 split, and with the default split the model misspelled one word (ಲೇಬಲ್) in the fixed Kannada refusal, which
-failed every Kannada refusal on the first test run. Building the GGUF with the `qwen2` pre-tokenizer fixed it. I chose
-that on the dev set, not the test set, and both test runs are reported.
+failed every Kannada refusal on the first test run. Building the GGUF with the `qwen2` pre-tokenizer fixed it. That was
+chosen on the dev set, not the test set, and both test runs are reported.
 
 ## How it was tested
 
-![Evaluation](docs/images/evaluation.svg)
+![How the base model and Aushadhi 4B were compared](docs/images/evaluation.svg)
 
-The base model got its best fair chance: the same rules in the system prompt. The trained model gets the same rules
+The base model was given a fair comparison: the same rules, in the system prompt. The trained model gets the same rules
 at the start of the user turn, which is how AutoScientist trained it. Frozen files, hashes and the commands to
 reproduce every number are in [`eval/README.md`](eval/README.md).
 
-An earlier blind read by me was not used as evidence: many pairs looked almost the same, and some picks were guesses.
+An earlier blind read by the builder is not used as evidence, because many pairs looked almost the same and some picks
+were guesses.
 
 ## The Android app
 
-![On the phone](docs/images/phone_app.svg)
+![What happens on the phone, from label to checked answer](docs/images/phone_app.svg)
 
-My own app, built on the official llama.cpp Android example (same build, b12843, as the evaluation):
+The app was written for this project on top of the official llama.cpp Android example (same build, b12843, as the
+evaluation):
 
 - **Browse** 204 medicines by section, in English, Kannada or Hindi, with the original label one tap away.
 - **My label**: paste any label text (up to 3 pieces) and ask questions about it.
@@ -176,8 +178,8 @@ python -I scripts/run_eval.py --name aushadhi_4b_qwen2pre
 
 ## Limits
 
-- Labels are **US FDA** labels. India has no free, machine-readable source of label text, so I used the Indian
-  medicine *names* and US *labels*. Brands and doses can differ in India.
+- Labels are **US FDA** labels. India has no free, machine-readable source of label text, so this project uses
+  Indian medicine *names* with US *labels*. Brands and doses can differ in India.
 - **Kannada and Hindi medical terms can be wrong**, even when every number is right (see above).
 - Facts missed the 95% target (86.5%).
 - Scanning reads English text only.

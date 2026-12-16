@@ -38,7 +38,7 @@ Needs Android 13 or newer, an arm64 phone and about 6 GB of RAM or more (tested 
 | Whole answer, from tap to screen (shown after the answer guard checks it) | Hindi, 297 tokens: 97 s. Kannada, 511 tokens: 144 s |
 | Release build, whole answer including reading the label | about 3 to 3.5 tokens per second (phone at 33 to 41 °C) |
 
-The phone warms up after several answers in a row; battery temperature reached about 41 °C in my tests.
+The phone warms up after several answers in a row; battery temperature reached about 41 °C in testing.
 
 ## How it matches the training format
 
